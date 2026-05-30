@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { useEffect } from "react";
-import { X } from "lucide-react";
+import { X, PanelLeftOpen, PanelLeftClose } from "lucide-react";
 import type { BrandSummary } from "@/lib/brands";
 import { SidebarNavContent } from "@/components/layout/sidebar-nav-content";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,8 @@ export function MobileNavDrawer({
   projectCount: number;
   studioLocked?: boolean;
 }) {
+  const [collapsed, setCollapsed] = useState(true);
+
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -37,6 +40,11 @@ export function MobileNavDrawer({
     };
   }, [open, onClose]);
 
+  // Reset to icon-only when drawer opens
+  useEffect(() => {
+    if (open) setCollapsed(true);
+  }, [open]);
+
   if (!open) return null;
 
   return (
@@ -47,7 +55,17 @@ export function MobileNavDrawer({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
-          <p className="text-sm font-semibold">Menu</p>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => setCollapsed((c) => !c)}
+            className="gap-2 text-sm font-medium text-[var(--muted-fg)]"
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+            {collapsed ? "Expand" : "Collapse"}
+          </Button>
           <button
             type="button"
             aria-label="Close menu"
@@ -64,7 +82,7 @@ export function MobileNavDrawer({
           projectCount={projectCount}
           onNavigate={onClose}
           studioLocked={studioLocked}
-          collapsed={false}
+          collapsed={collapsed}
         />
       </aside>
     </div>
