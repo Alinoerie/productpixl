@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { List, X } from "@phosphor-icons/react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { UserMenu } from "@/components/layout/user-menu";
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -41,41 +42,39 @@ export function SiteHeader() {
         {/* Right: CTAs */}
         <div className="flex items-center gap-3">
           <ThemeToggle className="p-2 rounded-full hover:bg-[var(--bg-2)] transition-colors text-[var(--text)]" />
-          <Link
-            href="/login"
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-[var(--text)] border border-[var(--border)] rounded-full hover:bg-[var(--bg-2)] transition-colors"
-          >
-            Sign in
-          </Link>
-          <Link
-            href="/login"
-            className="bg-[var(--amber)] text-black rounded-full px-5 py-2 text-sm font-semibold hover:bg-[var(--amber-dark)] transition-colors"
-          >
-            Get started
-          </Link>
+          <UserMenu />
         </div>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
         <div className="md:hidden border-t border-[var(--border)] bg-[var(--surface)] px-4 py-6 flex flex-col gap-4">
-          <Link
-            href="/login"
-            onClick={() => setMobileOpen(false)}
-            className="text-sm font-medium text-[var(--text)] py-2 border-b border-[var(--border)]"
-          >
-            Sign in
-          </Link>
-          <Link
-            href="/login"
-            onClick={() => setMobileOpen(false)}
-            className="bg-[var(--amber)] text-black rounded-full px-5 py-2.5 text-sm font-semibold text-center hover:bg-[var(--amber-dark)] transition-colors"
-          >
-            Get started
-          </Link>
+          <MobileNavLinks onClose={() => setMobileOpen(false)} />
         </div>
       )}
     </header>
+  );
+}
+
+function MobileNavLinks({ onClose }: { onClose: () => void }) {
+  "use client";
+  return (
+    <>
+      <Link
+        href="/studio"
+        onClick={onClose}
+        className="text-sm font-medium text-[var(--text)] py-2 border-b border-[var(--border)]"
+      >
+        Dashboard
+      </Link>
+      <Link
+        href="/pricing"
+        onClick={onClose}
+        className="bg-[var(--amber)] text-black rounded-full px-5 py-2.5 text-sm font-semibold text-center hover:bg-[var(--amber-dark)] transition-colors"
+      >
+        Upgrade
+      </Link>
+    </>
   );
 }
 
