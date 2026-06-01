@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* Light mode (default) */
 :root {
   /* Brand */
   --accent: #B85C38;
@@ -29,16 +30,6 @@
   /* Muted surfaces */
   --muted: #F0EDE8;
 
-  /* Radius */
-  --radius: 8px;
-  --radius-pill: 9999px;
-  --radius-xl: 2.5rem;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 4px -1px rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 16px -4px rgba(0, 0, 0, 0.10), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 12px 40px -8px rgba(0, 0, 0, 0.14), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
-
   /* Status */
   --success: #1A7A4A;
   --success-bg: rgba(26, 122, 74, 0.08);
@@ -54,6 +45,65 @@
   --teal: #2A7A6A;
   --teal-soft: rgba(42, 122, 106, 0.10);
   --brand-primary: #B85C38;
+}
+
+/* Dark mode tokens — applied when html.dark class is set */
+html.dark {
+  /* Brand */
+  --accent: #D17A56;
+  --accent-hover: #E08A66;
+  --accent-fg: #1A0E08;
+  --accent-soft: rgba(209, 122, 86, 0.16);
+
+  /* Backgrounds */
+  --bg: #0F0E0D;
+  --background: #0F0E0D;
+  --bg-subtle: #1A1915;
+  --card: #18181B;
+
+  /* Text */
+  --text: #F5F4F1;
+  --foreground: #F5F4F1;
+  --ink: #F5F4F1;
+  --text-muted: #A8A39E;
+  --muted-fg: #A8A39E;
+  --muted-foreground: #A8A39E;
+  --ink-muted: #6B6560;
+
+  /* Borders */
+  --border: #2A2723;
+  --border-strong: #3A3430;
+
+  /* Muted surfaces */
+  --muted: #1A1915;
+
+  /* Status */
+  --success: #34D399;
+  --success-bg: rgba(52, 211, 153, 0.10);
+  --success-border: rgba(52, 211, 153, 0.20);
+  --error: #F87171;
+  --error-bg: rgba(248, 113, 113, 0.10);
+  --error-border: rgba(248, 113, 113, 0.20);
+  --warning: #FBBF24;
+  --warning-bg: rgba(251, 191, 36, 0.10);
+  --warning-border: rgba(251, 191, 36, 0.20);
+
+  /* Brand secondary */
+  --teal: #5EAEA0;
+  --teal-soft: rgba(94, 174, 160, 0.14);
+  --brand-primary: #D17A56;
+}
+
+:root {
+  /* Radius */
+  --radius: 8px;
+  --radius-pill: 9999px;
+  --radius-xl: 2.5rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 4px -1px rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px -4px rgba(0, 0, 0, 0.10), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 40px -8px rgba(0, 0, 0, 0.14), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
 
   /* Nav */
   --nav-w: 256px;
@@ -76,13 +126,18 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+  font-family: 'Satoshi', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.font-mono, code, pre, kbd, samp {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 ::selection {
-  background: rgba(184, 92, 56, 0.14);
+  background: var(--accent-soft);
   color: var(--text);
 }
 
