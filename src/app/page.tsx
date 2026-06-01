@@ -41,6 +41,7 @@ const C = {
   muteLight: "#9A938E",
   border: "#E8E4DF",
   borderDark: "rgba(255,255,255,0.07)",
+  teal: "#2A7A6A",
 } as const;
 
 // ─── REAL BEFORE/AFTER SHOWCASE (hero right panel) ─────────────
@@ -900,6 +901,119 @@ function HowItWorksSection() {
   );
 }
 
+// ─── DEMO ZONE (visual only, links /login) ───────────────────────
+function DemoZoneSection() {
+  const container = useRef<HTMLDivElement>(null);
+  useGSAP(
+    () => {
+      gsap.from(".demo-step", {
+        y: 32, autoAlpha: 0, duration: 0.6, stagger: 0.12, ease: "power3.out",
+        scrollTrigger: { trigger: container.current, start: "top 78%" },
+      });
+    },
+    { scope: container }
+  );
+
+  return (
+    <section ref={container} id="demo" className="py-24" style={{ background: C.bg }}>
+      <div className="mx-auto max-w-7xl px-4">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.1fr] gap-12 items-center">
+          {/* Left: copy + CTA */}
+          <div>
+            <p
+              className="demo-step text-[11px] font-semibold uppercase tracking-[0.22em] mb-3"
+              style={{ color: C.accent }}
+            >
+              Try the AI
+            </p>
+            <h2
+              className="demo-step text-4xl md:text-5xl font-bold tracking-tight leading-[1.05] mb-5"
+              style={{ fontFamily: "var(--font-space-grotesk)", color: C.charcoal }}
+            >
+              Generate with AI.
+              <br />
+              See results in 30s.
+            </h2>
+            <p className="demo-step text-base leading-relaxed mb-7" style={{ color: C.muted }}>
+              Upload one product photo, pick a marketplace, and watch ProductPixl
+              produce a full listing image set — title, bullets, gallery — ready to publish.
+            </p>
+            <div className="demo-step flex flex-col sm:flex-row gap-3">
+              <Link
+                href="/login"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold rounded-full transition-all active:scale-[0.98]"
+                style={{ background: C.accent, color: "#FFFFFF" }}
+              >
+                <Sparkle size={15} weight="fill" />
+                Generate with AI
+                <ArrowRight size={15} weight="bold" />
+              </Link>
+              <Link
+                href="/demo"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-medium rounded-full border transition-colors"
+                style={{ borderColor: "#D4CFC9", color: C.charcoal, background: "transparent" }}
+              >
+                See sample output
+              </Link>
+            </div>
+            <p className="demo-step text-xs mt-4" style={{ color: C.muted }}>
+              10 free credits on signup. No credit card.
+            </p>
+          </div>
+
+          {/* Right: visual demo — three steps preview */}
+          <div className="demo-step grid grid-cols-3 gap-3">
+            {[
+              { label: "Upload", sub: "1 photo", bg: C.bgTan, accentBg: C.accent },
+              { label: "Pick markets", sub: "Amazon, bol…", bg: "#FFFFFF", accentBg: C.teal },
+              { label: "Generate", sub: "8s avg", bg: C.charcoal, accentBg: C.accent, dark: true },
+            ].map((card, i) => (
+              <div
+                key={card.label}
+                className="rounded-2xl p-5 flex flex-col gap-3"
+                style={{
+                  background: card.bg,
+                  border: card.dark ? "1px solid #2A2723" : `1px solid ${C.border}`,
+                }}
+              >
+                <div
+                  className="w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold font-mono"
+                  style={{ background: card.accentBg, color: card.dark ? "#0F0E0D" : "#FFFFFF" }}
+                >
+                  {i + 1}
+                </div>
+                <p
+                  className="text-sm font-semibold"
+                  style={{ color: card.dark ? "#FAFAF8" : C.charcoal, fontFamily: "var(--font-space-grotesk)" }}
+                >
+                  {card.label}
+                </p>
+                <p
+                  className="text-[11px] font-mono"
+                  style={{ color: card.dark ? "#9A938E" : C.muted }}
+                >
+                  {card.sub}
+                </p>
+                <div
+                  className="mt-auto h-1 rounded-full"
+                  style={{ background: card.dark ? "rgba(255,255,255,0.10)" : C.border }}
+                />
+                <div
+                  className="h-1 rounded-full"
+                  style={{
+                    background: C.accent,
+                    width: `${30 + i * 30}%`,
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── GALLERY (real showcase images) ───────────────────────────
 function GallerySection() {
   const container = useRef<HTMLDivElement>(null);
@@ -1146,12 +1260,12 @@ function TestimonialsSection() {
             </p>
           </div>
 
-          {/* Right: stacked cards */}
-          <div className="flex flex-col gap-4">
-            {testimonials.map((t) => (
+          {/* Right: 2-col staggered masonry on desktop, single column on mobile */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {testimonials.map((t, i) => (
               <div
                 key={t.name}
-                className="testi-card rounded-[2rem] p-7"
+                className={`testi-card rounded-[2rem] p-7 ${i === 1 ? "md:mt-10" : ""} ${i === 2 ? "md:mt-6" : ""}`}
                 style={{
                   background: C.bgCard,
                   border: `1px solid ${C.border}`,
@@ -1498,6 +1612,57 @@ function PricingSection() {
             />
           </div>
         </div>
+
+        {/* Enterprise / Scale bar — full-width below the 2 main cards */}
+        <div
+          className="pricing-card mt-5 rounded-[2rem] p-7 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5"
+          style={{
+            background: C.bgTan,
+            border: `1px solid ${C.border}`,
+          }}
+        >
+          <div className="flex items-start gap-4">
+            <div
+              className="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0"
+              style={{ background: C.accentDim }}
+            >
+              <GridFour size={20} weight="duotone" style={{ color: C.accent }} />
+            </div>
+            <div>
+              <p
+                className="text-[11px] font-semibold uppercase tracking-[0.18em] mb-1"
+                style={{ color: C.accent }}
+              >
+                Scale
+              </p>
+              <p
+                className="text-xl font-bold leading-tight"
+                style={{ fontFamily: "var(--font-space-grotesk)", color: C.charcoal }}
+              >
+                500+ credits / month — catalogs, agencies, batch workflows
+              </p>
+              <p className="text-sm mt-1" style={{ color: C.muted }}>
+                Volume pricing, batch tooling, dedicated support, A+/video access.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 flex-shrink-0">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-full border transition-colors active:scale-[0.98]"
+              style={{ borderColor: "#D4CFC9", color: C.charcoal, background: "transparent" }}
+            >
+              Talk to sales
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-full transition-colors active:scale-[0.98]"
+              style={{ background: C.accent, color: "#FFFFFF" }}
+            >
+              Start free
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -1791,6 +1956,7 @@ export default function HomePage() {
         <StatsBar />
         <FeaturesSection />
         <HowItWorksSection />
+        <DemoZoneSection />
         <GallerySection />
         <MarqueeSection />
         <TestimonialsSection />
