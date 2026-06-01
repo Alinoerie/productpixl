@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Heart, ZoomIn } from "lucide-react";
 import { formatModuleLabel } from "@/lib/status-labels";
 import { cn } from "@/lib/utils";
+import { Heart, MagnifyingGlassPlus } from "@phosphor-icons/react";
 
 type GalleryAsset = {
   id: string;
@@ -69,7 +69,7 @@ export function MasonryGallery({
                   onClick={() => setLightbox(asset.imageUrl)}
                   aria-label={`View ${formatModuleLabel(asset.moduleId)} full size`}
                 >
-                  <ZoomIn className="h-4 w-4" />
+                  <MagnifyingGlassPlus className="h-4 w-4" />
                 </button>
                 <button
                   type="button"

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Envelope } from "@phosphor-icons/react/dist/ssr";
 import { MarketingPageShell } from "@/components/marketing/marketing-page-shell";
 
 export default function CheckEmailPage() {
@@ -8,7 +8,7 @@ export default function CheckEmailPage() {
       <section className="flex min-h-[60vh] items-center justify-center px-4 py-20">
         <div className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-[var(--card)] p-8 text-center shadow-[var(--shadow-lg)] md:p-10">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent-soft)]">
-            <Mail className="h-7 w-7 text-[var(--accent)]" />
+            <Envelope className="h-7 w-7 text-[var(--accent)]" weight="regular" />
           </div>
           <h1 className="mt-6 font-serif text-3xl">Check your email</h1>
           <p className="mt-3 text-[var(--muted-fg)]">

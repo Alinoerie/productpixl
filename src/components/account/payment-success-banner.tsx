@@ -4,8 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CircleNotch, X } from "@phosphor-icons/react";
 
 export function PaymentSuccessBanner({
   onCreditsUpdated,
@@ -68,7 +68,7 @@ export function PaymentSuccessBanner({
           {phase === "confirming" ? (
             <>
               <p className="flex items-center gap-2 font-medium">
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <CircleNotch className="h-4 w-4 animate-spin" />
                 Confirming payment…
               </p>
               <p className="mt-1 text-[var(--success)]/80">

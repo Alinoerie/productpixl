@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpen, Check, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GuidePackUnlockForm } from "@/components/marketing/guide-pack-unlock-form";
+import { BookOpen, Check, Sparkle } from "@phosphor-icons/react";
 import {
   ECOMMERCE_GUIDE_BENEFITS,
   ECOMMERCE_GUIDE_HIGHLIGHTS,
@@ -123,7 +123,7 @@ export function EcommerceGuidePackSection({ showFullCatalog = false }: { showFul
 
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-[var(--shadow-sm)]">
               <p className="flex items-center gap-2 text-sm font-semibold">
-                <Sparkles className="h-4 w-4 text-[var(--accent)]" />
+                <Sparkle className="h-4 w-4 text-[var(--accent)]" />
                 You unlock 10 playbooks
               </p>
               <p className="mt-1 text-xs text-[var(--muted-fg)]">Five highlights from the pack:</p>

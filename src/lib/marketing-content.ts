@@ -1,28 +1,29 @@
-import { Camera, Layers, Sparkles, Zap, type LucideIcon } from "lucide-react";
 import { USP_STATS, USP_SUBHEAD, USP_TAGLINE } from "@/lib/marketing-usp";
+import { Camera, Lightning, Sparkle, Stack } from "@phosphor-icons/react/dist/ssr";
+import type { Icon } from "@phosphor-icons/react";
 
 export { USP_TAGLINE, USP_SUBHEAD };
 
 export const HOME_STATS = USP_STATS;
 
-export const WORKFLOW_STEPS: { icon: LucideIcon; title: string; body: string }[] = [
+export const WORKFLOW_STEPS: { icon: Icon; title: string; body: string }[] = [
   {
     icon: Camera,
     title: "Upload one photo",
     body: "No ASIN required. Works for new launches, private label, and Bol.com — not just existing Amazon listings.",
   },
   {
-    icon: Sparkles,
+    icon: Sparkle,
     title: "AI analyzes & researches",
     body: "Vision reads your label and materials. Category research runs before anything is generated.",
   },
   {
-    icon: Layers,
+    icon: Stack,
     title: "Gallery + A+ + copy generated",
     body: "Hero, lifestyle, and detail images — A+ brand content modules — plus localized listing copy — built with listing-specific prompts.",
   },
   {
-    icon: Zap,
+    icon: Lightning,
     title: "Download & publish",
     body: "Export gallery ZIP and marketplace copy. Credits required are shown before each run.",
   },

@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { fetchJson } from "@/lib/fetch-json";
 import { useToast } from "@/components/ui/toast-provider";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
-import { Loader2 } from "lucide-react";
+import { CircleNotch } from "@phosphor-icons/react";
 
 export function PlaybookRunWizard({
   playbookSlug,
@@ -112,7 +112,7 @@ export function PlaybookRunWizard({
             <Button onClick={() => void runPlaybook()} disabled={submitting || selected.size === 0}>
               {submitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Queuing…
+                  <CircleNotch className="mr-2 h-4 w-4 animate-spin" /> Queuing…
                 </>
               ) : (
                 `Run playbook on ${selected.size} project${selected.size === 1 ? "" : "s"}`

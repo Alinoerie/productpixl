@@ -4,7 +4,6 @@ import { useCallback, useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
-import { Loader2, Sparkles, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { StudioStepper } from "@/components/ui/studio-stepper";
 import { PageHeader } from "@/components/ui/page-header";
 import { useToast } from "@/components/ui/toast-provider";
+import { CircleNotch, Sparkle, UploadSimple } from "@phosphor-icons/react";
 import {
   Select,
   SelectContent,
@@ -126,7 +126,7 @@ export function BrandOnboardingWizard({ initialProfile }: { initialProfile: Bran
         method: "POST",
         body: fd,
       });
-      if (!ok) throw new Error(data.error || "Upload failed");
+      if (!ok) throw new Error(data.error || "UploadSimple failed");
       setProfile((p) => ({ ...p, logoUrl: data.url ?? "" }));
       toast("Logo uploaded");
     } catch (e) {
@@ -289,8 +289,8 @@ export function BrandOnboardingWizard({ initialProfile }: { initialProfile: Bran
                   className="min-w-[200px] flex-1"
                 />
                 <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--muted)]/40 px-3 py-2 text-sm">
-                  {uploadingLogo ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-                  Upload logo
+                  {uploadingLogo ? <CircleNotch className="h-4 w-4 animate-spin" /> : <UploadSimple className="h-4 w-4" />}
+                  UploadSimple logo
                   <input
                     type="file"
                     accept="image/*"
@@ -308,7 +308,7 @@ export function BrandOnboardingWizard({ initialProfile }: { initialProfile: Bran
               >
                 {saving ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" /> Saving…
+                    <CircleNotch className="h-4 w-4 animate-spin" /> Saving…
                   </>
                 ) : (
                   "Continue to visual system"
@@ -401,7 +401,7 @@ export function BrandOnboardingWizard({ initialProfile }: { initialProfile: Bran
               <Button disabled={saving} onClick={() => void continueStep(2)}>
                 {saving ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" /> Saving…
+                    <CircleNotch className="h-4 w-4 animate-spin" /> Saving…
                   </>
                 ) : (
                   "Continue to copy voice"
@@ -459,11 +459,11 @@ export function BrandOnboardingWizard({ initialProfile }: { initialProfile: Bran
             <Button type="button" variant="outline" disabled={generatingStory} onClick={() => void generateStory()}>
               {generatingStory ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" /> Drafting…
+                  <CircleNotch className="h-4 w-4 animate-spin" /> Drafting…
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4" /> Draft “about your brand” with AI
+                  <Sparkle className="h-4 w-4" /> Draft “about your brand” with AI
                 </>
               )}
             </Button>
@@ -500,7 +500,7 @@ export function BrandOnboardingWizard({ initialProfile }: { initialProfile: Bran
               >
                 {saving ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" /> Saving…
+                    <CircleNotch className="h-4 w-4 animate-spin" /> Saving…
                   </>
                 ) : (
                   "Review & launch"
@@ -537,7 +537,7 @@ export function BrandOnboardingWizard({ initialProfile }: { initialProfile: Bran
               <Button disabled={saving || !kitReady} onClick={() => void finishOnboarding()}>
                 {saving ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" /> Saving…
+                    <CircleNotch className="h-4 w-4 animate-spin" /> Saving…
                   </>
                 ) : (
                   "Finish setup & open Content studio"

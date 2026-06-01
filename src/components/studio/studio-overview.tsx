@@ -1,18 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowRight,
-  Camera,
-  FileText,
-  Layers,
-  Lock,
-  Palette,
-  PenLine,
-  PlayCircle,
-  Sparkles,
-  Wand2,
-} from "lucide-react";
 import { CountUpStat } from "@/components/studio/count-up-stat";
 import { CreditChip } from "@/components/studio/credit-chip";
 import { Button } from "@/components/ui/button";
@@ -21,6 +9,7 @@ import { typicalCopyRunCredits, typicalImageRunCredits } from "@/lib/credit-pric
 import { cn } from "@/lib/utils";
 import { STUDIO_TRANSITION } from "@/lib/studio-motion";
 import { useStaggerReveal } from "@/hooks/use-studio-gsap";
+import { ArrowRight, Camera, FileText, Lock, MagicWand, Palette, PlayCircle, Sparkle, Stack } from "@phosphor-icons/react";
 
 type RecentProject = {
   id: string;
@@ -77,7 +66,7 @@ export function StudioOverview({
           />
           <QuickLaunchCard
             href={STUDIO_ROUTES.aplus}
-            icon={Layers}
+            icon={Stack}
             title="A+ Content"
             description="Amazon A+ modules M1–M15 at exact pixel dimensions — premium modules for Brand Registered."
             credits={imageCredits + 12}
@@ -116,7 +105,7 @@ export function StudioOverview({
             className="flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--muted)]/20 p-4 transition-colors hover:border-[var(--border-strong)]"
           >
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--card)]">
-              <Wand2 className="h-5 w-5 text-[var(--muted-fg)]" />
+              <MagicWand className="h-5 w-5 text-[var(--muted-fg)]" />
             </div>
             <div className="flex-1">
               <p className="font-medium">Free listing grader</p>
@@ -129,7 +118,7 @@ export function StudioOverview({
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
             {[
-              { label: "Credits", value: credits, icon: Sparkles, href: STUDIO_ROUTES.pricing },
+              { label: "Credits", value: credits, icon: Sparkle, href: STUDIO_ROUTES.pricing },
               { label: "Projects", value: totalProjects, icon: Camera, href: STUDIO_ROUTES.projects },
               { label: "Export-ready", value: exportReady, icon: FileText, href: `${STUDIO_ROUTES.projects}?ready=export` },
               { label: "Brands", value: brandCount, icon: Palette, href: STUDIO_ROUTES.brandsList },
@@ -217,7 +206,7 @@ export function StudioOverview({
             )}
           >
             <div className="flex items-start gap-3">
-              {locked ? <Lock className="mt-0.5 h-4 w-4 text-[var(--muted-fg)]" /> : <Sparkles className="mt-0.5 h-4 w-4 text-[var(--accent)]" />}
+              {locked ? <Lock className="mt-0.5 h-4 w-4 text-[var(--muted-fg)]" /> : <Sparkle className="mt-0.5 h-4 w-4 text-[var(--accent)]" />}
               <div>
                 <p className="text-sm font-medium">Batch tools & playbooks</p>
                 <p className="mt-1 text-xs text-[var(--muted-fg)]">
@@ -244,7 +233,7 @@ export function StudioOverview({
           {[
             { href: STUDIO_ROUTES.images, icon: Camera, label: "Images", desc: "Gallery modules" },
             { href: STUDIO_ROUTES.copy, icon: FileText, label: "Copy", desc: "Listing text" },
-            { href: "/grader", icon: Wand2, label: "Grader", desc: "Free score" },
+            { href: "/grader", icon: MagicWand, label: "Grader", desc: "Free score" },
             { href: STUDIO_ROUTES.brandProfile, icon: Palette, label: "Brand Kit", desc: "Voice & colors" },
           ].map((tile) => (
             <Link

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Camera, FileText, FolderOpen, Menu, PenLine } from "lucide-react";
+import { Camera, FileText, FolderOpen, List, PencilLine, Lightning } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
 
 const navItems = [
-  { href: STUDIO_ROUTES.home, label: "Home", icon: PenLine, matchHome: true },
+  { href: STUDIO_ROUTES.home, label: "Home", icon: PencilLine, matchHome: true },
   { href: STUDIO_ROUTES.projects, label: "Projects", icon: FolderOpen },
   { href: STUDIO_ROUTES.images, label: "Images", icon: Camera, lockable: true },
   { href: STUDIO_ROUTES.copy, label: "Copy", icon: FileText, lockable: true },
@@ -42,7 +42,7 @@ export function AppShellNav({ studioLocked = false }: { studioLocked?: boolean }
               locked && "opacity-60"
             )}
           >
-            <item.icon className="h-4 w-4" strokeWidth={1.5} />
+            <item.icon className="h-4 w-4" weight="regular" />
             {item.label}
           </Link>
         );
@@ -53,13 +53,17 @@ export function AppShellNav({ studioLocked = false }: { studioLocked?: boolean }
 
 export function AppShellBottomNav({
   onOpenMenu,
+  studioLocked,
 }: {
   studioLocked?: boolean;
   onOpenMenu: () => void;
 }) {
+  const pathname = usePathname();
+  const generateHref = studioLocked ? "/pricing?locked=1" : STUDIO_ROUTES.home;
+
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 flex border-t border-[var(--border)] bg-[var(--card)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 flex items-stretch border-t border-[var(--border)] bg-[var(--card)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
       aria-label="Studio mobile"
     >
       <button
@@ -68,9 +72,31 @@ export function AppShellBottomNav({
         className="flex min-h-[3.25rem] flex-1 flex-col items-center justify-center gap-1 py-1 text-[10px] font-medium text-[var(--muted-fg)] hover:text-[var(--foreground)]"
         aria-label="Open menu"
       >
-        <Menu className="h-5 w-5" strokeWidth={1.5} />
+        <List className="h-5 w-5" weight="regular" />
         Menu
       </button>
+
+      {/* Primary Generate CTA — center pill */}
+      <div className="flex items-center justify-center px-3 py-2">
+        <Link
+          href={generateHref}
+          aria-current={pathname === STUDIO_ROUTES.home ? "page" : undefined}
+          className="flex items-center gap-2 px-5 py-2 rounded-full text-[11px] font-bold text-white active:scale-[0.97] transition-transform"
+          style={{ background: "var(--accent, #B85C38)" }}
+        >
+          <Lightning size={14} weight="fill" />
+          Generate
+        </Link>
+      </div>
+
+      {/* Projects shortcut */}
+      <Link
+        href={STUDIO_ROUTES.projects}
+        className="flex min-h-[3.25rem] flex-1 flex-col items-center justify-center gap-1 py-1 text-[10px] font-medium text-[var(--muted-fg)] hover:text-[var(--foreground)]"
+      >
+        <FolderOpen className="h-5 w-5" weight="regular" />
+        Projects
+      </Link>
     </nav>
   );
 }

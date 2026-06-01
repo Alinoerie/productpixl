@@ -1,10 +1,10 @@
 "use client";
 
-import { Plus, Trash2 } from "lucide-react";
 import type { BrandRule, RuleType } from "@/lib/brand-kit-rules";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 const TYPE_STYLES: Record<RuleType, string> = {
   ALWAYS: "bg-[var(--success-bg)] text-[var(--success)] border-[var(--success-border)]",
@@ -80,7 +80,7 @@ export function RulesBuilder({
               onClick={() => removeRule(rule.id)}
               aria-label="Delete rule"
             >
-              <Trash2 className="h-4 w-4" />
+              <Trash className="h-4 w-4" />
             </Button>
           </div>
         ))

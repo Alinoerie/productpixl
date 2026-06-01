@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { CaretDown } from "@phosphor-icons/react";
 
 const RECENT_KEY = "pp-brand-recent-colors";
 
@@ -79,7 +79,7 @@ export function ColorPickerSplit({
           onClick={() => setOpen((v) => !v)}
           aria-label={`Open ${label} picker`}
         >
-          <ChevronDown className="h-4 w-4" />
+          <CaretDown className="h-4 w-4" />
         </button>
       </div>
       {open ? (

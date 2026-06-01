@@ -1,7 +1,7 @@
 "use client";
 
-import { Check, Minus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Check, Minus, X } from "@phosphor-icons/react";
 
 type Tier = "yes" | "no" | "partial";
 

@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { PLAYBOOK_CATALOG } from "@/lib/playbooks/catalog";
 import { StudioPageShell } from "@/components/layout/studio-page-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Phase2ComingSoonBanner } from "@/components/ui/phase2-coming-soon-banner";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 export default function PlaybooksPage() {
   return (

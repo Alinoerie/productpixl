@@ -1,8 +1,8 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { CaretDown } from "@phosphor-icons/react";
 
 export function ProductCollapsibleSection({
   id,
@@ -32,7 +32,7 @@ export function ProductCollapsibleSection({
           <h2 className="font-serif text-lg">{title}</h2>
           {description ? <p className="mt-1 text-sm text-[var(--muted-fg)]">{description}</p> : null}
         </div>
-        <ChevronDown
+        <CaretDown
           className={cn("mt-1 h-5 w-5 shrink-0 text-[var(--muted-fg)] transition-transform", open && "rotate-180")}
         />
       </button>

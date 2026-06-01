@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Check, CreditCard } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CheckoutButton } from "@/components/pricing/checkout-button";
 import { useLiveCredits } from "@/hooks/use-live-credits";
+import { Check, CreditCard } from "@phosphor-icons/react";
 import {
   CREDIT_TOP_UP_PACKS,
   packAddsLine,

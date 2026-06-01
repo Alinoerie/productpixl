@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { fetchJson } from "@/lib/fetch-json";
 import { useToast } from "@/components/ui/toast-provider";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
-import { Loader2 } from "lucide-react";
+import { CircleNotch } from "@phosphor-icons/react";
 
 export function PlaybookRerunButton({
   playbookSlug,
@@ -48,7 +48,7 @@ export function PlaybookRerunButton({
         }
       }}
     >
-      {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Re-run batch"}
+      {loading ? <CircleNotch className="h-4 w-4 animate-spin" /> : "Re-run batch"}
     </Button>
   );
 }

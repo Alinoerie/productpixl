@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Search, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,6 +18,7 @@ import { STUDIO_ROUTES, studioCopyHref, studioImagesHref } from "@/lib/studio-ro
 import { markProductGraded } from "@/lib/grade-session";
 import type { GraderResult } from "@/lib/listing-grader";
 import { cn } from "@/lib/utils";
+import { Check, CircleNotch, MagnifyingGlass } from "@phosphor-icons/react";
 
 const SAMPLE = {
   title: "Zealots Energizing Liquid Hand Soap — Greek Olive Oil, Mandarin & Basil — 500ml",
@@ -276,9 +276,9 @@ export function GraderTool({ signedIn = false }: { signedIn?: boolean }) {
               aria-label="Look up ASIN"
             >
               {asinLookupLoading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <CircleNotch className="h-4 w-4 animate-spin" />
               ) : (
-                <Search className="h-4 w-4" />
+                <MagnifyingGlass className="h-4 w-4" />
               )}
               <span className="ml-1.5 hidden sm:inline">Lookup</span>
             </Button>

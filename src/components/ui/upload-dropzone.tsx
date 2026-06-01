@@ -1,7 +1,7 @@
 "use client";
 
-import { Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { UploadSimple } from "@phosphor-icons/react";
 
 type UploadDropzoneProps = {
   preview?: string;
@@ -67,7 +67,7 @@ export function UploadDropzone({
         ) : (
           <>
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--card)] shadow-[var(--shadow-sm)]">
-              <Upload className="h-7 w-7 text-[var(--accent)]" strokeWidth={1.5} />
+              <UploadSimple className="h-7 w-7 text-[var(--accent)]" strokeWidth={1.5} />
             </div>
             <p className="mt-4 font-medium">{emptyTitle}</p>
             <p className="mt-1 text-sm text-[var(--muted-fg)]">{emptyHint}</p>

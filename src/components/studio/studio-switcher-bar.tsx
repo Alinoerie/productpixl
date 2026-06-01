@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Grid3X3, Images, Type, PlayCircle } from "lucide-react";
 import gsap from "gsap";
 import { CONTENT_STUDIO_TABS } from "@/lib/studio-routes";
 import { typicalCopyRunCredits, typicalImageRunCredits } from "@/lib/credit-pricing";
@@ -11,11 +10,12 @@ import { CreditChip } from "@/components/studio/credit-chip";
 import { cn } from "@/lib/utils";
 import { STUDIO_TRANSITION } from "@/lib/studio-motion";
 import { prefersReducedMotion } from "@/hooks/use-studio-gsap";
+import { GridNine, Images, PlayCircle, TextT } from "@phosphor-icons/react";
 
 const TAB_ICONS = {
-  Overview: Grid3X3,
+  Overview: GridNine,
   Images: Images,
-  Copy: Type,
+  Copy: TextT,
   Video: PlayCircle,
 } as const;
 
@@ -86,7 +86,7 @@ export function StudioSwitcherBar({
           studioLocked &&
           (tab.href.includes("/images") || tab.href.includes("/copy") || tab.href.includes("/video"));
         const href = locked ? "/pricing?locked=1" : tab.href;
-        const Icon = TAB_ICONS[tab.label as keyof typeof TAB_ICONS] ?? Grid3X3;
+        const Icon = TAB_ICONS[tab.label as keyof typeof TAB_ICONS] ?? GridNine;
         const creditHint = TAB_CREDITS[tab.label];
 
         return (

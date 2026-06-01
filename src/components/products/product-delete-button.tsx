@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
-import { Loader2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast-provider";
+import { CircleNotch, Trash } from "@phosphor-icons/react";
 
 export function ProductDeleteButton({ productId, productName }: { productId: string; productName: string }) {
   const router = useRouter();
@@ -77,7 +77,7 @@ export function ProductDeleteButton({ productId, productName }: { productId: str
         className="text-[var(--muted-fg)]"
         onClick={() => setConfirming(true)}
       >
-        <Trash2 className="h-4 w-4" />
+        <Trash className="h-4 w-4" />
         Delete project
       </Button>
 
@@ -118,7 +118,7 @@ export function ProductDeleteButton({ productId, productName }: { productId: str
               <Button type="button" size="sm" variant="destructive" disabled={deleting} onClick={deleteProject}>
                 {deleting ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" /> Deleting…
+                    <CircleNotch className="h-4 w-4 animate-spin" /> Deleting…
                   </>
                 ) : (
                   "Delete project"

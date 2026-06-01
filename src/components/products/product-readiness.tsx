@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { studioCopyHref, studioImagesHref } from "@/lib/studio-routes";
-import { Check, Circle } from "lucide-react";
 import { GradeListingButton } from "@/components/products/grade-listing-button";
 import { isProductGraded, getProductGrade, GRADE_UPDATED_EVENT } from "@/lib/grade-session";
 import { cn } from "@/lib/utils";
+import { Check, Circle } from "@phosphor-icons/react";
 
 export function ProductReadiness({
   productId,

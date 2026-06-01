@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Loader2, Lock, Plus, Trash2 } from "lucide-react";
 import { StudioPageShell } from "@/components/layout/studio-page-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
+import { CircleNotch, Lock, Plus, Trash } from "@phosphor-icons/react";
 
 type SourceProduct = { id: string; name: string; marketplace: string; hasCopy: boolean; hasImages: boolean };
 
@@ -224,7 +224,7 @@ export function CloneCatalogWorkspace({ products }: { products: SourceProduct[] 
                       disabled={variations.length === 1}
                       onClick={() => setVariations((rows) => rows.filter((_, i) => i !== index))}
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Trash className="h-4 w-4" />
                     </Button>
                   </div>
                 ))}
@@ -292,7 +292,7 @@ export function CloneCatalogWorkspace({ products }: { products: SourceProduct[] 
                 disabled={status === "loading"}
                 onClick={() => void quoteClone()}
               >
-                {status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                {status === "loading" ? <CircleNotch className="h-4 w-4 animate-spin" /> : null}
                 Quote clone batch
               </Button>
               <Button
@@ -301,7 +301,7 @@ export function CloneCatalogWorkspace({ products }: { products: SourceProduct[] 
                 disabled={!quote || status === "running"}
                 onClick={() => void runClone()}
               >
-                {status === "running" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                {status === "running" ? <CircleNotch className="h-4 w-4 animate-spin" /> : null}
                 Run clone batch
               </Button>
             </CardContent>

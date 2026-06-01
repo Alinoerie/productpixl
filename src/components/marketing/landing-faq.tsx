@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { prefersReducedMotion } from "@/hooks/use-studio-gsap";
 import { registerMarketingGsap } from "@/hooks/use-marketing-gsap";
 import { MKT_DURATION, MKT_EASE } from "@/lib/marketing-motion";
+import { CaretDown } from "@phosphor-icons/react";
 
 const FAQ = [
   {
@@ -94,7 +94,7 @@ export function LandingFaq({ showHeader = true }: { showHeader?: boolean }) {
                   onClick={() => setOpenIndex(open ? null : index)}
                 >
                   {item.q}
-                  <ChevronDown
+                  <CaretDown
                     className={cn(
                       "h-4 w-4 shrink-0 text-[var(--muted-fg)] transition-transform duration-300",
                       open && "rotate-180 text-[var(--accent)]"

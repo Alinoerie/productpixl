@@ -3,9 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { ArrowLeft, Calendar, Check, Clock, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ArrowLeft, CalendarBlank, Check, CircleNotch, Clock } from "@phosphor-icons/react";
 import {
   DEMO_BOOKING_STEPS,
   DEMO_DURATION_MINUTES,
@@ -290,7 +290,7 @@ export function DemoBookingWizard() {
           <h2 className="mt-3 font-serif text-2xl">Your details</h2>
           {selectedDayMeta && selectedTime ? (
             <p className="mt-2 flex items-center gap-2 text-sm text-[var(--muted-fg)]">
-              <Calendar className="h-4 w-4 shrink-0" />
+              <CalendarBlank className="h-4 w-4 shrink-0" />
               {formatPreferredLabel(selectedDayMeta.iso, selectedTime)} · {DEMO_DURATION_MINUTES} min
             </p>
           ) : null}
@@ -392,7 +392,7 @@ export function DemoBookingWizard() {
           <Button type="submit" size="lg" className="mt-8 w-full rounded-xl" disabled={status === "loading"}>
             {status === "loading" ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <CircleNotch className="h-4 w-4 animate-spin" />
                 Booking…
               </>
             ) : (

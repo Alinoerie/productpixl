@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Loader2, Mail, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GUIDE_PACK_STORAGE_KEY } from "@/lib/guide-pack-content";
+import { CircleNotch, Envelope, Sparkle } from "@phosphor-icons/react";
 
 type GuidePackUnlockFormProps = {
   className?: string;
@@ -80,7 +80,7 @@ export function GuidePackUnlockForm({ className = "", onUnlocked }: GuidePackUnl
         className={`rounded-2xl border border-[var(--success-border)] bg-[var(--success-bg)]/40 px-5 py-4 ${className}`}
       >
         <p className="flex items-center gap-2 text-sm font-medium text-[var(--success)]">
-          <Sparkles className="h-4 w-4 shrink-0" />
+          <Sparkle className="h-4 w-4 shrink-0" />
           Guide pack unlocked
         </p>
         <p className="mt-1 text-sm text-[var(--muted-fg)]">
@@ -100,7 +100,7 @@ export function GuidePackUnlockForm({ className = "", onUnlocked }: GuidePackUnl
       </label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
-          <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-fg)]" />
+          <Envelope className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-fg)]" />
           <input
             id="guide-pack-email"
             type="email"
@@ -116,7 +116,7 @@ export function GuidePackUnlockForm({ className = "", onUnlocked }: GuidePackUnl
         <Button type="submit" size="lg" className="rounded-xl sm:shrink-0" disabled={status === "loading"}>
           {status === "loading" ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <CircleNotch className="h-4 w-4 animate-spin" />
               Unlocking…
             </>
           ) : (

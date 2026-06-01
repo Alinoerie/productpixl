@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { StudioOverview } from "@/components/studio/studio-overview";
@@ -7,6 +6,7 @@ import { getActiveBrand } from "@/lib/brands";
 import { primaryListingCopy } from "@/lib/listing-copy";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
 import { Button } from "@/components/ui/button";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 export default async function ContentStudioOverviewPage({
   searchParams,

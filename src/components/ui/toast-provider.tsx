@@ -1,8 +1,8 @@
 "use client";
 
-import { AlertCircle, Check, X } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
+import { Check, Warning, X } from "@phosphor-icons/react";
 
 type ToastVariant = "success" | "error";
 
@@ -54,7 +54,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             {t.variant === "success" ? (
               <Check className="mt-0.5 h-4 w-4 shrink-0" />
             ) : (
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <Warning className="mt-0.5 h-4 w-4 shrink-0" />
             )}
             <p className="flex-1 leading-snug">{t.message}</p>
             <button

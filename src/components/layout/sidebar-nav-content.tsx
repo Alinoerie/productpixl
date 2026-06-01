@@ -8,16 +8,16 @@ import {
   Copy,
   FileText,
   FolderOpen,
-  Layers,
-  LayoutGrid,
+  Stack,
+
   Palette,
-  PenLine,
-  Sparkles,
+
+  Sparkle,
   Tag,
-  Wand2,
-  Plug,
-  Home,
-} from "lucide-react";
+  MagicWand,
+  PlugsConnected,
+  House,
+} from "@phosphor-icons/react";
 import type { BrandSummary } from "@/lib/brands";
 import { BrandSwitcher } from "@/components/layout/brand-switcher";
 import { CreditBadge } from "@/components/layout/credit-badge";
@@ -25,52 +25,26 @@ import { ProductPixlLogo, ProductPixlWordmark } from "@/components/brand/product
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
 import { cn } from "@/lib/utils";
 
-type NavItem = { href: string; label: string; icon: typeof Sparkles; lockable?: boolean; hint?: string };
+type NavItem = { href: string; label: string; icon: typeof Sparkle; lockable?: boolean; hint?: string };
 
 const studioNav: NavItem[] = [
-  { href: STUDIO_ROUTES.home, label: "Studio", icon: Home },
+  { href: STUDIO_ROUTES.home, label: "Studio", icon: House },
   { href: STUDIO_ROUTES.projects, label: "Projects", icon: FolderOpen },
   { href: STUDIO_ROUTES.images, label: "Images", icon: Camera, lockable: true },
   { href: STUDIO_ROUTES.copy, label: "Copy", icon: FileText, lockable: true },
 ];
 
-const createNav: NavItem[] = [
-  {
-    href: STUDIO_ROUTES.home,
-    label: "Content studio",
-    icon: PenLine,
-    hint: "Images, copy, and recent work",
-  },
-  {
-    href: STUDIO_ROUTES.aplus,
-    label: "A+ content",
-    icon: LayoutGrid,
-    hint: "Enhanced brand content modules",
-  },
-  {
-    href: STUDIO_ROUTES.images,
-    label: "Images",
-    icon: Camera,
-    lockable: true,
-  },
-  {
-    href: STUDIO_ROUTES.copy,
-    label: "Copy",
-    icon: Copy,
-    lockable: true,
-  },
-];
 
 const batchNav: NavItem[] = [
-  { href: "/batch/listing-builder", label: "Listing builder", icon: Layers },
+  { href: "/batch/listing-builder", label: "Listing builder", icon: Stack },
   { href: "/batch/copy", label: "Copy builder", icon: FileText },
   { href: "/batch/clone", label: "Clone catalog", icon: Copy },
 ];
 
 const integrationsNav: NavItem[] = [
-  { href: "/integrations/amazon", label: "Amazon", icon: Plug },
-  { href: "/integrations/shopify", label: "Shopify", icon: Plug },
-  { href: "/integrations/zapier", label: "Zapier & Make", icon: Plug },
+  { href: "/integrations/amazon", label: "Amazon", icon: PlugsConnected },
+  { href: "/integrations/shopify", label: "Shopify", icon: PlugsConnected },
+  { href: "/integrations/zapier", label: "Zapier & Make", icon: PlugsConnected },
 ];
 
 const brandNav: NavItem[] = [
@@ -84,18 +58,12 @@ const brandNav: NavItem[] = [
 ];
 
 const playbookNav: NavItem[] = [
-  { href: STUDIO_ROUTES.playbooks, label: "Expert playbooks", icon: Sparkles },
+  { href: STUDIO_ROUTES.playbooks, label: "Expert playbooks", icon: Sparkle },
   { href: STUDIO_ROUTES.myPlaybooks, label: "My playbooks", icon: BookOpen },
 ];
 
 const libraryNav: NavItem[] = [
-  { href: STUDIO_ROUTES.templates, label: "Visual templates", icon: Wand2 },
-  {
-    href: STUDIO_ROUTES.projects,
-    label: "Projects",
-    icon: FolderOpen,
-    hint: "All products and listing runs",
-  },
+  { href: STUDIO_ROUTES.templates, label: "Visual templates", icon: MagicWand },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -156,7 +124,7 @@ function NavSection({
               locked && "opacity-60"
             )}
           >
-            <item.icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+            <item.icon className="h-4 w-4 shrink-0" weight="regular" />
             {!collapsed ? <span>{item.label}</span> : null}
           </Link>
         );
@@ -210,29 +178,28 @@ export function SidebarNavContent({
 
       <nav className="flex-1 space-y-6 overflow-y-auto p-3" aria-label="Studio navigation">
         {/* Studio nav — main navigation */}
-        <NavSection title="Studio" items={studioNav} pathname={pathname} collapsed={false} onNavigate={onNavigate} studioLocked={studioLocked} />
-        {/* Create nav lives in the bottom bar on mobile — not duplicated here */}
-        <NavSection title="Brand" items={brandNav} pathname={pathname} collapsed={false} onNavigate={onNavigate} />
+        <NavSection title="Studio" items={studioNav} pathname={pathname} collapsed={collapsed} onNavigate={onNavigate} studioLocked={studioLocked} />
+        <NavSection title="Brand" items={brandNav} pathname={pathname} collapsed={collapsed} onNavigate={onNavigate} />
         {showAdvancedNav ? (
           <>
-            <NavSection title="Batch" items={batchNav} pathname={pathname} collapsed={false} onNavigate={onNavigate} />
+            <NavSection title="Batch" items={batchNav} pathname={pathname} collapsed={collapsed} onNavigate={onNavigate} />
             <NavSection
               title="Playbooks"
               items={playbookNav}
               pathname={pathname}
-              collapsed={false}
+              collapsed={collapsed}
               onNavigate={onNavigate}
             />
             <NavSection
               title="Integrations"
               items={integrationsNav}
               pathname={pathname}
-              collapsed={false}
+              collapsed={collapsed}
               onNavigate={onNavigate}
             />
           </>
         ) : null}
-        <NavSection title="Library" items={libraryNav} pathname={pathname} collapsed={false} onNavigate={onNavigate} />
+        <NavSection title="Library" items={libraryNav} pathname={pathname} collapsed={collapsed} onNavigate={onNavigate} />
       </nav>
 
       <div className={cn("space-y-2 border-t border-[var(--border)] p-3", collapsed && "px-2")}>

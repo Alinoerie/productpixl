@@ -1,6 +1,7 @@
 "use client";
 
 import { formatPipelinePhase } from "@/lib/status-labels";
+import { Warning } from "@phosphor-icons/react";
 import {
   formatElapsed,
   pipelineProgressPercent,
@@ -8,7 +9,6 @@ import {
 } from "@/lib/pipeline-progress";
 import { PIPELINE_ERROR, SUPPORT_EMAIL } from "@/lib/pipeline-errors";
 import { cn } from "@/lib/utils";
-import { AlertTriangle } from "lucide-react";
 
 export function PipelineProgressBar({
   status,
@@ -71,7 +71,7 @@ export function PipelineProgressBar({
       </div>
       {queuedStale ? (
         <p className="flex items-start gap-1.5 text-[11px] text-[var(--warning)]">
-          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <Warning className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           {PIPELINE_ERROR.queuedStale}{" "}
           <a
             href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("ProductPixl run stuck")}`}

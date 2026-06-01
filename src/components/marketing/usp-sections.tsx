@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
 import {
   USP_LEVERAGE_PLAYS,
   USP_PILLARS,

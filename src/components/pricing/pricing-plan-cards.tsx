@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckoutButton } from "@/components/pricing/checkout-button";
 import { PRICING_PLAN_COLUMNS, type PricingPlanColumn } from "@/lib/pricing-plans";
 import { cn } from "@/lib/utils";
+import { Check } from "@phosphor-icons/react";
 
 function PlanCta({
   plan,

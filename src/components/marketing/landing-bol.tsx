@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Globe, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MARKETPLACES } from "@/lib/marketplaces";
+import { Globe, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 
 export function LandingBol() {
   const eu = MARKETPLACES.filter((m) => m.id !== "AMAZON_US" && m.id !== "SHOPIFY");

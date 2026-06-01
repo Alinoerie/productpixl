@@ -1,9 +1,9 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
 import type { ProductAnalysis } from "@/lib/ai";
 import { usePanelEntrance } from "@/hooks/use-studio-gsap";
 import { cn } from "@/lib/utils";
+import { Sparkle } from "@phosphor-icons/react";
 
 const FIELD_MAP: { key: keyof ProductAnalysis; label: string; intakeKey?: string }[] = [
   { key: "productName", label: "Product name", intakeKey: "name" },
@@ -36,7 +36,7 @@ export function VisionAnalysisCard({
       )}
     >
       <div className="mb-3 flex items-center gap-2">
-        <Sparkles className="h-4 w-4 text-[var(--accent)]" />
+        <Sparkle className="h-4 w-4 text-[var(--accent)]" />
         <p className="text-sm font-semibold">Vision analysis</p>
         <span className="ml-auto rounded-full bg-[var(--success-bg)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--success)]">
           Auto-filled

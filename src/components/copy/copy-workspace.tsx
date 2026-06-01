@@ -3,7 +3,6 @@
 import { Suspense, useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Loader2, Save, Camera, RefreshCw, Copy, Plus, Trash2, FileText, Sparkles, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -38,6 +37,7 @@ import { UnsavedNavigationGuard } from "@/hooks/use-unsaved-navigation-guard";
 import { PIPELINE_ERROR, toSellerPipelineError } from "@/lib/pipeline-errors";
 import { PipelineErrorMessage } from "@/components/ui/pipeline-error-message";
 import { studioImagesHref } from "@/lib/studio-routes";
+import { ArrowsClockwise, Camera, CircleNotch, Copy, FileText, FloppyDisk, MagnifyingGlass, Plus, Sparkle, Trash } from "@phosphor-icons/react";
 
 type LinkedProduct = {
   id: string;
@@ -62,7 +62,7 @@ type LinkedProduct = {
 };
 
 const COPY_STEP_RAIL = [
-  { id: "details", label: "Product details", icon: Sparkles },
+  { id: "details", label: "Product details", icon: Sparkle },
   { id: "edit", label: "Edit copy", icon: FileText },
 ];
 
@@ -218,7 +218,7 @@ export function CopyWorkspace({
         setForm((prev) => ({ ...prev, name: data.title?.slice(0, 80) ?? prev.name }));
       }
       setAsinError("");
-      toast("ASIN found — listing pre-populated. Save to a project or generate images.");
+      toast("ASIN found — listing pre-populated. FloppyDisk to a project or generate images.");
     } catch {
       setAsinError("Could not fetch ASIN — enter details manually");
     } finally {
@@ -564,7 +564,7 @@ export function CopyWorkspace({
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Save failed");
+      if (!res.ok) throw new Error(data.error || "FloppyDisk failed");
       setProductId(data.productId);
       setFromGrader(false);
       // POLISH-61: suppress grader banner for 30 days
@@ -598,7 +598,7 @@ export function CopyWorkspace({
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Save failed");
+      if (!res.ok) throw new Error(data.error || "FloppyDisk failed");
       setSavedBaseline({
         title: copy.title,
         bullets: (copy.bullets as string[]) ?? [],
@@ -689,9 +689,9 @@ export function CopyWorkspace({
               className="shrink-0"
             >
               {asinLookupLoading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <CircleNotch className="h-4 w-4 animate-spin" />
               ) : (
-                <Search className="h-4 w-4" />
+                <MagnifyingGlass className="h-4 w-4" />
               )}
               <span className="ml-1.5 hidden sm:inline">Lookup</span>
             </Button>
@@ -921,7 +921,7 @@ export function CopyWorkspace({
       {loading && !copy?.title && (
         <Card className="border-[var(--accent)]/20 bg-[var(--accent-soft)]/20" aria-busy="true">
           <CardContent className="flex items-center gap-4 py-10">
-            <Loader2 className="h-8 w-8 animate-spin text-[var(--accent)]" />
+            <CircleNotch className="h-8 w-8 animate-spin text-[var(--accent)]" />
             <div>
               <p className="font-semibold">Writing your listing copy…</p>
               <p className="mt-1 text-sm text-[var(--muted-fg)]">
@@ -945,7 +945,7 @@ export function CopyWorkspace({
             <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3">
               <p className="font-medium">Edit copy — {linkedProduct.name}</p>
               <p className="mt-1 text-sm text-[var(--muted-fg)]">
-                Update title, bullets, and keywords below. Save to your project, or regenerate to replace with fresh AI
+                Update title, bullets, and keywords below. FloppyDisk to your project, or regenerate to replace with fresh AI
                 copy ({copyQuote.summary}).
               </p>
             </div>
@@ -969,8 +969,8 @@ export function CopyWorkspace({
               {showGraderImportBanner ? (
                 <>
                   <Button size="sm" disabled={saving} onClick={() => void saveDraftToProject()}>
-                    <Save className="h-4 w-4" />
-                    Save to project (free)
+                    <FloppyDisk className="h-4 w-4" />
+                    FloppyDisk to project (free)
                   </Button>
                   <GradeListingButton
                     listingCopy={{
@@ -1036,9 +1036,9 @@ export function CopyWorkspace({
                   onClick={() => void regenerateSection("title")}
                 >
                   {sectionRegenerating === "title" ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <CircleNotch className="h-3.5 w-3.5 animate-spin" />
                   ) : (
-                    <RefreshCw className="h-3.5 w-3.5" />
+                    <ArrowsClockwise className="h-3.5 w-3.5" />
                   )}
                   <span className="ml-1 hidden sm:inline">Regen · 1 cr</span>
                 </Button>
@@ -1128,9 +1128,9 @@ export function CopyWorkspace({
                       onClick={() => void regenerateSection("bullet", i)}
                     >
                       {sectionRegenerating === `bullet-${i}` ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        <CircleNotch className="h-3.5 w-3.5 animate-spin" />
                       ) : (
-                        <RefreshCw className="h-3.5 w-3.5" />
+                        <ArrowsClockwise className="h-3.5 w-3.5" />
                       )}
                       <span className="sr-only">Regenerate bullet {i + 1}</span>
                     </Button>
@@ -1156,7 +1156,7 @@ export function CopyWorkspace({
                           setCopy({ ...copy, bullets });
                         }}
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash className="h-3.5 w-3.5" />
                         <span className="sr-only">Remove bullet {i + 1}</span>
                       </Button>
                     ) : null}
@@ -1203,9 +1203,9 @@ export function CopyWorkspace({
                   onClick={() => void regenerateSection("description")}
                 >
                   {sectionRegenerating === "description" ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <CircleNotch className="h-3.5 w-3.5 animate-spin" />
                   ) : (
-                    <RefreshCw className="h-3.5 w-3.5" />
+                    <ArrowsClockwise className="h-3.5 w-3.5" />
                   )}
                   <span className="sr-only">Regenerate description</span>
                 </Button>
@@ -1244,9 +1244,9 @@ export function CopyWorkspace({
                   onClick={() => void regenerateSection("keywords")}
                 >
                   {sectionRegenerating === "keywords" ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <CircleNotch className="h-3.5 w-3.5 animate-spin" />
                   ) : (
-                    <RefreshCw className="h-3.5 w-3.5" />
+                    <ArrowsClockwise className="h-3.5 w-3.5" />
                   )}
                   <span className="sr-only">Regenerate keywords</span>
                 </Button>
@@ -1326,7 +1326,7 @@ export function CopyWorkspace({
                 disabled={lacksCredits || saving}
                 onClick={() => requestRegenerate()}
               >
-                <RefreshCw className="h-4 w-4" />
+                <ArrowsClockwise className="h-4 w-4" />
                 Regenerate ({copyQuote.total.toLocaleString()} credits)
               </Button>
             ) : null}
@@ -1336,7 +1336,7 @@ export function CopyWorkspace({
           </div>
           {isDirty ? (
             <p className="text-xs text-[var(--muted-fg)]">
-              Unsaved edits — save from the bar below on mobile, or use Save / ⌘/Ctrl+S on desktop.
+              Unsaved edits — save from the bar below on mobile, or use FloppyDisk / ⌘/Ctrl+S on desktop.
             </p>
           ) : null}
         </div>
@@ -1358,11 +1358,11 @@ export function CopyWorkspace({
           <Button className="w-full" size="sm" disabled={saving} onClick={saveCopy}>
             {saving ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Saving…
+                <CircleNotch className="h-4 w-4 animate-spin" /> Saving…
               </>
             ) : (
               <>
-                <Save className="h-4 w-4" /> Save to project
+                <FloppyDisk className="h-4 w-4" /> FloppyDisk to project
               </>
             )}
           </Button>
@@ -1373,7 +1373,7 @@ export function CopyWorkspace({
         enabled={Boolean(isDirty && productId)}
         onSave={saveCopy}
         title="Unsaved listing edits"
-        description="Save your copy changes before leaving Copy studio, or discard them to continue."
+        description="FloppyDisk your copy changes before leaving Copy studio, or discard them to continue."
       />
     </div>
   );

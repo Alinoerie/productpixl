@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DownloadSimple } from "@phosphor-icons/react";
 
 export function ExportDataSection() {
   const [exporting, setExporting] = useState(false);
@@ -36,11 +36,11 @@ export function ExportDataSection() {
       <div>
         <p className="text-sm font-medium">Export my data</p>
         <p className="mt-1 text-sm text-[var(--muted-fg)]">
-          Download a JSON copy of your profile, brands, products, assets, listing copies, and orders.
+          DownloadSimple a JSON copy of your profile, brands, products, assets, listing copies, and orders.
         </p>
       </div>
       <Button onClick={handleExport} disabled={exporting} variant="outline" size="sm">
-        <Download className="h-4 w-4" />
+        <DownloadSimple className="h-4 w-4" />
         {exporting ? "Exporting…" : "Export data"}
       </Button>
     </div>

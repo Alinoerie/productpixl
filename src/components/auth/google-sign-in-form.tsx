@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormStatus } from "react-dom";
-import { Loader2 } from "lucide-react";
+import { CircleNotch } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { GoogleIcon } from "@/components/ui/google-icon";
 
@@ -17,7 +17,7 @@ function SubmitButton() {
     >
       {pending ? (
         <>
-          <Loader2 className="h-5 w-5 animate-spin" />
+          <CircleNotch size={20} weight="regular" className="animate-spin" />
           Redirecting to Google…
         </>
       ) : (

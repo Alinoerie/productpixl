@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Palette, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Palette, X } from "@phosphor-icons/react";
 
 const DISMISS_KEY = "productpixl-brand-nudge-dismissed";
 

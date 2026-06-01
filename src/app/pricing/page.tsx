@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 import { NotifyMeForm } from "@/components/marketing/notify-me-form";
+import { MarketingPageShell } from "@/components/marketing/marketing-page-shell";
 
 export const metadata: Metadata = {
   title: "Pricing — ProductPixl",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+    <MarketingPageShell>
       {/* SECTION 1: Warning Banner */}
       <div className="border-b border-[var(--border)] bg-amber-900/20">
         <div className="mx-auto max-w-6xl px-4 py-3">
@@ -25,7 +26,7 @@ export default function PricingPage() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
         {/* SECTION 2: Pricing Hero */}
         <header className="text-center">
           <h1 className="font-display text-4xl tracking-tight md:text-5xl lg:text-6xl">
@@ -302,7 +303,7 @@ export default function PricingPage() {
         <section className="mt-20 text-center">
           <p className="text-[var(--muted-fg)]">Questions? Email us at <a href="mailto:hello@productpixl.com" className="text-[var(--accent)] hover:underline">hello@productpixl.com</a></p>
         </section>
-      </main>
-    </div>
+      </div>
+    </MarketingPageShell>
   );
 }

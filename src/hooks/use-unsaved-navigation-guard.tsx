@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CircleNotch } from "@phosphor-icons/react";
 
 export function UnsavedNavigationGuard({
   enabled,
@@ -122,7 +122,7 @@ export function UnsavedNavigationGuard({
           <Button type="button" size="sm" disabled={saving} onClick={saveAndLeave}>
             {saving ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Saving…
+                <CircleNotch className="h-4 w-4 animate-spin" /> Saving…
               </>
             ) : (
               "Save & leave"

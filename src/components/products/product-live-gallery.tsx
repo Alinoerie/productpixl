@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ProductImageGallery } from "@/components/products/product-image-gallery";
 import { ProductLiveStatus } from "@/components/products/product-live-status";
-import { Loader2 } from "lucide-react";
+import { CircleNotch } from "@phosphor-icons/react";
 
 type GalleryAsset = {
   id: string;
@@ -78,7 +78,7 @@ export function ProductLiveGallery({
       <div className="space-y-4">
         <ProductLiveStatus productId={productId} initialStatus={status} />
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] py-16 text-center">
-          <Loader2 className="h-8 w-8 animate-spin text-[var(--accent)]" />
+          <CircleNotch className="h-8 w-8 animate-spin text-[var(--accent)]" />
           <p className="mt-4 font-medium">Building your gallery…</p>
           <p className="mt-1 text-sm text-[var(--muted-fg)]">
             Images appear here as each module completes.

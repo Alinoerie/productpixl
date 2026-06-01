@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode, RefObject } from "react";
-import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Check } from "@phosphor-icons/react";
 
 export function StudioSuccessBanner({
   title,

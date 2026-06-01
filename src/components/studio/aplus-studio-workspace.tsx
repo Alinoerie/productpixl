@@ -22,11 +22,11 @@ import { cn } from "@/lib/utils";
 import { PipelineProgressBar } from "@/components/ui/pipeline-progress-bar";
 import type { PipelineStatusShape } from "@/lib/pipeline-progress";
 import { useToast } from "@/components/ui/toast-provider";
-import { Camera, Check, Images, Loader2, Sparkles } from "lucide-react";
 import { type MarketplaceId } from "@/lib/marketplaces";
 import { getVisualTemplate } from "@/lib/templates/catalog";
 import { PIPELINE_ERROR, toSellerPipelineError } from "@/lib/pipeline-errors";
 import { PipelineErrorMessage } from "@/components/ui/pipeline-error-message";
+import { Camera, Check, CircleNotch, Images, Sparkle } from "@phosphor-icons/react";
 import {
   APLUS_MODULE_LIBRARY,
   DEFAULT_APLUS_MODULE_IDS,
@@ -463,7 +463,7 @@ export function AplusStudioWorkspace({
               onClick={() => setStep(1)}
             >
               Review prompts
-              <Sparkles className="ml-2 h-4 w-4" />
+              <Sparkle className="ml-2 h-4 w-4" />
             </Button>
           </div>
           <div className="space-y-4">
@@ -487,7 +487,7 @@ export function AplusStudioWorkspace({
         <div className="space-y-6">
           {planningPrompts ? (
             <p className="flex items-center gap-2 text-sm text-[var(--muted-fg)]">
-              <Loader2 className="h-4 w-4 animate-spin" /> Building A+ prompt plan…
+              <CircleNotch className="h-4 w-4 animate-spin" /> Building A+ prompt plan…
             </p>
           ) : null}
           {promptPlan.map((item, idx) => (
@@ -537,7 +537,7 @@ export function AplusStudioWorkspace({
             </>
           ) : (
             <p className="flex items-center gap-2 text-sm text-[var(--muted-fg)]">
-              <Loader2 className="h-4 w-4 animate-spin" /> Generating A+ modules…
+              <CircleNotch className="h-4 w-4 animate-spin" /> Generating A+ modules…
             </p>
           )}
           {completedAssets.length > 0 ? (

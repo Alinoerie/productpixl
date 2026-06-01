@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Camera, CreditCard, FileText, Lock, Palette, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { hasPaidCredits } from "@/lib/credits-access";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
+import { Camera, CreditCard, FileText, Lock, Palette, Sparkle } from "@phosphor-icons/react";
 
 const actions = [
   {
@@ -27,7 +27,7 @@ const actions = [
     href: "/grader",
     label: "Free grader",
     desc: "Score before you publish",
-    icon: Sparkles,
+    icon: Sparkle,
     accent: "text-[var(--ink)] bg-[var(--muted)]",
     requiresCredits: false,
   },

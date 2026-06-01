@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
-import { Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { createContext, useContext, useState } from "react";
+import { SidebarSimple } from "@phosphor-icons/react";
 
 const SidebarContext = createContext({
   collapsed: false,
@@ -12,13 +12,11 @@ const SidebarContext = createContext({
 });
 
 export function SidebarProvider({ children }: { children: React.ReactNode }) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("pp-sidebar-collapsed") === "1";
+  });
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const stored = localStorage.getItem("pp-sidebar-collapsed");
-    if (stored === "1") setCollapsed(true);
-  }, []);
 
   function toggle() {
     setCollapsed((value) => {
@@ -48,27 +46,17 @@ export function useSidebar() {
 }
 
 export function SidebarToggle() {
-  const { collapsed, toggle, openMobile } = useSidebar();
+  const { collapsed, toggle } = useSidebar();
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={openMobile}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted-fg)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] md:hidden"
-        aria-label="Open menu"
-      >
-        <Menu className="h-5 w-5" />
-      </button>
-      <button
-        type="button"
-        onClick={toggle}
-        className="hidden min-h-11 items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--muted-fg)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] md:inline-flex"
-        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-      >
-        {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
-        {collapsed ? "Expand" : "Collapse"}
-      </button>
-    </>
+    <button
+      type="button"
+      onClick={toggle}
+      className="hidden min-h-11 items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--muted-fg)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] md:inline-flex"
+      aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+    >
+      {collapsed ? <SidebarSimple className="h-4 w-4" weight="regular" /> : <SidebarSimple className="h-4 w-4" weight="regular" style={{ transform: "scaleX(-1)" }} />}
+      {collapsed ? "Expand" : "Collapse"}
+    </button>
   );
 }

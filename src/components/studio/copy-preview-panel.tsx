@@ -25,7 +25,7 @@ export function CopyPreviewPanel({
 
   return (
     <div
-      className={cn("rounded-xl border border-[var(--border)] bg-white p-4 font-[Inter,system-ui,sans-serif] text-[#0f1111] shadow-sm dark:bg-[#0f1111] dark:text-[#f7fafa]", className)}
+      className={cn("rounded-xl border border-[var(--border)] bg-white p-4 font-[Geist,system-ui,sans-serif] text-[#0f1111] shadow-sm dark:bg-[#0f1111] dark:text-[#f7fafa]", className)}
       style={{ ["--brand-primary" as string]: profile.primaryColor }}
     >
       <div className="mb-3 flex items-start justify-between gap-2">

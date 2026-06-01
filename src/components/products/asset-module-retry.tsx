@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Loader2, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast-provider";
 import { fetchJson } from "@/lib/fetch-json";
 import { formatModuleLabel } from "@/lib/status-labels";
+import { ArrowCounterClockwise, CircleNotch } from "@phosphor-icons/react";
 
 const RETRY_HINT =
   "Regenerate this module from scratch with improved composition, lighting, and product clarity.";
@@ -58,11 +58,11 @@ export function AssetModuleRetry({
       <Button type="button" variant="outline" size="sm" className="w-full" disabled={loading} onClick={retry}>
         {loading ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" /> Retrying…
+            <CircleNotch className="h-4 w-4 animate-spin" /> Retrying…
           </>
         ) : (
           <>
-            <RotateCcw className="h-4 w-4" />
+            <ArrowCounterClockwise className="h-4 w-4" />
             Retry {formatModuleLabel(moduleId)} · {creditCost.toLocaleString()} credits
           </>
         )}

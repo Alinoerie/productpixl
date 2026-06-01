@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { isCheckoutLive } from "@/lib/checkout";
+import { CreditCard } from "@phosphor-icons/react/dist/ssr";
 
 export function CreditsPaywallBanner({ compact = false }: { compact?: boolean }) {
   const checkoutLive = isCheckoutLive();

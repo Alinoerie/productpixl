@@ -1,6 +1,6 @@
-import { Camera, FileText, Wand2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { typicalCopyRunCredits, typicalImageRunCredits } from "@/lib/credit-pricing";
+import { Camera, FileText, MagicWand } from "@phosphor-icons/react/dist/ssr";
 
 const uses = [
   {
@@ -16,7 +16,7 @@ const uses = [
     cost: `from ~${typicalCopyRunCredits()} credits`,
   },
   {
-    icon: Wand2,
+    icon: MagicWand,
     label: "Spot edit or retry",
     detail: "Single-module refinement — scales with module and project detail",
     cost: "Varies per image",

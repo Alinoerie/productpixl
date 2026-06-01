@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { Check, ChevronDown, Plus, Search } from "lucide-react";
 import type { BrandSummary } from "@/lib/brands";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { CaretDown, Check, MagnifyingGlass, Plus } from "@phosphor-icons/react";
 
 export function BrandSwitcherPill({
   brands,
@@ -72,18 +72,18 @@ export function BrandSwitcherPill({
           {initial}
         </span>
         <span className="truncate font-medium">{activeBrandName || "Select brand"}</span>
-        <ChevronDown className={cn("h-4 w-4 shrink-0 text-[var(--muted-fg)] transition-transform", open && "rotate-180")} />
+        <CaretDown className={cn("h-4 w-4 shrink-0 text-[var(--muted-fg)] transition-transform", open && "rotate-180")} />
       </button>
 
       {open ? (
         <div className="absolute right-0 z-50 mt-2 w-[min(100vw-2rem,280px)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-lg)]">
           <div className="border-b border-[var(--border)] p-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-fg)]" />
+              <MagnifyingGlass className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-fg)]" />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search brands…"
+                placeholder="MagnifyingGlass brands…"
                 className="h-9 pl-8 text-sm"
               />
             </div>

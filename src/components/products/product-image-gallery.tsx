@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Download, X, ZoomIn } from "lucide-react";
 import { formatModuleLabel } from "@/lib/status-labels";
 import { toSellerAssetError } from "@/lib/pipeline-errors";
 import { AssetSpotEdit } from "@/components/products/asset-spot-edit";
 import { AssetModuleRetry } from "@/components/products/asset-module-retry";
 import { cn } from "@/lib/utils";
+import { CaretLeft, CaretRight, DownloadSimple, MagnifyingGlassPlus, X } from "@phosphor-icons/react";
 
 type GalleryAsset = {
   id: string;
@@ -206,7 +206,7 @@ export function ProductImageGallery({
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                     <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">
-                      <ZoomIn className="h-4 w-4" />
+                      <MagnifyingGlassPlus className="h-4 w-4" />
                     </span>
                   </button>
                 ) : a.status === "FAILED" ? (
@@ -287,7 +287,7 @@ export function ProductImageGallery({
                 }}
                 aria-label="Previous image"
               >
-                <ChevronLeft className="h-6 w-6" />
+                <CaretLeft className="h-6 w-6" />
               </button>
               <button
                 type="button"
@@ -298,7 +298,7 @@ export function ProductImageGallery({
                 }}
                 aria-label="Next image"
               >
-                <ChevronRight className="h-6 w-6" />
+                <CaretRight className="h-6 w-6" />
               </button>
             </>
           ) : null}
@@ -322,8 +322,8 @@ export function ProductImageGallery({
                 className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-sm text-white hover:bg-white/20"
                 onClick={() => void downloadLightboxImage()}
               >
-                <Download className="h-4 w-4" />
-                Download
+                <DownloadSimple className="h-4 w-4" />
+                DownloadSimple
               </button>
             </div>
           </div>

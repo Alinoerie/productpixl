@@ -106,7 +106,7 @@ export default function GalleryPage() {
       : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="min-h-[100dvh] bg-[var(--background)]">
       {/* ─── Hero ─────────────────────────────────────────── */}
       <section className="relative pt-20 pb-16 px-4 overflow-hidden">
         {/* Warm radial glow */}

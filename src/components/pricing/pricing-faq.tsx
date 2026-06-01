@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
 import { PRICING_FAQ } from "@/lib/pricing-plans";
 import { cn } from "@/lib/utils";
+import { CaretDown } from "@phosphor-icons/react";
 
 export function PricingFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -39,7 +39,7 @@ export function PricingFaq() {
                 onClick={() => setOpenIndex(open ? null : index)}
               >
                 {item.q}
-                <ChevronDown
+                <CaretDown
                   className={cn("h-4 w-4 shrink-0 text-[var(--muted-fg)] transition-transform", open && "rotate-180")}
                   aria-hidden
                 />

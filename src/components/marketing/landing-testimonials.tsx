@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Star } from "@phosphor-icons/react/dist/ssr";
 
 interface Testimonial {
   quote: string;

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Check } from "lucide-react";
+import { Check } from "@phosphor-icons/react/dist/ssr";
 import { auth, signIn } from "@/lib/auth";
 import { isEmailAuthConfigured } from "@/lib/email/magic-link";
 import { GoogleSignInForm } from "@/components/auth/google-sign-in-form";
@@ -54,7 +54,7 @@ export default async function LoginPage({
   }
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-[100dvh]">
       <div className="hidden w-1/2 flex-col justify-between bg-[var(--ink)] p-12 text-white lg:flex">
         <Link href="/" className="flex items-center gap-2">
           <ProductPixlWordmark size={48} textClassName="text-white" priority />

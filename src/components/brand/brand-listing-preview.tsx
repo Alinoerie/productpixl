@@ -1,5 +1,5 @@
-import { Check, Circle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Check, Circle } from "@phosphor-icons/react/dist/ssr";
 
 type PreviewProfile = {
   displayName?: string | null;

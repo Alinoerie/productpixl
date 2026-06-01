@@ -11,8 +11,8 @@ import { CategoryCombobox } from "@/components/product/category-combobox";
 import type { ProductIntakeData } from "@/lib/product-intake";
 import { type MarketplaceId } from "@/lib/marketplaces";
 import { getMarketplace } from "@/lib/marketplaces";
-import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CaretDown } from "@phosphor-icons/react";
 
 export function ProductIntakeFields({
   form,
@@ -107,7 +107,7 @@ export function ProductIntakeFields({
               More detail helps prompts — skip if you are in a hurry.
             </p>
           </div>
-          <ChevronDown className={cn("h-4 w-4 shrink-0 transition-transform", optionalOpen && "rotate-180")} />
+          <CaretDown className={cn("h-4 w-4 shrink-0 transition-transform", optionalOpen && "rotate-180")} />
         </button>
 
         {optionalOpen ? (

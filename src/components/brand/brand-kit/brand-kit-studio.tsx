@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Eye, Loader2, Sparkles, X } from "lucide-react";
 import { BrandKitImpact } from "@/components/brand/brand-kit-impact";
 import { BrandSwitcherPill } from "@/components/brand/brand-kit/brand-switcher-pill";
 import { ColorPickerSplit } from "@/components/brand/brand-kit/color-picker-split";
+import { CircleNotch, Eye, Sparkle, X } from "@phosphor-icons/react";
 import {
   DividerLabel,
   FieldLabel,
@@ -508,7 +508,7 @@ export function BrandKitStudio({
             <div className="flex items-center gap-3">
               <DividerLabel>Identity</DividerLabel>
               <SaveChip visible={savedSections.has("identity")} />
-              {savingSection === "identity" ? <Loader2 className="h-3 w-3 animate-spin text-[var(--muted-fg)]" /> : null}
+              {savingSection === "identity" ? <CircleNotch className="h-3 w-3 animate-spin text-[var(--muted-fg)]" /> : null}
             </div>
 
             <FieldLabel hint="Shown on Amazon, Bol.com, and Shopify PDPs">Brand name</FieldLabel>
@@ -526,7 +526,7 @@ export function BrandKitStudio({
               <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--muted-fg)]">
                 Amazon listing preview
               </p>
-              <p className="mt-1 font-[Inter,system-ui,sans-serif] text-sm text-[var(--foreground)]">
+              <p className="mt-1 font-[Geist,system-ui,sans-serif] text-sm text-[var(--foreground)]">
                 <span className="text-[var(--muted-fg)]">Visit the </span>
                 <span className="font-medium">{profile.displayName?.trim() || "Your Brand"} Store</span>
               </p>
@@ -551,9 +551,9 @@ export function BrandKitStudio({
                   aria-label="Suggest taglines"
                 >
                   {generatingTaglines ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <CircleNotch className="h-4 w-4 animate-spin" />
                   ) : (
-                    <Sparkles className="h-4 w-4 text-[var(--accent)]" />
+                    <Sparkle className="h-4 w-4 text-[var(--accent)]" />
                   )}
                 </Button>
                 {taglineMenuOpen && taglineSuggestionsList.length ? (
@@ -676,7 +676,7 @@ export function BrandKitStudio({
                   </button>
                 </>
               ) : uploadingLogo ? (
-                <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-fg)]" />
+                <CircleNotch className="h-5 w-5 animate-spin text-[var(--muted-fg)]" />
               ) : (
                 <label className="cursor-pointer px-2 text-center text-[11px] text-[var(--muted-fg)]">
                   Drop or click
@@ -782,7 +782,7 @@ export function BrandKitStudio({
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4" />
+                  <Sparkle className="h-4 w-4" />
                   Generate with AI
                 </>
               )}

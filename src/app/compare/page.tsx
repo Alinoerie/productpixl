@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { auth } from "@/lib/auth";
 import { MarketingPageShell } from "@/components/marketing/marketing-page-shell";
 import { MarketingHero } from "@/components/marketing/motion/marketing-hero";
@@ -29,7 +29,7 @@ export default async function ComparePage() {
           <Button asChild size="lg" className="m-action rounded-xl">
             <Link href={session ? STUDIO_ROUTES.images : "/login"}>
               {session ? "Start generating" : "Get started free"}
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" weight="regular" />
             </Link>
           </Button>
         }

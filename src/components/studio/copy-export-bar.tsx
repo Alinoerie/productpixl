@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Copy, Download, FileText, Loader2, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast-provider";
+import { CircleNotch, Copy, DownloadSimple, FileText, FloppyDisk } from "@phosphor-icons/react";
 import {
   formatListingCsv,
   formatListingPlain,
@@ -77,13 +77,13 @@ export function CopyExportBar({
         .txt
       </Button>
       <Button type="button" variant="outline" size="sm" onClick={downloadCsv}>
-        <Download className="h-4 w-4" />
+        <DownloadSimple className="h-4 w-4" />
         .csv
       </Button>
       {onSave ? (
         <Button type="button" size="sm" disabled={saving} onClick={onSave}>
-          {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          Save project
+          {saving ? <CircleNotch className="h-4 w-4 animate-spin" /> : <FloppyDisk className="h-4 w-4" />}
+          FloppyDisk project
         </Button>
       ) : null}
       {productId ? (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { auth } from "@/lib/auth";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ export default async function NotFound() {
   const signedIn = Boolean(session?.user?.id);
 
   return (
-    <main id="main" className="flex min-h-screen flex-col items-center justify-center bg-hero-glow px-4 text-center">
+    <main id="main" className="flex min-h-[100dvh] flex-col items-center justify-center bg-hero-glow px-4 text-center">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">404</p>
       <h1 className="mt-4 font-serif text-4xl md:text-5xl">Page not found</h1>
       <p className="mt-4 max-w-md text-[var(--muted-fg)]">

@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, Copy, Check } from "lucide-react";
 import { StudioPageShell } from "@/components/layout/studio-page-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { Check, CircleNotch, Copy } from "@phosphor-icons/react";
 
 interface ZapierIntegrationProps {
   userId: string;
@@ -203,7 +203,7 @@ export function ZapierIntegration({ userId, webhookUrl, userEmail }: ZapierInteg
                   />
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
-                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                  {loading ? <CircleNotch className="h-4 w-4 animate-spin" /> : null}
                   Join waitlist
                 </Button>
               </form>

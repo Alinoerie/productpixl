@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
-import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SHOWCASE_CASE_STUDIES, type ShowcaseCaseStudy } from "@/lib/showcase";
 import { prefersReducedMotion } from "@/hooks/use-studio-gsap";
 import { MKT_DURATION, MKT_EASE } from "@/lib/marketing-motion";
 import { GalleryBeforeAfter } from "@/components/gallery/gallery-before-after";
+import { ArrowRight } from "@phosphor-icons/react";
 
 function CaseStudyPanel({ study, panelId }: { study: ShowcaseCaseStudy; panelId: string }) {
   const highlightModules = study.source

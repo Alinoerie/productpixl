@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition, useRef } from "react";
-import { Loader2, Search, ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
+import { CaretDown, CaretUp, CaretUpDown, CircleNotch, MagnifyingGlass } from "@phosphor-icons/react";
 
 const STATUS_OPTIONS = [
   { value: "", label: "All statuses" },
@@ -48,11 +48,11 @@ type SortField = "updatedAt" | "createdAt" | "name" | "status";
 
 function SortIcon({ field, currentSort, currentOrder }: { field: SortField; currentSort: string; currentOrder: string }) {
   if (currentSort !== field) {
-    return <ChevronsUpDown className="h-3 w-3 inline-block ml-1 opacity-40" />;
+    return <CaretUpDown className="h-3 w-3 inline-block ml-1 opacity-40" />;
   }
   return currentOrder === "asc"
-    ? <ChevronUp className="h-3 w-3 inline-block ml-1" />
-    : <ChevronDown className="h-3 w-3 inline-block ml-1" />;
+    ? <CaretUp className="h-3 w-3 inline-block ml-1" />
+    : <CaretDown className="h-3 w-3 inline-block ml-1" />;
 }
 
 function SearchableSlugSelect({
@@ -103,7 +103,7 @@ function SearchableSlugSelect({
         <span className="flex-1 truncate">
           {value ? `${label}: ${value}` : placeholder}
         </span>
-        <ChevronsUpDown className="h-3 w-3 flex-shrink-0 opacity-50" />
+        <CaretUpDown className="h-3 w-3 flex-shrink-0 opacity-50" />
       </button>
       {open && (
         <div className="absolute z-50 mt-1 w-full rounded-md border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-md)]">
@@ -111,7 +111,7 @@ function SearchableSlugSelect({
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={`Search ${label.toLowerCase()}…`}
+              placeholder={`MagnifyingGlass ${label.toLowerCase()}…`}
               className="h-7 text-xs"
               autoFocus
               onKeyDown={(e) => {
@@ -249,7 +249,7 @@ export function ProjectsFilterBar({
           {filtered !== total ? ` of ${total}` : ""} project{filtered === 1 ? "" : "s"}
           {isPending ? (
             <span className="ml-2 inline-flex items-center gap-1 text-[var(--accent)]">
-              <Loader2 className="h-3 w-3 animate-spin" aria-hidden />
+              <CircleNotch className="h-3 w-3 animate-spin" aria-hidden />
               Updating…
             </span>
           ) : null}
@@ -298,7 +298,7 @@ export function ProjectsFilterBar({
         </div>
       ) : null}
       <div className="relative max-w-md">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-fg)]" />
+        <MagnifyingGlass className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-fg)]" />
         <Input
           name="q"
           value={search}
@@ -309,9 +309,9 @@ export function ProjectsFilterBar({
               push({ q: search.trim() });
             }
           }}
-          placeholder="Search by product name…"
+          placeholder="MagnifyingGlass by product name…"
           className="pl-9"
-          aria-label="Search projects"
+          aria-label="MagnifyingGlass projects"
         />
       </div>
       <div className="flex flex-wrap gap-2">

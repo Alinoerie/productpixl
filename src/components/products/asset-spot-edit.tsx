@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Loader2, Wand2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/toast-provider";
 import { fetchJson } from "@/lib/fetch-json";
 import { formatModuleLabel } from "@/lib/status-labels";
+import { CircleNotch, MagicWand } from "@phosphor-icons/react";
 
 export function AssetSpotEdit({
   productId,
@@ -66,7 +66,7 @@ export function AssetSpotEdit({
         className="mt-3 w-full"
         onClick={() => setOpen(true)}
       >
-        <Wand2 className="h-4 w-4" />
+        <MagicWand className="h-4 w-4" />
         Refine {formatModuleLabel(moduleId)} · {creditCost.toLocaleString()} credits
       </Button>
     );
@@ -117,11 +117,11 @@ export function AssetSpotEdit({
       >
         {loading ? (
           <>
-            <Loader2 className="h-4 w-4 animate-spin" /> Regenerating…
+            <CircleNotch className="h-4 w-4 animate-spin" /> Regenerating…
           </>
         ) : (
           <>
-            <Wand2 className="h-4 w-4" /> Run spot edit
+            <MagicWand className="h-4 w-4" /> Run spot edit
           </>
         )}
       </Button>

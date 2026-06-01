@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { CreditCard, Receipt } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
@@ -16,6 +15,7 @@ import { formatOrderStatus } from "@/lib/status-labels";
 import { StudioPageShell } from "@/components/layout/studio-page-shell";
 import { getAccountJourney } from "@/lib/user-journey";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
+import { CreditCard, Receipt } from "@phosphor-icons/react/dist/ssr";
 
 function formatAmount(cents: number, currency = "EUR") {
   return new Intl.NumberFormat(undefined, { style: "currency", currency }).format(cents / 100);

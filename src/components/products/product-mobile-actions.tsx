@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { studioCopyHref, studioImagesHref } from "@/lib/studio-routes";
 import { ResetStuckRunButton } from "@/components/products/reset-stuck-run-button";
-import { Loader2, Save } from "lucide-react";
 import { GradeListingButton } from "@/components/products/grade-listing-button";
 import { useProductEdit } from "@/components/products/product-edit-context";
 import { Button } from "@/components/ui/button";
+import { CircleNotch, FloppyDisk } from "@phosphor-icons/react";
 
 export function ProductMobileActions({
   productId,
@@ -50,11 +50,11 @@ export function ProductMobileActions({
           >
             {edit.listingSaving ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Saving…
+                <CircleNotch className="h-4 w-4 animate-spin" /> Saving…
               </>
             ) : (
               <>
-                <Save className="h-4 w-4" /> Save copy changes
+                <FloppyDisk className="h-4 w-4" /> FloppyDisk copy changes
               </>
             )}
           </Button>

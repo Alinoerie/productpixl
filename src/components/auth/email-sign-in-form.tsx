@@ -1,10 +1,10 @@
 "use client";
 
 import { useFormStatus } from "react-dom";
-import { Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { CircleNotch, Envelope } from "@phosphor-icons/react";
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -12,12 +12,12 @@ function SubmitButton() {
     <Button type="submit" className="h-11 w-full rounded-xl" size="lg" disabled={pending}>
       {pending ? (
         <>
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <CircleNotch className="h-4 w-4 animate-spin" />
           Sending link…
         </>
       ) : (
         <>
-          <Mail className="h-4 w-4" />
+          <Envelope className="h-4 w-4" />
           Email me a sign-in link
         </>
       )}

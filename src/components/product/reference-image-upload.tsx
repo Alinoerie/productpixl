@@ -1,10 +1,10 @@
 "use client";
 
-import { Loader2, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/toast-provider";
 import { fetchJson } from "@/lib/fetch-json";
+import { CircleNotch, UploadSimple, X } from "@phosphor-icons/react";
 
 const MAX_REFERENCE_IMAGES = 3;
 
@@ -31,11 +31,11 @@ export function ReferenceImageUpload({
         method: "POST",
         body: fd,
       });
-      if (!ok || !data.url) throw new Error(data.error || "Upload failed");
+      if (!ok || !data.url) throw new Error(data.error || "UploadSimple failed");
       onChange([...urls, data.url]);
       toast("Reference image added");
     } catch (e) {
-      toast(e instanceof Error ? e.message : "Upload failed", "error");
+      toast(e instanceof Error ? e.message : "UploadSimple failed", "error");
     }
   };
 
@@ -69,8 +69,8 @@ export function ReferenceImageUpload({
       ) : null}
       {urls.length < MAX_REFERENCE_IMAGES ? (
         <label className="flex min-h-[120px] cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border)] bg-[var(--muted)]/20 p-4 text-center text-sm text-[var(--muted-fg)] hover:border-[var(--accent)]/40">
-          {disabled ? <Loader2 className="h-5 w-5 animate-spin" /> : <Upload className="h-5 w-5" />}
-          <span className="mt-2">Upload reference image</span>
+          {disabled ? <CircleNotch className="h-5 w-5 animate-spin" /> : <UploadSimple className="h-5 w-5" />}
+          <span className="mt-2">UploadSimple reference image</span>
           <input
             type="file"
             accept="image/*"

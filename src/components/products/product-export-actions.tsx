@@ -5,10 +5,10 @@ import Link from "next/link";
 import { studioCopyHref, studioImagesHref } from "@/lib/studio-routes";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Check, Circle, Copy, Download, ImageIcon, Loader2, FileText } from "lucide-react";
 import { useToast } from "@/components/ui/toast-provider";
 import { GradeListingButton } from "@/components/products/grade-listing-button";
 import { downloadExportPack as buildExportPack, downloadGalleryZip, type ImageExportFormat } from "@/lib/download-export-pack";
+import { Check, Circle, CircleNotch, Copy, DownloadSimple, FileText, Image } from "@phosphor-icons/react";
 import {
   formatListingCsv,
   formatListingPlain,
@@ -54,13 +54,13 @@ export function ProductExportActions({
       ? "Bol.com .txt"
       : marketplaceId === "SHOPIFY"
         ? "Shopify .txt"
-        : "Download .txt";
+        : "DownloadSimple .txt";
   const listingCsvLabel =
     marketplaceId === "BOL_NL"
       ? "Bol.com CSV"
       : marketplaceId === "SHOPIFY"
         ? "Shopify CSV"
-        : "Download .csv";
+        : "DownloadSimple .csv";
   const exportPackLabel =
     marketplaceId === "BOL_NL"
       ? "Bol.com export pack"
@@ -174,7 +174,7 @@ export function ProductExportActions({
       });
       toast(`Downloaded ${slug}-gallery.zip (${saved} image${saved === 1 ? "" : "s"})`);
     } catch {
-      toast("Download failed — open images individually or try again", "error");
+      toast("DownloadSimple failed — open images individually or try again", "error");
     } finally {
       setDownloading(false);
       setDownloadProgress(null);
@@ -224,7 +224,7 @@ export function ProductExportActions({
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button asChild>
               <Link href={studioImagesHref({ productId })}>
-                <ImageIcon className="h-4 w-4" />
+                <Image className="h-4 w-4" />
                 Run image studio
               </Link>
             </Button>
@@ -291,12 +291,12 @@ export function ProductExportActions({
           >
             {packDownloading ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <CircleNotch className="h-4 w-4 animate-spin" />
                 {downloadProgress ?? "Packing export…"}
               </>
             ) : (
               <>
-                <Download className="h-4 w-4" />
+                <DownloadSimple className="h-4 w-4" />
                 {exportPackLabel}
               </>
             )}
@@ -335,13 +335,13 @@ export function ProductExportActions({
               >
                 {downloading ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <CircleNotch className="h-4 w-4 animate-spin" />
                     {downloadProgress ? `Packing ${downloadProgress}…` : "Packing ZIP…"}
                   </>
                 ) : (
                   <>
-                    <Download className="h-4 w-4" />
-                    Download gallery.zip ({completedImages.length})
+                    <DownloadSimple className="h-4 w-4" />
+                    DownloadSimple gallery.zip ({completedImages.length})
                   </>
                 )}
               </Button>
@@ -354,16 +354,16 @@ export function ProductExportActions({
                 {copied === "listing" ? "Copied" : `Copy for ${marketplace.label}`}
               </Button>
               <Button type="button" variant="outline" size="sm" onClick={exportListingTxt}>
-                <Download className="h-4 w-4" />
+                <DownloadSimple className="h-4 w-4" />
                 {listingTxtLabel}
               </Button>
               <Button type="button" variant="outline" size="sm" onClick={exportListingCsv}>
-                <Download className="h-4 w-4" />
+                <DownloadSimple className="h-4 w-4" />
                 {listingCsvLabel}
               </Button>
               <Button type="button" variant="outline" size="sm" onClick={exportListingJson}>
-                <Download className="h-4 w-4" />
-                Download JSON
+                <DownloadSimple className="h-4 w-4" />
+                DownloadSimple JSON
               </Button>
               <GradeListingButton
                 productId={productId}

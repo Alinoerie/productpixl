@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Camera, FileText, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { studioCopyHref, studioImagesHref } from "@/lib/studio-routes";
+import { Camera, FileText, Package } from "@phosphor-icons/react/dist/ssr";
 
 const STEPS = [
   {

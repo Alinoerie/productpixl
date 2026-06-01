@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Check, Copy, Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -11,6 +10,7 @@ import { CharCounter, LimitWarning } from "@/components/ui/char-counter";
 import { useToast } from "@/components/ui/toast-provider";
 import { useProductEdit } from "@/components/products/product-edit-context";
 import { AMAZON_BULLET_MAX, AMAZON_TITLE_MAX } from "@/lib/amazon-limits";
+import { Check, CircleNotch, Copy, FloppyDisk, Plus, Trash } from "@phosphor-icons/react";
 
 export function ProductListingPanel({
   productId,
@@ -87,7 +87,7 @@ export function ProductListingPanel({
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Save failed");
+      if (!res.ok) throw new Error(data.error || "FloppyDisk failed");
       setSaved({ title, bullets, description, keywords });
       toast("Listing copy saved");
     } catch (e) {
@@ -156,11 +156,11 @@ export function ProductListingPanel({
           >
             {saving ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Saving…
+                <CircleNotch className="h-4 w-4 animate-spin" /> Saving…
               </>
             ) : (
               <>
-                <Save className="h-4 w-4" /> Save changes
+                <FloppyDisk className="h-4 w-4" /> FloppyDisk changes
               </>
             )}
           </Button>
@@ -256,7 +256,7 @@ export function ProductListingPanel({
                       className="h-8 px-2 text-[var(--muted-fg)] hover:text-[var(--error)]"
                       onClick={() => setBullets(bullets.filter((_, idx) => idx !== i))}
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash className="h-3.5 w-3.5" />
                       <span className="sr-only">Remove bullet {i + 1}</span>
                     </Button>
                   ) : null}
@@ -354,7 +354,7 @@ export function ProductListingPanel({
 
       {isDirty ? (
         <p className="mt-4 text-xs text-[var(--muted-fg)]">
-          Unsaved edits — save from the bar below on mobile, or use Save / ⌘/Ctrl+S on desktop.
+          Unsaved edits — save from the bar below on mobile, or use FloppyDisk / ⌘/Ctrl+S on desktop.
         </p>
       ) : null}
     </section>

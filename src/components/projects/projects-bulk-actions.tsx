@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, Trash2, Download, RotateCcw } from "lucide-react";
 import JSZip from "jszip";
 import { Button } from "@/components/ui/button";
+import { ArrowCounterClockwise, CircleNotch, DownloadSimple, Trash } from "@phosphor-icons/react";
 import {
   formatListingCsv,
   formatListingPlain,
@@ -142,7 +142,7 @@ export function ProjectsBulkActions({
         disabled={status === "loading"}
         onClick={() => void runAction("export-meta")}
       >
-        {status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+        {status === "loading" ? <CircleNotch className="h-4 w-4 animate-spin" /> : <DownloadSimple className="h-4 w-4" />}
         Export ZIP
       </Button>
       <Button
@@ -152,7 +152,7 @@ export function ProjectsBulkActions({
         disabled={status === "loading"}
         onClick={() => void runAction("rerun-playbook")}
       >
-        <RotateCcw className="h-4 w-4" />
+        <ArrowCounterClockwise className="h-4 w-4" />
         Re-run playbook
       </Button>
       <Button
@@ -162,7 +162,7 @@ export function ProjectsBulkActions({
         disabled={status === "loading"}
         onClick={() => void runAction("delete")}
       >
-        <Trash2 className="h-4 w-4" />
+        <Trash className="h-4 w-4" />
         Delete
       </Button>
       <button type="button" className="text-sm text-[var(--muted-fg)] underline-offset-2 hover:underline" onClick={onClear}>

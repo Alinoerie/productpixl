@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
 import { getUserCredits } from "@/lib/require-credits";
 import { hasPaidCredits } from "@/lib/credits-access";
-import { AppShellNav } from "@/components/layout/app-shell-nav";
 import { ProductPixlWordmark } from "@/components/brand/productpixl-logo";
 
 export async function AppShell({
@@ -41,7 +40,7 @@ export async function AppShell({
   return (
     <SidebarProvider>
       <div
-        className="min-h-screen bg-[var(--background)]"
+        className="min-h-[100dvh] bg-[var(--background)]"
         style={{ ["--mobile-nav-offset" as string]: "calc(4.5rem + env(safe-area-inset-bottom))" }}
       >
         <a
@@ -51,7 +50,7 @@ export async function AppShell({
           Skip to main content
         </a>
 
-        <div className="flex min-h-screen">
+        <div className="flex min-h-[100dvh]">
           {userId ? (
             <AppSidebar
               brands={brands}
@@ -66,7 +65,14 @@ export async function AppShell({
             <header className="sticky top-0 z-40 flex min-h-14 items-start justify-between gap-2 border-b border-[var(--border)] bg-[var(--card)]/95 px-3 py-2 shadow-[var(--shadow-sm)] backdrop-blur-md sm:h-14 sm:items-center sm:px-4 sm:py-0">
               <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center">
                 {userId ? (
-                  <SidebarToggle />
+                  <>
+                    {/* Desktop: sidebar toggle */}
+                    <SidebarToggle />
+                    {/* Mobile: logo (sidebar hidden on mobile, show logo here) */}
+                    <Link href={STUDIO_ROUTES.home} className="md:hidden">
+                      <ProductPixlWordmark size={36} textClassName="text-base" />
+                    </Link>
+                  </>
                 ) : (
                   <Link href={STUDIO_ROUTES.home}>
                     <ProductPixlWordmark size={44} textClassName="text-lg" />
@@ -74,7 +80,6 @@ export async function AppShell({
                 )}
               </div>
               <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-                {userId ? <AppShellNav studioLocked={studioLocked} /> : null}
                 <Button asChild size="sm" variant="outline" className="hidden lg:inline-flex">
                   <Link href="/pricing">Upgrade</Link>
                 </Button>

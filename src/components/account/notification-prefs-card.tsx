@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Bell } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Bell } from "@phosphor-icons/react";
 
 interface NotificationPrefs {
   emailOnGenerationComplete: boolean;

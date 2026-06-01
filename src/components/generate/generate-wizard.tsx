@@ -35,7 +35,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/ui/page-header";
 import { useToast } from "@/components/ui/toast-provider";
 import { GradeListingButton } from "@/components/products/grade-listing-button";
-import { Camera, Check, Download, Images, Loader2, Lock, Sparkles } from "lucide-react";
 import { type MarketplaceId } from "@/lib/marketplaces";
 import { getMarketplace } from "@/lib/marketplaces";
 import { getVisualTemplate } from "@/lib/templates/catalog";
@@ -45,6 +44,7 @@ import { PIPELINE_ERROR, SUPPORT_EMAIL, toSellerPipelineError } from "@/lib/pipe
 import { PipelineErrorMessage } from "@/components/ui/pipeline-error-message";
 import { downloadGalleryZip } from "@/lib/download-export-pack";
 import { TourTooltip, type TourStep } from "@/components/ui/tour-tooltip";
+import { Camera, Check, CircleNotch, DownloadSimple, Images, Lock, Sparkle } from "@phosphor-icons/react";
 import {
   DEFAULT_LISTING_MODULE_IDS,
   LISTING_MODULE_LIBRARY,
@@ -150,7 +150,7 @@ export function GenerateWizard({
     },
     {
       title: "Generate your gallery",
-      text: "Start generation and watch images appear in real time. Download individually or as a zip.",
+      text: "Start generation and watch images appear in real time. DownloadSimple individually or as a zip.",
       target: "credit-estimate-bar",
     },
   ];
@@ -572,7 +572,7 @@ export function GenerateWizard({
       const saved = await downloadGalleryZip(items, slug);
       toast(`Downloaded ${slug}-gallery.zip (${saved} image${saved === 1 ? "" : "s"})`);
     } catch {
-      toast("Download failed — open images individually or try again", "error");
+      toast("DownloadSimple failed — open images individually or try again", "error");
     } finally {
       setDownloading(false);
     }
@@ -749,11 +749,11 @@ export function GenerateWizard({
               >
                 {uploading ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" /> Uploading…
+                    <CircleNotch className="h-4 w-4 animate-spin" /> Uploading…
                   </>
                 ) : analyzing ? (
                   <>
-                    <Sparkles className="h-4 w-4" /> Analyzing with vision AI…
+                    <Sparkle className="h-4 w-4" /> Analyzing with vision AI…
                   </>
                 ) : (
                   <>
@@ -1015,7 +1015,7 @@ export function GenerateWizard({
             <div data-tour="prompt-plan-section" className="space-y-3">
               {planningPrompts && promptPlan.length === 0 ? (
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/30 p-4 text-sm text-[var(--muted-fg)]">
-                  <Loader2 className="mr-2 inline h-4 w-4 animate-spin" />
+                  <CircleNotch className="mr-2 inline h-4 w-4 animate-spin" />
                   Building your image plan from your photo and brand kit…
                 </div>
               ) : null}
@@ -1227,12 +1227,12 @@ export function GenerateWizard({
                   <Button type="button" variant="outline" size="sm" disabled={downloading} onClick={downloadImages}>
                     {downloading ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin" /> Saving…
+                        <CircleNotch className="h-4 w-4 animate-spin" /> Saving…
                       </>
                     ) : (
                       <>
-                        <Download className="h-4 w-4" />
-                        Download gallery.zip ({completedImages.length})
+                        <DownloadSimple className="h-4 w-4" />
+                        DownloadSimple gallery.zip ({completedImages.length})
                       </>
                     )}
                   </Button>
@@ -1248,7 +1248,7 @@ export function GenerateWizard({
             <StudioSuccessBanner
               innerRef={completionRef}
               title="Gallery complete — finish your listing"
-              description="Download images, write copy, grade, and export from your project hub."
+              description="DownloadSimple images, write copy, grade, and export from your project hub."
             >
               <Button size="lg" className="rounded-xl" onClick={() => router.push(`/products/${productId}`)}>
                 View full project

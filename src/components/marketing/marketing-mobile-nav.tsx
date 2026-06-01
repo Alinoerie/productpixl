@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { List, X } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { MARKETING_NAV_LINKS } from "@/lib/marketing-links";
 import { cn } from "@/lib/utils";
@@ -49,7 +49,7 @@ export function MarketingMobileNav({ signedIn }: { signedIn: boolean }) {
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
       >
-        {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        {open ? <X size={20} weight="regular" /> : <List size={20} weight="regular" />}
       </Button>
       {open ? (
         <div className="fixed inset-0 z-[200] md:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
@@ -67,7 +67,7 @@ export function MarketingMobileNav({ signedIn }: { signedIn: boolean }) {
             <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
               <span className="font-serif text-lg">ProductPixl</span>
               <Button type="button" variant="ghost" size="sm" aria-label="Close menu" onClick={() => setOpen(false)}>
-                <X className="h-5 w-5" />
+                <X size={20} weight="regular" />
               </Button>
             </div>
             <ul className="flex-1 space-y-1 overflow-y-auto p-4">

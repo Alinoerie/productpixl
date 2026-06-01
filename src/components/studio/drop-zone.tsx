@@ -1,8 +1,8 @@
 "use client";
 
-import { Upload, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { STUDIO_TRANSITION } from "@/lib/studio-motion";
+import { UploadSimple, X } from "@phosphor-icons/react";
 
 type DropZoneProps = {
   preview?: string;
@@ -99,7 +99,7 @@ export function DropZone({
         ) : (
           <>
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--card)] shadow-[var(--shadow-sm)]">
-              <Upload className="h-7 w-7 text-[var(--accent)]" strokeWidth={1.5} />
+              <UploadSimple className="h-7 w-7 text-[var(--accent)]" strokeWidth={1.5} />
             </div>
             <p className="mt-4 text-center font-medium">{emptyTitle}</p>
             <p className="mt-1 text-center text-sm text-[var(--muted-fg)]">{emptyHint}</p>

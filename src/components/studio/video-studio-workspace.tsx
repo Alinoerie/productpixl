@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Camera, Film, Loader2, Sparkles } from "lucide-react";
 import { DropZone } from "@/components/studio/drop-zone";
 import { StepRail } from "@/components/studio/step-rail";
 import { StudioPreview } from "@/components/studio/studio-preview";
@@ -9,6 +8,7 @@ import { CreditEstimateBar } from "@/components/studio/credit-estimate-bar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { InsufficientCreditsAlert } from "@/components/ui/insufficient-credits-alert";
+import { Camera, CircleNotch, FilmStrip, Sparkle } from "@phosphor-icons/react";
 import {
   MOTION_STYLES,
   VIDEO_FORMATS,
@@ -22,7 +22,7 @@ import { useToast } from "@/components/ui/toast-provider";
 
 const STEPS = [
   { id: "product", label: "Product & format", icon: Camera },
-  { id: "preview", label: "Preview & export", icon: Film },
+  { id: "preview", label: "Preview & export", icon: FilmStrip },
 ];
 
 export function VideoStudioWorkspace({ initialCredits }: { initialCredits: number }) {
@@ -291,7 +291,7 @@ export function VideoStudioWorkspace({ initialCredits }: { initialCredits: numbe
                 <video src={videoUrl} controls className="max-h-80 w-full rounded-xl border border-[var(--border)]" />
               ) : (
                 <p className="flex items-center gap-2 text-sm text-[var(--muted-fg)]">
-                  <Loader2 className="h-4 w-4 animate-spin" /> {runStatus ?? "Processing"}…
+                  <CircleNotch className="h-4 w-4 animate-spin" /> {runStatus ?? "Processing"}…
                 </p>
               )}
               <div className="flex flex-wrap gap-2">
@@ -345,13 +345,13 @@ export function VideoStudioWorkspace({ initialCredits }: { initialCredits: numbe
           </div>
           {step === 0 && !previewUrl ? (
             <p className="mt-4 text-center text-xs text-[var(--muted-fg)]">
-              <Sparkles className="mr-1 inline h-3 w-3" />
+              <Sparkle className="mr-1 inline h-3 w-3" />
               Vision AI will detect product and category on upload
             </p>
           ) : null}
           {uploading ? (
             <p className="mt-4 flex items-center justify-center gap-2 text-xs text-[var(--muted-fg)]">
-              <Loader2 className="h-3 w-3 animate-spin" /> Uploading…
+              <CircleNotch className="h-3 w-3 animate-spin" /> Uploading…
             </p>
           ) : null}
         </StudioPreview>

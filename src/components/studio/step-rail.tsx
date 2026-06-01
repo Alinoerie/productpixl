@@ -1,13 +1,13 @@
 "use client";
 
-import type { LucideIcon } from "lucide-react";
+import type { Icon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { STUDIO_TRANSITION } from "@/lib/studio-motion";
 
 export type StepRailItem = {
   id: string;
   label: string;
-  icon: LucideIcon;
+  icon: Icon;
 };
 
 export function StepRail({

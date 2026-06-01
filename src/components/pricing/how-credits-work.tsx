@@ -1,13 +1,13 @@
-import { ImageIcon, FileText, Sparkles } from "lucide-react";
+import { FileText, Image, Sparkle } from "@phosphor-icons/react/dist/ssr";
 
 const items = [
   {
-    icon: Sparkles,
+    icon: Sparkle,
     title: "Pay per run",
     body: "Credits are only used when you generate images or listing copy — not for browsing or editing.",
   },
   {
-    icon: ImageIcon,
+    icon: Image,
     title: "Quote before you run",
     body: "The studio shows the exact credit total before you confirm. Image runs vary by modules and marketplace.",
   },

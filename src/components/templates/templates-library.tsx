@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { STUDIO_ROUTES, studioImagesHref } from "@/lib/studio-routes";
+import { ArrowRight } from "@phosphor-icons/react";
 import {
   TEMPLATE_FILTER_OPTIONS,
   VISUAL_TEMPLATE_CATALOG,

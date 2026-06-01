@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ChevronRight, ClipboardCheck } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
@@ -15,6 +14,7 @@ import { STUDIO_ROUTES } from "@/lib/studio-routes";
 import { getActiveBrandId } from "@/lib/brands";
 import { primaryListingCopy } from "@/lib/listing-copy";
 import { StudioPageShell } from "@/components/layout/studio-page-shell";
+import { CaretRight, ClipboardText } from "@phosphor-icons/react/dist/ssr";
 
 const PAGE_SIZE = 24;
 
@@ -281,7 +281,7 @@ export default async function ProjectsPage({
                 </Button>
                 <Button asChild variant="outline" size="lg">
                   <Link href="/grader">
-                    <ClipboardCheck className="h-4 w-4" />
+                    <ClipboardText className="h-4 w-4" />
                     Grade a listing free
                   </Link>
                 </Button>
@@ -338,13 +338,13 @@ export default async function ProjectsPage({
                 {page >= totalPages ? (
                   <Button variant="outline" size="sm" disabled>
                     Next
-                    <ChevronRight className="h-4 w-4" />
+                    <CaretRight className="h-4 w-4" />
                   </Button>
                 ) : (
                   <Button asChild variant="outline" size="sm">
                     <Link href={`/projects${buildProjectsQuery({ ...filters, page: String(page + 1) })}`}>
                       Next
-                      <ChevronRight className="h-4 w-4" />
+                      <CaretRight className="h-4 w-4" />
                     </Link>
                   </Button>
                 )}
@@ -390,13 +390,13 @@ export default async function ProjectsPage({
                 {page >= totalPages ? (
                   <Button variant="outline" size="sm" disabled>
                     Next
-                    <ChevronRight className="h-4 w-4" />
+                    <CaretRight className="h-4 w-4" />
                   </Button>
                 ) : (
                   <Button asChild variant="outline" size="sm">
                     <Link href={`/projects${buildProjectsQuery({ ...filters, page: String(page + 1) })}`}>
                       Next
-                      <ChevronRight className="h-4 w-4" />
+                      <CaretRight className="h-4 w-4" />
                     </Link>
                   </Button>
                 )}

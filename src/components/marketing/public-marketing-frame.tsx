@@ -1,18 +1,21 @@
+import { auth } from "@/lib/auth";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { MarketingMotionProvider } from "@/components/marketing/motion/marketing-motion-provider";
 
-/** Logged-out marketing layout with GSAP orchestration (grader, pricing, etc.). */
-export function PublicMarketingFrame({
+export async function PublicMarketingFrame({
   children,
   className = "",
 }: {
   children: React.ReactNode;
   className?: string;
 }) {
+  const session = await auth();
+  const isLoggedIn = !!session?.user;
+
   return (
-    <div className={`min-h-screen bg-hero-glow ${className}`}>
-      <SiteHeader />
+    <div className={`min-h-[100dvh] bg-hero-glow ${className}`}>
+      <SiteHeader isLoggedIn={isLoggedIn} />
       <MarketingMotionProvider>
         <main id="main">{children}</main>
       </MarketingMotionProvider>

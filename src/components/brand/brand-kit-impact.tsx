@@ -1,8 +1,8 @@
-import { FileText, ImageIcon, ShieldCheck } from "lucide-react";
+import { FileText, Image, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 
 const impacts = [
   {
-    icon: ImageIcon,
+    icon: Image,
     title: "Image studio",
     body: "Primary & accent colors, logo, and visual style guide every hero, lifestyle, and infographic module.",
   },

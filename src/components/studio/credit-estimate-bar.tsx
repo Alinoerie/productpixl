@@ -1,9 +1,9 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CountUpStat } from "@/components/studio/count-up-stat";
 import { cn } from "@/lib/utils";
+import { CircleNotch } from "@phosphor-icons/react";
 
 export function CreditEstimateBar({
   modules,
@@ -58,7 +58,7 @@ export function CreditEstimateBar({
         >
           {loading ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" /> {loadingLabel}
+              <CircleNotch className="h-4 w-4 animate-spin" /> {loadingLabel}
             </>
           ) : (
             ctaLabel

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
@@ -22,6 +21,7 @@ import { ProductOnboardingCard } from "@/components/products/product-onboarding-
 import { ProductGradeBadge } from "@/components/products/product-grade-badge";
 import { GradeListingButton } from "@/components/products/grade-listing-button";
 import { getMarketplace, type MarketplaceId } from "@/lib/marketplaces";
+import { CaretRight } from "@phosphor-icons/react/dist/ssr";
 import {
   formatProductStatus,
   statusBadgeClass,
@@ -102,11 +102,11 @@ export default async function ProductPage({
           <Link href={STUDIO_ROUTES.home} className="hover:text-[var(--foreground)]">
             Content studio
           </Link>
-          <ChevronRight className="h-4 w-4 shrink-0 opacity-50" />
+          <CaretRight className="h-4 w-4 shrink-0 opacity-50" />
           <Link href={STUDIO_ROUTES.projects} className="hover:text-[var(--foreground)]">
             Projects
           </Link>
-          <ChevronRight className="h-4 w-4 shrink-0 opacity-50" />
+          <CaretRight className="h-4 w-4 shrink-0 opacity-50" />
           <span className="truncate text-[var(--foreground)]" aria-current="page">
             {product.name}
           </span>

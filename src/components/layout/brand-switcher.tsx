@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
-import { ChevronDown, Plus } from "lucide-react";
+import { CaretDown, Plus } from "@phosphor-icons/react";
 import Link from "next/link";
 import type { BrandSummary } from "@/lib/brands";
 import { cn } from "@/lib/utils";
@@ -62,7 +62,7 @@ export function BrandSwitcher({
             </option>
           ))}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-fg)]" />
+        <CaretDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-fg)]" weight="regular" />
       </div>
       <Link
         href="/brands/new"

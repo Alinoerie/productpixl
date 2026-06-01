@@ -2,13 +2,13 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Loader2, Upload } from "lucide-react";
 import { StudioPageShell } from "@/components/layout/studio-page-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { LISTING_BUILDER_FIELD_OPTIONS, parseCsvText, type CsvColumnMap } from "@/lib/batch/csv";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
+import { CircleNotch, UploadSimple } from "@phosphor-icons/react";
 
 const RUN_KINDS = [
   { value: "both", label: "Images + copy" },
@@ -94,7 +94,7 @@ export function ListingBuilderWorkspace() {
     <StudioPageShell
       eyebrow="Batch"
       title="Listing builder"
-      description="Upload a catalog CSV, map columns, review the credit quote, and queue image and copy runs for every SKU."
+      description="UploadSimple a catalog CSV, map columns, review the credit quote, and queue image and copy runs for every SKU."
       guide={{
         step: "Batch intake",
         title: "Quote the whole catalog before you run",
@@ -109,11 +109,11 @@ export function ListingBuilderWorkspace() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">1. Upload CSV</CardTitle>
+            <CardTitle className="text-base">1. UploadSimple CSV</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--muted)]/20 px-6 py-10 text-center">
-              <Upload className="h-8 w-8 text-[var(--accent)]" />
+              <UploadSimple className="h-8 w-8 text-[var(--accent)]" />
               <span className="mt-3 text-sm font-medium">Drop catalog CSV or click to browse</span>
               <span className="mt-1 text-xs text-[var(--muted-fg)]">Up to 50 rows per batch</span>
               <input
@@ -182,7 +182,7 @@ export function ListingBuilderWorkspace() {
               disabled={!csvText || status === "loading"}
               onClick={() => void validateAndQuote()}
             >
-              {status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {status === "loading" ? <CircleNotch className="h-4 w-4 animate-spin" /> : null}
               Quote batch
             </Button>
             <Button
@@ -191,7 +191,7 @@ export function ListingBuilderWorkspace() {
               disabled={!quote || status === "running"}
               onClick={() => void runBatch()}
             >
-              {status === "running" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {status === "running" ? <CircleNotch className="h-4 w-4 animate-spin" /> : null}
               Run batch
             </Button>
           </CardContent>

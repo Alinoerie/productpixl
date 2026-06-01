@@ -4,12 +4,12 @@ import Link from "next/link";
 import { studioCopyHref, studioImagesHref } from "@/lib/studio-routes";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatPipelinePhase, formatProductStatus, statusBadgeClass } from "@/lib/status-labels";
 import { getMarketplace, type MarketplaceId } from "@/lib/marketplaces";
+import { CircleNotch } from "@phosphor-icons/react";
 
 type Thumb = { id: string; imageUrl: string | null };
 
@@ -93,7 +93,7 @@ export function DashboardProjectCard({
             <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center">
               {isActive ? (
                 <>
-                  <Loader2 className="h-5 w-5 animate-spin text-[var(--accent)]" />
+                  <CircleNotch className="h-5 w-5 animate-spin text-[var(--accent)]" />
                   <span className="text-sm text-[var(--muted-fg)]">
                     {phase ? formatPipelinePhase(phase) : formatProductStatus(status)}
                   </span>
