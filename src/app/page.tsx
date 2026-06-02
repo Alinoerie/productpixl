@@ -427,8 +427,9 @@ export default function HomePage() {
             <div className="mt-10 inline-flex items-center gap-4 rounded-2xl border border-border bg-white p-6 shadow-sm">
               {[
                 { credits: "10", label: "Free credits", badge: "Sign up" },
-                { credits: "20", label: "Starter pack", price: "€29" },
-                { credits: "60", label: "Catalog pack", price: "€79" },
+                { credits: "10", label: "Starter pack", price: "€29" },
+                { credits: "30", label: "Catalog pack", price: "€79" },
+                { credits: "17,600", label: "Scale", price: "€375/mo" },
               ].map((plan) => (
                 <div key={plan.label} className="flex flex-col items-center px-6">
                   <span
