@@ -1,123 +1,270 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
-import { auth } from "@/lib/auth";
-import { MarketingPageShell } from "@/components/marketing/marketing-page-shell";
-import { MarketingHero } from "@/components/marketing/motion/marketing-hero";
-import {
-  MarketingCtaBand,
-  MarketingSection,
-  MarketingStagger,
-  MarketingStaggerItem,
-} from "@/components/marketing/motion/marketing-section";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { LISTING_MODULES, WORKFLOW_STEPS } from "@/lib/marketing-content";
-import { USP_SUBHEAD, USP_TAGLINE } from "@/lib/marketing-usp";
-import { SHOWCASE_MODULE_SAMPLES } from "@/lib/showcase";
-import { STUDIO_ROUTES } from "@/lib/studio-routes";
+import { ArrowRight, Upload, Sparkle, Images, DownloadSimple, CheckCircle } from "@phosphor-icons/react/dist/ssr";
+import { SiteHeader } from "@/components/marketing/site-header";
+import { SiteFooter } from "@/components/marketing/site-footer";
 
 export const metadata: Metadata = {
   title: "How it works — ProductPixl",
   description: "From one product photo to gallery images and listing copy in a single guided studio flow.",
 };
 
-export default async function HowItWorksPage() {
-  const session = await auth();
-  const cta = session ? STUDIO_ROUTES.images : "/login";
+const WORKFLOW_STEPS = [
+  {
+    step: "01",
+    icon: Upload,
+    title: "Upload your product photo",
+    description:
+      "Take one photo of your product on any background. Upload it to ProductPixl — that's the only input required. Our AI handles the rest.",
+    detail: "Works with any phone camera. No studio lighting needed.",
+  },
+  {
+    step: "02",
+    icon: Sparkle,
+    title: "AI analyses your product",
+    description:
+      "Our AI detects the product type, background, and lighting conditions. It then selects the optimal generation strategy for each marketplace.",
+    detail: "No prompts or text descriptions needed.",
+  },
+  {
+    step: "03",
+    icon: Images,
+    title: "Review your outputs",
+    description:
+      "Browse a full set of generated images — main listing shots, lifestyle, A+ content modules, and marketplace-specific formats. All in one place.",
+    detail: "Regenerate any output with a single click.",
+  },
+  {
+    step: "04",
+    icon: DownloadSimple,
+    title: "Download and publish",
+    description:
+      "Download images in the exact dimensions required by each marketplace. Upload directly to Amazon, eBay, Etsy, or European marketplaces.",
+    detail: "All standard marketplace ratios supported.",
+  },
+];
 
+const MARKETPLACE_OUTPUTS = [
+  { name: "Amazon EU + UK", formats: "Main image, lifestyle, A+ content, storefront" },
+  { name: "eBay", formats: "Gallery, listing hero, variation swatches" },
+  { name: "Etsy", formats: "Listing images, shop banner sections" },
+  { name: "EU Marketplace", formats: "Product photos, additional images, comparison" },
+];
+
+export default function HowItWorksPage() {
   return (
-    <MarketingPageShell>
-      <MarketingHero
-        eyebrow={USP_TAGLINE}
-        title="From raw photo to publication-ready — in one flow"
-        description={USP_SUBHEAD}
-        actions={
-          <Button asChild size="lg" className="m-action rounded-xl">
-            <Link href={cta}>
-              {session ? "Start image studio" : "Sign in to start"}
-              <ArrowRight className="h-4 w-4" weight="regular" />
-            </Link>
-          </Button>
-        }
-      />
+    <div className="min-h-[100dvh] bg-white">
+      <SiteHeader />
 
-      <MarketingSection className="border-y border-[var(--border)] bg-[var(--card)] px-4 py-16" scroll={false}>
-        <div className="mx-auto max-w-6xl">
-          <MarketingStagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {WORKFLOW_STEPS.map((step, i) => (
-              <MarketingStaggerItem key={step.title}>
-                <div className="relative h-full rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6 transition-shadow hover:shadow-[var(--shadow-md)]">
-                  <span className="absolute right-4 top-4 font-serif text-4xl text-[var(--muted)]/40">{i + 1}</span>
-                  <step.icon className="h-8 w-8 text-[var(--accent)]" strokeWidth={1.5} />
-                  <h2 className="mt-4 font-semibold">{step.title}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted-fg)]">{step.body}</p>
-                </div>
-              </MarketingStaggerItem>
-            ))}
-          </MarketingStagger>
-        </div>
-      </MarketingSection>
+      <main>
+        {/* ── HERO ─────────────────────────────────────────────── */}
+        <section className="relative overflow-hidden px-4 pt-16 pb-20 md:pt-24 md:pb-28">
+          <div className="absolute inset-0 bg-amber-gradient pointer-events-none" aria-hidden />
+          <div className="mx-auto max-w-4xl text-center relative">
+            <span
+              className="text-sm font-semibold uppercase tracking-widest text-amber-500"
+              style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+            >
+              How it works
+            </span>
+            <h1
+              className="mt-3 text-4xl md:text-5xl font-bold text-ink tracking-tight leading-tight"
+              style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+            >
+              From raw photo to publication-ready — in one flow
+            </h1>
+            <p
+              className="mt-6 text-lg text-text-muted max-w-2xl mx-auto"
+              style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+            >
+              Upload one product photo. ProductPixl&apos;s AI generates a full suite of
+              marketplace-ready images — no prompts, no editing, no designer.
+            </p>
 
-      <MarketingSection className="px-4 py-16">
-        <div className="mx-auto max-w-6xl">
-          <div data-m-scroll className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="font-serif text-3xl">Listing modules</h2>
-              <p className="mt-2 text-[var(--muted-fg)]">Each module uses your original photo as the product reference.</p>
+            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-2 rounded-xl px-8 py-4 text-base font-semibold text-white transition-opacity hover:opacity-90"
+                style={{ background: "#F59E0B", fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+              >
+                Start generating free
+                <ArrowRight size={18} weight="bold" />
+              </Link>
+              <Link
+                href="/gallery"
+                className="inline-flex items-center gap-2 rounded-xl px-8 py-4 text-base font-medium text-ink border border-border transition-colors hover:bg-bg-subtle"
+                style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+              >
+                See sample outputs
+              </Link>
             </div>
-            <Badge variant="secondary">Credits shown before each run</Badge>
           </div>
-          <MarketingStagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {LISTING_MODULES.map((m) => {
-              const sample =
-                m.id in SHOWCASE_MODULE_SAMPLES
-                  ? SHOWCASE_MODULE_SAMPLES[m.id as keyof typeof SHOWCASE_MODULE_SAMPLES]
-                  : null;
-              return (
-                <MarketingStaggerItem key={m.id}>
-                  <div className="group overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-sm)] transition-transform duration-500 hover:-translate-y-1 motion-reduce:transform-none">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[var(--muted)]" data-m-parallax>
-                      {sample ? (
-                        <Image
-                          src={sample.image}
-                          alt={sample.alt}
-                          fill
-                          sizes="280px"
-                          className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transform-none"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center px-4 text-center text-sm text-[var(--muted-fg)]">
-                          Sample coming soon — available in the full L1–L12 library
-                        </div>
-                      )}
-                      <span className="absolute left-3 top-3 rounded-full bg-[var(--ink)]/80 px-2.5 py-1 font-serif text-sm text-white">
-                        {m.id}
+        </section>
+
+        {/* ── WORKFLOW STEPS ─────────────────────────────────── */}
+        <section className="border-y border-border bg-bg-subtle px-4 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl">
+            <header className="mb-16 text-center">
+              <h2
+                className="text-3xl md:text-4xl font-bold text-ink"
+                style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+              >
+                Four steps to published listings
+              </h2>
+            </header>
+
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+              {WORKFLOW_STEPS.map((step) => {
+                const Icon = step.icon;
+                return (
+                  <div key={step.step} className="flex flex-col">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-white border border-border shadow-sm">
+                        <Icon size={24} weight="duotone" className="text-amber-500" />
+                      </div>
+                      <span
+                        className="text-4xl font-bold text-border"
+                        style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+                      >
+                        {step.step}
                       </span>
                     </div>
-                    <div className="p-4">
-                      <h3 className="font-semibold">{m.label}</h3>
-                      <p className="mt-1 text-sm text-[var(--muted-fg)]">{m.desc}</p>
-                    </div>
+                    <h3
+                      className="text-lg font-semibold text-ink mb-2"
+                      style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+                    >
+                      {step.title}
+                    </h3>
+                    <p
+                      className="text-sm text-text-muted leading-relaxed mb-3"
+                      style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+                    >
+                      {step.description}
+                    </p>
+                    <p
+                      className="mt-auto text-xs text-amber-600 font-medium"
+                      style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+                    >
+                      {step.detail}
+                    </p>
                   </div>
-                </MarketingStaggerItem>
-              );
-            })}
-          </MarketingStagger>
-        </div>
-      </MarketingSection>
+                );
+              })}
+            </div>
+          </div>
+        </section>
 
-      <MarketingCtaBand
-        title="Next: see sample outputs"
-        description="Real gallery runs from ProductPixl."
-        actions={
-          <Button asChild variant="outline" className="m-action rounded-xl">
-            <Link href="/gallery">View gallery →</Link>
-          </Button>
-        }
-        className="border-t border-[var(--border)]"
-      />
-    </MarketingPageShell>
+        {/* ── MARKETPLACE OUTPUTS ────────────────────────────── */}
+        <section className="px-4 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl">
+            <header className="mb-12 text-center">
+              <span
+                className="text-sm font-semibold uppercase tracking-widest text-amber-500"
+                style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+              >
+                Marketplace coverage
+              </span>
+              <h2
+                className="mt-3 text-3xl md:text-4xl font-bold text-ink"
+                style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+              >
+                One upload. Every marketplace format.
+              </h2>
+            </header>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              {MARKETPLACE_OUTPUTS.map((mp) => (
+                <div
+                  key={mp.name}
+                  className="flex items-start gap-4 rounded-2xl border border-border bg-white p-6"
+                >
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-amber-50">
+                    <CheckCircle size={20} weight="fill" className="text-amber-500" />
+                  </div>
+                  <div>
+                    <h3
+                      className="text-base font-semibold text-ink"
+                      style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+                    >
+                      {mp.name}
+                    </h3>
+                    <p
+                      className="mt-1 text-sm text-text-muted"
+                      style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+                    >
+                      {mp.formats}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── WHAT YOU GET ───────────────────────────────────── */}
+        <section className="bg-bg-subtle px-4 py-20 md:py-28">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2
+              className="text-3xl md:text-4xl font-bold text-ink mb-12"
+              style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+            >
+              What you get per generation
+            </h2>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {[
+                {
+                  title: "Multiple formats",
+                  description: "Main image, lifestyle, detail shots, and A+ modules — all generated from one source photo.",
+                },
+                {
+                  title: "Marketplace specific",
+                  description: "Each output is sized and formatted for the exact requirements of Amazon, eBay, Etsy, or European marketplaces.",
+                },
+                {
+                  title: "Instant download",
+                  description: "All outputs ready for direct upload. No post-processing or re-formatting needed.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-border bg-white p-8 text-left"
+                >
+                  <div
+                    className="mb-4 h-1 w-8 rounded-full"
+                    style={{ background: "#F59E0B" }}
+                  />
+                  <h3
+                    className="text-base font-semibold text-ink mb-2"
+                    style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    className="text-sm text-text-muted leading-relaxed"
+                    style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+                  >
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12">
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-2 rounded-xl px-8 py-4 text-base font-semibold text-white transition-opacity hover:opacity-90"
+                style={{ background: "#F59E0B", fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
+              >
+                Try it now — 10 free credits
+                <ArrowRight size={18} weight="bold" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
   );
 }
