@@ -1,308 +1,413 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Button } from "@/components/ui/button";
-import { NotifyMeForm } from "@/components/marketing/notify-me-form";
+import { CheckCircle, Lightning, Coins, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
   title: "Pricing — ProductPixl",
-  description: "Simple, transparent pricing. No subscription. Pay only for what you generate.",
+  description: "Simple credit-based pricing. Start free with 10 credits. No subscription required.",
 };
+
+const TIERS = [
+  {
+    name: "Free",
+    price: "€0",
+    period: "forever",
+    credits: "10",
+    creditsNote: "one-time on signup",
+    description: "Try ProductPixl risk-free. No card required.",
+    featured: false,
+    cta: "Start free",
+    ctaStyle: "outline" as const,
+    features: [
+      "10 free credits on signup",
+      "Listing copy generation",
+      "Gallery image export",
+      "Amazon EU export",
+      "Email support",
+    ],
+    excluded: [
+      "A+ content generation",
+      "Bulk generation",
+      "API access",
+    ],
+  },
+  {
+    name: "Starter",
+    price: "€49.99",
+    period: "per month",
+    credits: "150",
+    creditsNote: "credits per month",
+    description: "For new sellers getting started with AI-generated listings.",
+    featured: false,
+    cta: "Get started",
+    ctaStyle: "outline" as const,
+    features: [
+      "150 credits per month",
+      "Listing copy generation",
+      "A+ content generation",
+      "All EU marketplaces",
+      "Priority email support",
+      "ZIP download",
+      "Last 50 generations stored",
+    ],
+    excluded: [
+      "API access",
+      "Custom AI style training",
+    ],
+  },
+  {
+    name: "Pro",
+    price: "€89.99",
+    period: "per month",
+    credits: "500",
+    creditsNote: "credits per month",
+    description: "For growing brands with high-volume listing needs.",
+    featured: true,
+    cta: "Get started",
+    ctaStyle: "solid" as const,
+    features: [
+      "500 credits per month",
+      "Everything in Starter",
+      "Up to 3 saved brands",
+      "Unlimited generation history",
+      "A/B variant generation",
+      "Bulk queue (5 products)",
+      "CSV keyword export",
+      "Chat support (12h SLA)",
+      "Up to 100 credit rollover",
+    ],
+    excluded: [
+      "Dedicated account manager",
+      "White-label export",
+    ],
+  },
+  {
+    name: "Scale",
+    price: "€149.99",
+    period: "per month",
+    credits: "1,500",
+    creditsNote: "credits per month",
+    description: "For high-volume sellers and agencies managing multiple accounts.",
+    featured: false,
+    cta: "Get started",
+    ctaStyle: "outline" as const,
+    features: [
+      "1,500 credits per month",
+      "Everything in Pro",
+      "Unlimited saved brands",
+      "Bulk queue (25 products)",
+      "REST API access",
+      "Dedicated Slack channel",
+      "Custom marketplace templates",
+      "Invoice payment option",
+      "Up to 500 credit rollover",
+    ],
+    excluded: [],
+  },
+];
+
+const CREDIT_PACKS = [
+  { credits: 10, price: "€14.99", perCredit: "~€1.50" },
+  { credits: 50, price: "€69.99", perCredit: "~€1.40", popular: true },
+  { credits: 200, price: "€249.99", perCredit: "~€1.25" },
+];
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      {/* SECTION 1: Warning Banner */}
-      <div className="border-b border-[var(--border)] bg-amber-900/20">
-        <div className="mx-auto max-w-6xl px-4 py-3">
-          <p className="flex items-center justify-center gap-2 text-center text-sm">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-[var(--accent)]">
-              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-              <line x1="12" y1="9" x2="12" y2="13"/>
-              <line x1="12" y1="17" x2="12.01" y2="17"/>
-            </svg>
-            <span className="font-medium text-amber-400">Generation works today — credit purchases coming soon</span>
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      {/* ─── HERO ─────────────────────────────────────────────── */}
+      <section className="py-20 md:py-28 border-b border-[var(--border)]">
+        <div className="mx-auto max-w-3xl px-4 text-center">
+          <p className="text-sm font-medium uppercase tracking-widest text-[var(--amber)] mb-4">
+            Pricing
+          </p>
+          <h1
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--text)] leading-tight mb-5"
+            style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
+          >
+            Credits that actually make sense
+          </h1>
+          <p className="text-xl text-[var(--text-muted)] max-w-lg mx-auto">
+            Start free. No card required. Pay only for what you generate.
           </p>
         </div>
-      </div>
+      </section>
 
-      <main className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-        {/* SECTION 2: Pricing Hero */}
-        <header className="text-center">
-          <h1 className="font-display text-4xl tracking-tight md:text-5xl lg:text-6xl">
-            Simple, transparent pricing
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-[var(--muted-fg)]">
-            No subscription. Pay only for what you generate.
+      {/* ─── MONTHLY SUBSCRIPTION TIERS ──────────────────────── */}
+      <section className="py-16 md:py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {TIERS.map((tier) => (
+              <div
+                key={tier.name}
+                className={`relative rounded-2xl p-6 flex flex-col ${
+                  tier.featured
+                    ? "border-2 border-[var(--amber)] bg-[var(--surface)]"
+                    : "border border-[var(--border)] bg-[var(--surface)]"
+                }`}
+              >
+                {tier.featured && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                    <span className="bg-[var(--amber)] text-black text-xs font-bold px-3 py-1 rounded-full">
+                      Most popular
+                    </span>
+                  </div>
+                )}
+
+                <div className="mb-6">
+                  <p className="text-sm font-semibold text-[var(--text)] mb-1">{tier.name}</p>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-3xl font-bold text-[var(--text)]">{tier.price}</span>
+                    <span className="text-sm text-[var(--text-muted)]">{tier.period}</span>
+                  </div>
+                  <div className="mt-2 flex items-baseline gap-1.5">
+                    <Coins size={16} className="text-[var(--amber)]" />
+                    <span className="text-sm font-semibold text-[var(--amber)]">{tier.credits} {tier.creditsNote}</span>
+                  </div>
+                  <p className="mt-2 text-xs text-[var(--text-muted)]">{tier.description}</p>
+                </div>
+
+                <ul className="space-y-2.5 mb-6 flex-1">
+                  {tier.features.map((f) => (
+                    <li key={f} className="text-sm text-[var(--text-muted)] flex items-start gap-2">
+                      <CheckCircle size={16} weight="fill" className="text-[var(--amber)] shrink-0 mt-0.5" />
+                      {f}
+                    </li>
+                  ))}
+                  {tier.excluded.map((f) => (
+                    <li key={f} className="text-sm text-[var(--text-subtle)] flex items-start gap-2">
+                      <span className="shrink-0 mt-0.5">—</span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  href="/login"
+                  className={`block w-full text-center py-3 rounded-full text-sm font-semibold transition-colors mt-auto ${
+                    tier.ctaStyle === "solid"
+                      ? "bg-[var(--amber)] text-black hover:bg-[var(--amber-dark)]"
+                      : "border border-[var(--border)] text-[var(--text)] hover:border-[var(--amber)] hover:text-[var(--amber)]"
+                  }`}
+                >
+                  {tier.cta}
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-center text-sm text-[var(--text-muted)] mt-8">
+            All paid plans include a 30-minute onboarding call. Cancel anytime. No refunds on unused credits.
           </p>
-          <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-6 py-3">
-            <span className="text-3xl font-bold text-[var(--accent)]">€2</span>
-            <span className="text-[var(--muted-fg)]">per generation</span>
+        </div>
+      </section>
+
+      {/* ─── CREDIT PACKS ──────────────────────────────────────── */}
+      <section className="py-16 md:py-20 border-t border-[var(--border)]">
+        <div className="mx-auto max-w-4xl px-4">
+          <div className="text-center mb-12">
+            <p className="text-sm font-medium uppercase tracking-widest text-[var(--amber)] mb-3">
+              Pay-as-you-go
+            </p>
+            <h2
+              className="text-2xl md:text-3xl font-bold text-[var(--text)]"
+              style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
+            >
+              Need credits without a subscription?
+            </h2>
+            <p className="mt-3 text-[var(--text-muted)]">
+              One-time credit packs. Never expire. Stack them however you like.
+            </p>
           </div>
-        </header>
 
-        {/* SECTION 3: Credit Pack Cards */}
-        <section className="mt-16">
-          <div className="grid gap-6 md:grid-cols-3">
-            {/* Card 1 — Starter */}
-            <div className="card-surface group relative overflow-hidden rounded-2xl border border-[var(--border)] p-6 transition-all duration-300 hover:border-[var(--accent)]/30">
-              <div className="flex flex-col gap-6">
-                <div>
-                  <h3 className="text-xl font-semibold">Starter</h3>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="text-4xl font-bold">€29</span>
-                    <span className="text-[var(--muted-fg)]">for 10 credits</span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {CREDIT_PACKS.map((pack) => (
+              <div
+                key={pack.credits}
+                className={`relative rounded-2xl p-6 flex flex-col ${
+                  pack.popular
+                    ? "border-2 border-[var(--amber)] bg-[var(--surface)]"
+                    : "border border-[var(--border)] bg-[var(--surface)]"
+                }`}
+              >
+                {pack.popular && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                    <span className="bg-[var(--amber)] text-black text-xs font-bold px-3 py-1 rounded-full">
+                      Best value
+                    </span>
                   </div>
-                  <p className="mt-2 text-sm text-[var(--muted-fg)]">~€2.90 per credit</p>
-                </div>
-                <div className="space-y-3">
-                  <p className="text-sm text-[var(--muted-fg)]">10 credit pack</p>
-                </div>
-                <div className="mt-auto space-y-3">
-                  <div className="flex gap-2">
-                    <input
-                      type="email"
-                      placeholder="Enter your email"
-                      className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm placeholder:text-[var(--muted-fg)] focus:border-[var(--accent)]/50 focus:outline-none"
-                    />
-                  </div>
-                  <Button className="btn-primary w-full rounded-xl">
-                    Notify me when checkout opens
-                  </Button>
-                </div>
-              </div>
-            </div>
+                )}
 
-            {/* Card 2 — Catalog (Featured) */}
-            <div className="card-elevated group relative overflow-hidden rounded-2xl border-2 border-[var(--accent)] p-6 shadow-[0_0_40px_-12px_var(--accent)]/25">
-              <div className="absolute top-4 right-4">
-                <span className="badge-accent rounded-full px-3 py-1 text-xs font-semibold">Most popular</span>
-              </div>
-              <div className="flex flex-col gap-6">
-                <div>
-                  <h3 className="text-xl font-semibold">Catalog</h3>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="text-4xl font-bold text-[var(--accent)]">€79</span>
-                    <span className="text-[var(--muted-fg)]">for 30 credits</span>
+                <div className="mb-4">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-3xl font-bold text-[var(--text)]">{pack.price}</span>
                   </div>
-                  <p className="mt-2 text-sm text-[var(--muted-fg)]">~€2.63 per credit</p>
+                  <div className="flex items-center gap-1.5 mt-1">
+                    <Coins size={16} className="text-[var(--amber)]" />
+                    <span className="text-sm font-semibold text-[var(--text)]">{pack.credits} credits</span>
+                    <span className="text-xs text-[var(--text-muted)]">({pack.perCredit}/credit)</span>
+                  </div>
                 </div>
-                <div className="space-y-3">
-                  <p className="text-sm text-[var(--muted-fg)]">30 credit pack</p>
-                  <p className="text-sm text-[var(--muted-fg)]">Best value for serious sellers</p>
-                </div>
-                <div className="mt-auto space-y-3">
-                  <NotifyMeForm placeholder="Your email" buttonText="Get free credits" />
-                </div>
-              </div>
-            </div>
 
-            {/* Card 3 — Growth */}
-            <div className="card-surface group relative overflow-hidden rounded-2xl border border-[var(--border)] p-6 transition-all duration-300 hover:border-[var(--accent)]/30">
-              <div className="flex flex-col gap-6">
-                <div>
-                  <h3 className="text-xl font-semibold">Growth</h3>
-                  <div className="mt-4">
-                    <span className="text-2xl font-bold">Custom pricing</span>
-                  </div>
-                  <p className="mt-2 text-sm text-[var(--muted-fg)]">For teams and high-volume sellers</p>
-                </div>
-                <div className="space-y-3">
-                  <p className="text-sm text-[var(--muted-fg)]">Volume discounts</p>
-                  <p className="text-sm text-[var(--muted-fg)]">Dedicated support</p>
-                  <p className="text-sm text-[var(--muted-fg)]">Custom integrations</p>
-                </div>
-                <div className="mt-auto space-y-3">
-                  <div className="flex gap-2">
-                    <input
-                      type="email"
-                      placeholder="Work email"
-                      className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm placeholder:text-[var(--muted-fg)] focus:border-[var(--accent)]/50 focus:outline-none"
-                    />
-                  </div>
-                  <Button variant="outline" className="btn-outline w-full rounded-xl">
-                    Contact sales
-                  </Button>
-                </div>
+                <p className="text-sm text-[var(--text-muted)] mb-6 flex-1">
+                  Credits never expire. Add more anytime without a subscription.
+                </p>
+
+                <Link
+                  href="/login"
+                  className={`block w-full text-center py-3 rounded-full text-sm font-semibold transition-colors ${
+                    pack.popular
+                      ? "bg-[var(--amber)] text-black hover:bg-[var(--amber-dark)]"
+                      : "border border-[var(--border)] text-[var(--text)] hover:border-[var(--amber)] hover:text-[var(--amber)]"
+                  }`}
+                >
+                  Buy credits
+                </Link>
               </div>
-            </div>
+            ))}
           </div>
-        </section>
 
-        {/* SECTION 4: Free Credits Callout */}
-        <section className="mt-20 rounded-3xl bg-radial-warm p-12 text-center md:p-16">
-          <h2 className="font-display text-3xl md:text-4xl">Start free — 10 credits</h2>
-          <p className="mx-auto mt-4 max-w-lg text-lg text-[var(--muted-fg)]">
-            No credit card required. Sign up with Google or email.
+          <p className="text-center text-xs text-[var(--text-muted)] mt-6">
+            Credit packs give you queue priority equivalent to Free tier. For priority queue, subscribe to a monthly plan.
           </p>
-          <div className="mt-8">
-            <Button asChild size="lg" className="btn-primary rounded-xl text-lg">
-              <Link href="/login?callbackUrl=/studio">Get started free</Link>
-            </Button>
+        </div>
+      </section>
+
+      {/* ─── HOW CREDIT GENERATION WORKS ───────────────────────── */}
+      <section className="py-16 md:py-20 border-t border-[var(--border)]">
+        <div className="mx-auto max-w-4xl px-4">
+          <div className="text-center mb-12">
+            <h2
+              className="text-2xl md:text-3xl font-bold text-[var(--text)]"
+              style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
+            >
+              How generation credits work
+            </h2>
           </div>
-        </section>
 
-        {/* SECTION 5: Feature Comparison Table */}
-        <section className="mt-20">
-          <h2 className="text-center font-display text-2xl md:text-3xl">Compare plans</h2>
-          <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--border)]">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-[var(--border)] bg-[var(--card)]">
-                  <th className="px-6 py-4 text-left font-semibold">Feature</th>
-                  <th className="px-6 py-4 text-center font-semibold">Free</th>
-                  <th className="px-6 py-4 text-center font-semibold">Starter</th>
-                  <th className="px-6 py-4 text-center font-semibold text-[var(--accent)]">Catalog</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border)]">
-                <tr className="hover:bg-[var(--card)]/50">
-                  <td className="px-6 py-4 text-sm">Credits</td>
-                  <td className="px-6 py-4 text-center text-sm">10</td>
-                  <td className="px-6 py-4 text-center text-sm">10</td>
-                  <td className="px-6 py-4 text-center text-sm">30</td>
-                </tr>
-                <tr className="hover:bg-[var(--card)]/50">
-                  <td className="px-6 py-4 text-sm">Price per generation</td>
-                  <td className="px-6 py-4 text-center text-sm">~€2.90</td>
-                  <td className="px-6 py-4 text-center text-sm">~€2.90</td>
-                  <td className="px-6 py-4 text-center text-sm text-[var(--accent)]">~€2.63</td>
-                </tr>
-                <tr className="hover:bg-[var(--card)]/50">
-                  <td className="px-6 py-4 text-sm">Amazon integration</td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--accent)]">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--accent)]">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--accent)]">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </td>
-                </tr>
-                <tr className="hover:bg-[var(--card)]/50">
-                  <td className="px-6 py-4 text-sm">EU marketplace export</td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--accent)]">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--accent)]">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--accent)]">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </td>
-                </tr>
-                <tr className="hover:bg-[var(--card)]/50">
-                  <td className="px-6 py-4 text-sm">A+ content generation</td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--muted-fg)]">
-                      <line x1="5" y1="12" x2="19" y2="12"/>
-                    </svg>
-                  </td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--accent)]">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--accent)]">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </td>
-                </tr>
-                <tr className="hover:bg-[var(--card)]/50">
-                  <td className="px-6 py-4 text-sm">Priority support</td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--muted-fg)]">
-                      <line x1="5" y1="12" x2="19" y2="12"/>
-                    </svg>
-                  </td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--muted-fg)]">
-                      <line x1="5" y1="12" x2="19" y2="12"/>
-                    </svg>
-                  </td>
-                  <td className="px-6 py-4 text-center">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mx-auto text-[var(--accent)]">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-2)] mx-auto mb-4">
+                <span className="text-xl font-bold text-[var(--amber)]">1</span>
+              </div>
+              <p className="font-semibold text-[var(--text)] mb-1">Listing Only</p>
+              <p className="text-2xl font-bold text-[var(--amber)] mb-1">1 credit</p>
+              <p className="text-sm text-[var(--text-muted)]">Title, bullet points, description & backend keywords</p>
+            </div>
+
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-2)] mx-auto mb-4">
+                <span className="text-xl font-bold text-[var(--amber)]">2</span>
+              </div>
+              <p className="font-semibold text-[var(--text)] mb-1">A+ Content Only</p>
+              <p className="text-2xl font-bold text-[var(--amber)] mb-1">2 credits</p>
+              <p className="text-sm text-[var(--text-muted)]">Lifestyle scenes + A+ infographic modules</p>
+            </div>
+
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-2)] mx-auto mb-4">
+                <span className="text-xl font-bold text-[var(--amber)]">3</span>
+              </div>
+              <p className="font-semibold text-[var(--text)] mb-1">Complete Package</p>
+              <p className="text-2xl font-bold text-[var(--amber)] mb-1">3 credits</p>
+              <p className="text-sm text-[var(--text-muted)]">Listing copy + all A+ images in one generation</p>
+            </div>
           </div>
-        </section>
 
-        {/* SECTION 6: FAQ */}
-        <section className="mt-20">
-          <h2 className="text-center font-display text-2xl md:text-3xl">Frequently asked questions</h2>
-          <div className="mx-auto mt-8 max-w-3xl space-y-4">
-            <details className="group rounded-xl border border-[var(--border)]">
-              <summary className="flex cursor-pointer items-center justify-between px-6 py-4 font-medium">
-                How do credits work?
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform group-open:rotate-180">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
-              </summary>
-              <div className="px-6 pb-4 text-sm text-[var(--muted-fg)]">
-                Each generation — whether it&apos;s a product image or A+ content — costs 1 credit. Credits are consumed when you generate and can be used across all integrations.
-              </div>
-            </details>
-
-            <details className="group rounded-xl border border-[var(--border)]">
-              <summary className="flex cursor-pointer items-center justify-between px-6 py-4 font-medium">
-                When will credit purchases be available?
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform group-open:rotate-180">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
-              </summary>
-              <div className="px-6 pb-4 text-sm text-[var(--muted-fg)]">
-                Credit purchases are coming soon. Enter your email above to be notified when checkout opens.
-              </div>
-            </details>
-
-            <details className="group rounded-xl border border-[var(--border)]">
-              <summary className="flex cursor-pointer items-center justify-between px-6 py-4 font-medium">
-                Can I use ProductPixl for free?
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform group-open:rotate-180">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
-              </summary>
-              <div className="px-6 pb-4 text-sm text-[var(--muted-fg)]">
-                Yes! Every new account starts with 10 free credits. No credit card required. Simply sign up with Google or email to get started.
-              </div>
-            </details>
-
-            <details className="group rounded-xl border border-[var(--border)]">
-              <summary className="flex cursor-pointer items-center justify-between px-6 py-4 font-medium">
-                Does it work with Amazon EU marketplaces?
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform group-open:rotate-180">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
-              </summary>
-              <div className="px-6 pb-4 text-sm text-[var(--muted-fg)]">
-                Yes, ProductPixl supports export to Amazon EU and UK marketplaces. Generate images and copy, then export directly to your listings.
-              </div>
-            </details>
+          <div className="mt-8 flex items-start gap-3 rounded-xl border border-[var(--amber)]/30 bg-[var(--amber)]/10 p-4">
+            <Lightning size={20} className="text-[var(--amber)] shrink-0 mt-0.5" />
+            <p className="text-sm text-[var(--text-muted)]">
+              <span className="font-semibold text-[var(--text)]">Credits are deducted on confirmation,</span> not on upload. If a generation fails midway, credits are not charged. Partial successes are charged only for delivered outputs.
+            </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Footer CTA */}
-        <section className="mt-20 text-center">
-          <p className="text-[var(--muted-fg)]">Questions? Email us at <a href="mailto:hello@productpixl.com" className="text-[var(--accent)] hover:underline">hello@productpixl.com</a></p>
-        </section>
-      </main>
+      {/* ─── FAQ ───────────────────────────────────────────────── */}
+      <section className="py-16 md:py-20 border-t border-[var(--border)]">
+        <div className="mx-auto max-w-3xl px-4">
+          <h2
+            className="text-2xl md:text-3xl font-bold text-[var(--text)] text-center mb-10"
+            style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
+          >
+            Frequently asked questions
+          </h2>
+
+          <div className="space-y-3">
+            {[
+              {
+                q: "Do credits roll over?",
+                a: "Starter: no rollover. Pro: up to 100 credits/month. Scale: up to 500 credits/month. Credit packs (one-time purchases) never expire.",
+              },
+              {
+                q: "Can I cancel anytime?",
+                a: "Yes. Cancel your monthly subscription at any time. Your remaining credits stay usable until they run out. No refunds on unused credits.",
+              },
+              {
+                q: "What marketplaces are supported?",
+                a: "Amazon EU (DE, NL, FR, IT, ES, UK) and Bol.com. All Amazon EU marketplaces are fully supported with compliant copy and image specs.",
+              },
+              {
+                q: "What happens to my generations if I downgrade?",
+                a: "Your past generations are preserved. Downgrade takes effect at the end of your current billing period. On Starter tier, you can access your last 50 generations.",
+              },
+              {
+                q: "Is there a free trial?",
+                a: "Yes — every new account gets 10 free credits on signup. No credit card required. Try the full product before deciding.",
+              },
+              {
+                q: "Do you offer refunds?",
+                a: "Monthly subscriptions: cancel before next billing cycle to avoid charges. Credit packs: non-refundable once purchased, but they never expire.",
+              },
+            ].map(({ q, a }) => (
+              <details
+                key={q}
+                className="group rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+              >
+                <summary className="flex cursor-pointer items-center justify-between px-6 py-4 font-medium text-[var(--text)]">
+                  {q}
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="transition-transform group-open:rotate-180 shrink-0 text-[var(--text-muted)]"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </summary>
+                <div className="px-6 pb-4 text-sm text-[var(--text-muted)] leading-relaxed">
+                  {a}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── FOOTER CTA ────────────────────────────────────────── */}
+      <section className="py-20 border-t border-[var(--border)]">
+        <div className="mx-auto max-w-2xl px-4 text-center">
+          <h2
+            className="text-3xl md:text-4xl font-bold text-[var(--text)] mb-4"
+            style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
+          >
+            Ready to start?
+          </h2>
+          <p className="text-lg text-[var(--text-muted)] mb-8">
+            Get 10 free credits on signup. No card required.
+          </p>
+          <Link
+            href="/login"
+            className="inline-flex items-center gap-2 bg-[var(--amber)] text-black rounded-full px-8 py-4 text-base font-semibold hover:bg-[var(--amber-dark)] transition-colors"
+          >
+            Get started free
+            <ArrowRight size={18} weight="bold" />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

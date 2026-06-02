@@ -2,456 +2,589 @@
 
 import Link from "next/link";
 import {
-  ArrowUp,
+  ArrowRight,
+  Lightning,
+  CurrencyCircleDollar,
+  Images,
+  Wallet,
+  Camera,
+  MagnifyingGlass,
   Palette,
-  DownloadSimple,
   Sparkle,
   GridFour,
+  CheckCircle,
+  Star,
+  Quotes,
+  ShoppingCart,
+  Stack,
+  Brain,
   Coins,
+  MapPin,
+  ShieldCheck,
+  Upload,
+  MagicWand,
+  Package,
 } from "@phosphor-icons/react";
 
-// ─── SECTION 1: HERO ───────────────────────────────────────────
-
-function MockupCard({ seed, style }: { seed: string; style?: React.CSSProperties }) {
+export default function HomePage() {
   return (
-    <div
-      className="relative rounded-[8px] border border-[var(--border)] shadow-md overflow-hidden bg-[var(--surface)]"
-      style={{ ...style, borderTopWidth: 3, borderTopColor: "var(--amber)" }}
-    >
-      <div className="absolute top-2 right-2 bg-[var(--amber)] text-black text-[10px] font-bold px-2 py-0.5 rounded">
-        DEMO OUTPUT
-      </div>
-      <img
-        src={`https://picsum.photos/seed/${seed}/400/300`}
-        alt="Product listing mockup"
-        className="w-full h-auto block"
-      />
-    </div>
-  );
-}
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      {/* ─── NAVIGATION ──────────────────────────────────────── */}
+      <nav className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-4 h-16 flex items-center justify-between">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-[var(--amber)] rounded-lg flex items-center justify-center">
+              <Package size={18} weight="fill" className="text-black" />
+            </div>
+            <span className="font-bold text-lg text-[var(--text)]">ProductPixl</span>
+          </Link>
 
-function HeroSection() {
-  return (
-    <section className="py-16 md:py-24">
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="grid items-center gap-12 lg:grid-cols-[55%_45%] lg:gap-16">
-          {/* LEFT: copy */}
-          <div>
-            <p className="text-sm font-medium uppercase tracking-widest text-[var(--text-muted)] mb-4">
-              AI product imagery
+          {/* Nav links */}
+          <div className="hidden md:flex items-center gap-8">
+            <a href="#how-it-works" className="text-sm text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">
+              How it works
+            </a>
+            <a href="#pricing" className="text-sm text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">
+              Pricing
+            </a>
+            <Link href="/gallery" className="text-sm text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">
+              Gallery
+            </Link>
+            <Link href="/grader" className="text-sm text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">
+              Free grader
+            </Link>
+          </div>
+
+          {/* CTAs */}
+          <div className="flex items-center gap-3">
+            <Link href="/login" className="hidden sm:inline-flex items-center text-sm text-[var(--text-muted)] hover:text-[var(--text)] transition-colors">
+              Sign in
+            </Link>
+            <Link
+              href="/login"
+              className="bg-[var(--amber)] text-black rounded-full px-4 py-2 text-sm font-semibold hover:bg-[var(--amber-dark)] transition-colors flex items-center gap-1.5"
+            >
+              Start free
+              <span className="bg-black/20 text-xs font-bold px-1.5 py-0.5 rounded-full">10 credits</span>
+            </Link>
+          </div>
+        </div>
+      </nav>
+
+      {/* ─── SECTION 1: HERO ─────────────────────────────────── */}
+      <section className="py-20 md:py-32">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <p className="text-sm font-medium uppercase tracking-widest text-[var(--amber)] mb-5">
+              AI product listing studio
             </p>
             <h1
-              className="text-5xl md:text-6xl font-bold text-[var(--text)] leading-[1.05] tracking-tight"
+              className="text-5xl md:text-6xl lg:text-7xl font-bold text-[var(--text)] leading-[1.02] tracking-tight"
               style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
             >
-              One photo.
-              <br />
-              Every marketplace.
+              Stop waiting 3 weeks for listing photos that cost €2,000.
             </h1>
-            <p className="mt-6 text-lg text-[var(--text-muted)] max-w-lg leading-relaxed">
-              Upload one product photo. Get studio-quality listing images for Amazon, eBay, Etsy and EU
-              marketplaces. No photoshoot. No designer.
+            <p className="mt-6 text-xl md:text-2xl text-[var(--text-muted)] max-w-xl mx-auto leading-relaxed">
+              One photo. Complete Amazon listing. <span className="text-[var(--text)] font-semibold">€1.50.</span>
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+
+            {/* CTAs */}
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/login"
-                className="bg-[var(--amber)] text-black rounded-full px-6 py-3 text-sm font-semibold hover:bg-[var(--amber-dark)] transition-colors text-center"
+                className="bg-[var(--amber)] text-black rounded-full px-8 py-4 text-base font-semibold hover:bg-[var(--amber-dark)] transition-colors flex items-center gap-2 w-full sm:w-auto sm:justify-center"
               >
                 Get started free
+                <ArrowRight size={18} weight="bold" />
               </Link>
               <Link
-                href="/gallery"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-[var(--text)] border border-[var(--border)] rounded-full hover:bg-[var(--bg-2)] transition-colors"
+                href="/grader"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-medium text-[var(--text)] border border-[var(--border)] rounded-full hover:bg-[var(--bg-2)] hover:border-[var(--amber)] transition-colors w-full sm:w-auto"
               >
-                See examples →
+                Try free listing grader
               </Link>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* RIGHT: mockup cards */}
-          <div className="relative hidden lg:block">
-            <div className="relative">
-              {/* Amazon card */}
-              <div className="absolute right-0 top-0 rotate-[2deg] z-30 w-[85%]">
-                <MockupCard seed="watch" />
+      {/* ─── SECTION 2: 4 VALUE PROPS ───────────────────────── */}
+      <section className="py-16 border-y border-[var(--border)]">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4">
+            {/* Speed */}
+            <div className="flex flex-col items-center text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] mb-4">
+                <Lightning size={26} weight="light" className="text-[var(--amber)]" />
               </div>
-              {/* eBay card */}
-              <div className="absolute right-4 top-16 rotate-[1deg] z-20 w-[85%]">
-                <MockupCard seed="headphones" />
+              <p className="font-bold text-2xl text-[var(--text)] mb-1">3 min</p>
+              <p className="text-sm text-[var(--text-muted)]">from photo to publish-ready listing</p>
+            </div>
+
+            {/* Cost */}
+            <div className="flex flex-col items-center text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] mb-4">
+                <CurrencyCircleDollar size={26} weight="light" className="text-[var(--amber)]" />
               </div>
-              {/* Etsy card (back) */}
-              <div className="relative z-10 w-[85%] ml-auto rotate-[-1deg]">
-                <MockupCard seed="sneakers" />
+              <p className="font-bold text-2xl text-[var(--text)] mb-1">20x cheaper</p>
+              <p className="text-sm text-[var(--text-muted)]">than traditional product photography</p>
+            </div>
+
+            {/* Output */}
+            <div className="flex flex-col items-center text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] mb-4">
+                <Images size={26} weight="light" className="text-[var(--amber)]" />
               </div>
+              <p className="font-bold text-2xl text-[var(--text)] mb-1">Copy + images + A+</p>
+              <p className="text-sm text-[var(--text-muted)]">complete listings in one studio</p>
+            </div>
+
+            {/* Entry */}
+            <div className="flex flex-col items-center text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] mb-4">
+                <Wallet size={26} weight="light" className="text-[var(--amber)]" />
+              </div>
+              <p className="font-bold text-2xl text-[var(--text)] mb-1">€0 to start</p>
+              <p className="text-sm text-[var(--text-muted)]">10 free credits, no card required</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
 
-// ─── SECTION 2: BENTO FEATURES ─────────────────────────────────
-
-function BentoCell({
-  children,
-  colSpan = 1,
-  rowSpan = 1,
-  className = "",
-}: {
-  children: React.ReactNode;
-  colSpan?: number;
-  rowSpan?: number;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`rounded-[8px] border border-[var(--border)] bg-[var(--surface)] p-6 ${className}`}
-      style={{
-        gridColumn: colSpan > 1 ? `span ${colSpan}` : undefined,
-        gridRow: rowSpan > 1 ? `span ${rowSpan}` : undefined,
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-function BentoSection() {
-  return (
-    <section className="py-16 md:py-20">
-      <div className="mx-auto max-w-7xl px-4">
-        <h2
-          className="text-3xl md:text-[36px] font-bold text-[var(--text)] mb-10"
-          style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
-        >
-          Everything you need to sell more
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Cell 1: Upload once — spans 2 cols */}
-          <BentoCell colSpan={2}>
-            <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[var(--border)] bg-[var(--bg-2)]">
-                <ArrowUp size={20} weight="light" className="text-[var(--amber)]" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-[var(--text)] text-base">Upload once</h3>
-                <p className="mt-1 text-sm text-[var(--text-muted)] leading-relaxed">
-                  One product photo. Any format. Our AI handles the rest.
-                </p>
-              </div>
-            </div>
-          </BentoCell>
-
-          {/* Cell 2: Multiple marketplaces — spans 2 rows */}
-          <BentoCell rowSpan={2}>
-            <h3 className="font-semibold text-[var(--text)] text-base mb-4">Multiple marketplaces</h3>
-            <div className="flex flex-wrap gap-2">
-              <span className="text-sm font-medium text-[var(--amber)] border border-[var(--amber)] rounded-full px-3 py-1">
-                Amazon
-              </span>
-              <span className="text-sm font-medium text-[var(--text-muted)] border border-[var(--border)] rounded-full px-3 py-1">
-                eBay
-              </span>
-              <span className="text-sm font-medium text-[var(--text-muted)] border border-[var(--border)] rounded-full px-3 py-1">
-                Etsy
-              </span>
-              <span className="text-sm font-medium text-[var(--text-muted)] border border-[var(--border)] rounded-full px-3 py-1">
-                bol.com
-              </span>
-            </div>
-          </BentoCell>
-
-          {/* Cell 3: Studio quality */}
-          <BentoCell>
-            <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[var(--border)] bg-[var(--bg-2)]">
-                <Sparkle size={20} weight="light" className="text-[var(--amber)]" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-[var(--text)] text-base">Studio quality</h3>
-              </div>
-            </div>
-          </BentoCell>
-
-          {/* Cell 4: A+ content ready */}
-          <BentoCell>
-            <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[var(--border)] bg-[var(--bg-2)]">
-                <GridFour size={20} weight="light" className="text-[var(--amber)]" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-[var(--text)] text-base">A+ content ready</h3>
-              </div>
-            </div>
-          </BentoCell>
-
-          {/* Cell 5: EU & UK included */}
-          <BentoCell>
-            <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[var(--border)] bg-[var(--bg-2)]">
-                <Euflag />
-              </div>
-              <div>
-                <h3 className="font-semibold text-[var(--text)] text-base">EU & UK included</h3>
-              </div>
-            </div>
-          </BentoCell>
-
-          {/* Cell 6: Credits not subscription — spans 2 cols */}
-          <BentoCell colSpan={2}>
-            <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[var(--border)] bg-[var(--bg-2)]">
-                <Coins size={20} weight="light" className="text-[var(--amber)]" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-[var(--amber)] text-base">Credits not subscription</h3>
-                <p className="mt-1 text-sm text-[var(--text-muted)] leading-relaxed">
-                  Pay per generation. No monthly fees. Start free with 10 credits.
-                </p>
-              </div>
-            </div>
-          </BentoCell>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Euflag() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-      <circle cx="10" cy="10" r="9" stroke="var(--text-muted)" strokeWidth="1" />
-      <circle cx="10" cy="10" r="6" stroke="var(--text-muted)" strokeWidth="1" />
-      <circle cx="10" cy="10" r="3" stroke="var(--text-muted)" strokeWidth="1" />
-    </svg>
-  );
-}
-
-// ─── SECTION 3: HOW IT WORKS ───────────────────────────────────
-
-const STEPS = [
-  {
-    num: "01",
-    icon: <ArrowUp size={28} weight="light" className="text-[var(--amber)]" />,
-    title: "Upload your photo",
-    desc: "Drag and drop or click to upload any product image.",
-  },
-  {
-    num: "02",
-    icon: <Palette size={28} weight="light" className="text-[var(--amber)]" />,
-    title: "Choose your style",
-    desc: "Pick from AI styles or let us optimize for each marketplace.",
-  },
-  {
-    num: "03",
-    icon: <DownloadSimple size={28} weight="light" className="text-[var(--amber)]" />,
-    title: "Download & publish",
-    desc: "Get marketplace-ready images in seconds.",
-  },
-];
-
-function HowItWorksSection() {
-  return (
-    <section className="py-16 md:py-20">
-      <div className="mx-auto max-w-7xl px-4">
-        <p className="text-sm font-medium uppercase tracking-widest text-[var(--amber)] mb-3">
-          How it works
-        </p>
-        <h2
-          className="text-3xl md:text-[40px] font-bold text-[var(--text)] mb-12"
-          style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
-        >
-          Three steps to better listings
-        </h2>
-
-        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4">
-          <div className="hidden md:block absolute top-14 left-[16.67%] right-[16.67%] h-px bg-[var(--border)]" />
-
-          {STEPS.map((step) => (
-            <div key={step.num} className="relative flex flex-col items-center text-center">
-              <div
-                className="text-7xl md:text-[80px] font-bold text-[var(--amber)] leading-none mb-4 opacity-30"
-                style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
-              >
-                {step.num}
-              </div>
-              <div className="flex h-14 w-14 items-center justify-center rounded-[8px] border border-[var(--border)] bg-[var(--bg-2)] mb-4">
-                {step.icon}
-              </div>
-              <h3 className="font-semibold text-[var(--text)] text-base mb-2">{step.title}</h3>
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-xs">{step.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-16 flex flex-col items-center gap-4 text-center">
-          <p className="text-lg text-[var(--text)]">Ready to stop paying for photoshoots?</p>
-          <Link
-            href="/login"
-            className="bg-[var(--amber)] text-black rounded-full px-8 py-3 text-sm font-semibold hover:bg-[var(--amber-dark)] transition-colors"
+      {/* ─── SECTION 3: WHAT ONLY PRODUCTPIXL COMBINES ───────── */}
+      <section className="py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4">
+          <p className="text-sm font-medium uppercase tracking-widest text-[var(--amber)] mb-4 text-center">
+            The difference
+          </p>
+          <h2
+            className="text-3xl md:text-5xl font-bold text-[var(--text)] text-center mb-16 max-w-2xl mx-auto"
+            style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
           >
-            Start generating free
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
+            What only ProductPixl combines
+          </h2>
 
-// ─── SECTION 4: SOCIAL PROOF ───────────────────────────────────
-
-const MONOGRAMS = ["TK", "VS", "HW", "BM", "NL", "SF"];
-
-function SocialProofSection() {
-  return (
-    <section className="py-16 md:py-20">
-      <div className="mx-auto max-w-4xl px-4">
-        <h2
-          className="text-2xl md:text-[28px] font-bold text-[var(--text)] text-center mb-12"
-          style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
-        >
-          Trusted by sellers across Europe
-        </h2>
-
-        <div className="grid grid-cols-3 md:grid-cols-6 gap-6 items-center justify-items-center mb-12">
-          {MONOGRAMS.map((m) => (
-            <div
-              key={m}
-              className="w-14 h-14 rounded-full border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] text-sm font-semibold"
-            >
-              {m}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* 1 */}
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-2)]">
+                  <Camera size={22} weight="light" className="text-[var(--amber)]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[var(--text)] mb-1">Photo-first vs catalog-first</h3>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    Most tools start from your catalog. We start from your product photo — so the AI sees what buyers see.
+                  </p>
+                </div>
+              </div>
             </div>
-          ))}
-        </div>
 
-        <div className="text-center">
-          <blockquote className="text-lg md:text-xl italic text-[var(--text)] leading-relaxed max-w-2xl mx-auto">
-            &ldquo;Finally a tool that actually delivers what it promises. My Amazon listings went from
-            generic to professional in minutes, not weeks.&rdquo;
-          </blockquote>
-          <div className="mt-6 flex items-center justify-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[var(--amber)] flex items-center justify-center text-black text-sm font-bold">
-              MB
+            {/* 2 */}
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-2)]">
+                  <Palette size={22} weight="light" className="text-[var(--amber)]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[var(--text)] mb-1">Gallery + copy in one studio</h3>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    Images, A+ content, and listing copy — all generated in one place, all perfectly aligned.
+                  </p>
+                </div>
+              </div>
             </div>
-            <p className="text-sm text-[var(--text-muted)]">— Marco B., Electronics seller, Amsterdam</p>
+
+            {/* 3 */}
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-2)]">
+                  <Brain size={22} weight="light" className="text-[var(--amber)]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[var(--text)] mb-1">Research-backed not generic AI</h3>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    We analyze real Amazon search data and competitor listings — not generic image generation.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* 4 */}
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-2)]">
+                  <Coins size={22} weight="light" className="text-[var(--amber)]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[var(--text)] mb-1">Pay when you generate</h3>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    Credits never expire. Top up when you need to. No monthly fees eating into your margin.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* 5 */}
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-2)]">
+                  <MapPin size={22} weight="light" className="text-[var(--amber)]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[var(--text)] mb-1">Amazon + Europe native</h3>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    Built for Amazon EU + UK marketplaces, with compliant A+ templates and European buyer expectations baked in.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* 6 */}
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-2)]">
+                  <ShieldCheck size={22} weight="light" className="text-[var(--amber)]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[var(--text)] mb-1">Your product pixel-perfect</h3>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    No hallucinated logos, no swapped colours. Your product stays true — only the context improves.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
 
-// ─── SECTION 5: PRICING ────────────────────────────────────────
+      {/* ─── SECTION 4: HOW IT WORKS ─────────────────────────── */}
+      <section id="how-it-works" className="py-20 md:py-28 border-y border-[var(--border)]">
+        <div className="mx-auto max-w-7xl px-4">
+          <p className="text-sm font-medium uppercase tracking-widest text-[var(--amber)] mb-4 text-center">
+            Simple process
+          </p>
+          <h2
+            className="text-3xl md:text-5xl font-bold text-[var(--text)] text-center mb-16 max-w-xl mx-auto"
+            style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
+          >
+            Three steps. Zero friction.
+          </h2>
 
-const PLANS = [
-  {
-    name: "Starter",
-    title: "10 credits",
-    price: "Free",
-    priceSub: null,
-    badge: null,
-    featured: false,
-    bullets: ["10 generations", "Amazon export", "Email support"],
-    cta: "Start free",
-    ctaStyle: "outline" as const,
-  },
-  {
-    name: "Pro",
-    title: "100 credits/mo",
-    price: "€29",
-    priceSub: "/mo",
-    badge: "Most popular",
-    featured: true,
-    bullets: ["100 generations", "All marketplaces", "Priority support", "A+ templates"],
-    cta: "Get started",
-    ctaStyle: "solid" as const,
-  },
-  {
-    name: "Scale",
-    title: "500 credits/mo",
-    price: "€99",
-    priceSub: "/mo",
-    badge: null,
-    featured: false,
-    bullets: ["500 generations", "Everything in Pro", "Dedicated support", "Custom styles"],
-    cta: "Get started",
-    ctaStyle: "outline" as const,
-  },
-];
-
-function PricingSection() {
-  return (
-    <section className="py-16 md:py-20">
-      <div className="mx-auto max-w-7xl px-4">
-        <h2
-          className="text-2xl md:text-3xl font-bold text-[var(--text)] text-center mb-12"
-          style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
-        >
-          Simple credits, no commitment
-        </h2>
-
-        <div className="flex flex-col md:flex-row items-center justify-center gap-6">
-          {PLANS.map((plan) => (
-            <div
-              key={plan.name}
-              className={`relative w-full max-w-[280px] rounded-[8px] p-6 ${
-                plan.featured
-                  ? "border-2 border-[var(--amber)] bg-[var(--surface)]"
-                  : "border border-[var(--border)] bg-[var(--surface)]"
-              }`}
-            >
-              {plan.badge && (
-                <p className="text-xs font-semibold text-[var(--amber)] uppercase tracking-wide mb-2">
-                  {plan.badge}
-                </p>
-              )}
-              <p className="text-sm font-semibold text-[var(--text)] mb-1">{plan.name}</p>
-              <p className="text-xs text-[var(--text-muted)] mb-3">{plan.title}</p>
-              <p className="text-3xl font-bold text-[var(--text)] mb-1">
-                {plan.price}
-                {plan.priceSub && <span className="text-base font-normal text-[var(--text-muted)]">{plan.priceSub}</span>}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 max-w-4xl mx-auto">
+            {/* Step 1 */}
+            <div className="flex flex-col items-center text-center">
+              <div className="relative mb-6">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-[var(--amber)] bg-[var(--surface)]">
+                  <Upload size={28} weight="light" className="text-[var(--amber)]" />
+                </div>
+                <p className="absolute -top-2 -right-2 bg-[var(--amber)] text-black text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">1</p>
+              </div>
+              <h3 className="font-bold text-lg text-[var(--text)] mb-2">Upload one photo</h3>
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-xs">
+                Drag and drop any product image. No specs, no lighting correction needed.
               </p>
-              <ul className="mt-4 mb-6 space-y-2">
-                {plan.bullets.map((b) => (
+            </div>
+
+            {/* Step 2 */}
+            <div className="flex flex-col items-center text-center">
+              <div className="relative mb-6">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-[var(--amber)] bg-[var(--surface)]">
+                  <MagnifyingGlass size={28} weight="light" className="text-[var(--amber)]" />
+                </div>
+                <p className="absolute -top-2 -right-2 bg-[var(--amber)] text-black text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">2</p>
+              </div>
+              <h3 className="font-bold text-lg text-[var(--text)] mb-2">AI analyses & researches</h3>
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-xs">
+                We read your product, cross-reference Amazon search data, and plan the optimal listing strategy.
+              </p>
+            </div>
+
+            {/* Step 3 */}
+            <div className="flex flex-col items-center text-center">
+              <div className="relative mb-6">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-[var(--amber)] bg-[var(--surface)]">
+                  <MagicWand size={28} weight="light" className="text-[var(--amber)]" />
+                </div>
+                <p className="absolute -top-2 -right-2 bg-[var(--amber)] text-black text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">3</p>
+              </div>
+              <h3 className="font-bold text-lg text-[var(--text)] mb-2">Gallery + A+ + copy generated</h3>
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-xs">
+                Download your complete listing package ready to publish directly on Amazon Seller Central.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-16 flex flex-col items-center gap-4 text-center">
+            <p className="text-lg text-[var(--text)]">Ready to see it in action?</p>
+            <Link
+              href="/login"
+              className="bg-[var(--amber)] text-black rounded-full px-8 py-4 text-base font-semibold hover:bg-[var(--amber-dark)] transition-colors flex items-center gap-2"
+            >
+              Generate your first listing free
+              <ArrowRight size={18} weight="bold" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── SECTION 5: SOCIAL PROOF ─────────────────────────── */}
+      <section className="py-20 md:py-28">
+        <div className="mx-auto max-w-5xl px-4">
+          <p className="text-sm font-medium uppercase tracking-widest text-[var(--amber)] mb-4 text-center">
+            Social proof
+          </p>
+          <h2
+            className="text-3xl md:text-4xl font-bold text-[var(--text)] text-center mb-12"
+            style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
+          >
+            Trusted by sellers across Europe
+          </h2>
+
+          {/* Testimonials */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+              <div className="flex gap-1 mb-3">
+                {[1,2,3,4,5].map((i) => (
+                  <Star key={i} size={16} weight="fill" className="text-[var(--amber)]" />
+                ))}
+              </div>
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-4">
+                &ldquo;Saved us over €1,500 on our last product launch. The A+ content alone was worth it.&rdquo;
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-[var(--amber)] flex items-center justify-center text-black text-xs font-bold">
+                  MK
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-[var(--text)]">Maria K.</p>
+                  <p className="text-xs text-[var(--text-muted)]">Home &amp; Garden, Berlin</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+              <div className="flex gap-1 mb-3">
+                {[1,2,3,4,5].map((i) => (
+                  <Star key={i} size={16} weight="fill" className="text-[var(--amber)]" />
+                ))}
+              </div>
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-4">
+                &ldquo;Finally something that actually works for EU marketplaces. bol.com listings went from average to top-rated in two weeks.&rdquo;
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-[var(--amber)] flex items-center justify-center text-black text-xs font-bold">
+                  PV
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-[var(--text)]">Pieter V.</p>
+                  <p className="text-xs text-[var(--text-muted)]">Electronics, Amsterdam</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+              <div className="flex gap-1 mb-3">
+                {[1,2,3,4,5].map((i) => (
+                  <Star key={i} size={16} weight="fill" className="text-[var(--amber)]" />
+                ))}
+              </div>
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-4">
+                &ldquo;Three-minute turnaround on product images. We went from a three-week wait to same-day listings. No brainer.&rdquo;
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-[var(--amber)] flex items-center justify-center text-black text-xs font-bold">
+                  LH
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-[var(--text)]">Lars H.</p>
+                  <p className="text-xs text-[var(--text-muted)]">Sports equipment, Stockholm</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Monogram row */}
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            {["TK", "VS", "HW", "BM", "NL", "SF", "AC", "JR"].map((m) => (
+              <div
+                key={m}
+                className="w-11 h-11 rounded-full border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] text-xs font-semibold"
+              >
+                {m}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── SECTION 6: PRICING ──────────────────────────────── */}
+      <section id="pricing" className="py-20 md:py-28 border-y border-[var(--border)]">
+        <div className="mx-auto max-w-7xl px-4">
+          <p className="text-sm font-medium uppercase tracking-widest text-[var(--amber)] mb-4 text-center">
+            Pricing
+          </p>
+          <h2
+            className="text-3xl md:text-5xl font-bold text-[var(--text)] text-center mb-4 max-w-xl mx-auto"
+            style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
+          >
+            Credits that actually make sense
+          </h2>
+          <p className="text-center text-[var(--text-muted)] mb-14 max-w-md mx-auto">
+            Start free. No credit card required. Top up or upgrade anytime.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+            {/* Free */}
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 flex flex-col">
+              <p className="text-sm font-semibold text-[var(--text)] mb-1">Free</p>
+              <p className="text-xs text-[var(--text-muted)] mb-4">Perfect to try</p>
+              <p className="text-3xl font-bold text-[var(--text)] mb-1">€0</p>
+              <p className="text-xs text-[var(--text-muted)] mb-6">Forever free</p>
+              <ul className="space-y-2.5 mb-8 flex-1">
+                {["10 credits", "Amazon export", "Standard gallery", "Email support"].map((b) => (
                   <li key={b} className="text-sm text-[var(--text-muted)] flex items-center gap-2">
-                    <span className="text-[var(--amber)]">✓</span> {b}
+                    <CheckCircle size={16} weight="fill" className="text-[var(--amber)] shrink-0" />
+                    {b}
                   </li>
                 ))}
               </ul>
               <Link
                 href="/login"
-                className={`block w-full text-center py-2.5 rounded-full text-sm font-semibold transition-colors ${
-                  plan.ctaStyle === "solid"
-                    ? "bg-[var(--amber)] text-black hover:bg-[var(--amber-dark)]"
-                    : "border border-[var(--border)] text-[var(--text)] hover:border-[var(--amber)] hover:text-[var(--amber)]"
-                }`}
+                className="block w-full text-center py-3 rounded-full text-sm font-semibold border border-[var(--border)] text-[var(--text)] hover:border-[var(--amber)] hover:text-[var(--amber)] transition-colors mt-auto"
               >
-                {plan.cta}
+                Start free
               </Link>
             </div>
-          ))}
+
+            {/* Starter */}
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 flex flex-col">
+              <p className="text-sm font-semibold text-[var(--text)] mb-1">Starter</p>
+              <p className="text-xs text-[var(--text-muted)] mb-4">For new sellers</p>
+              <p className="text-3xl font-bold text-[var(--text)] mb-1">€49.99</p>
+              <p className="text-xs text-[var(--text-muted)] mb-6">per month</p>
+              <ul className="space-y-2.5 mb-8 flex-1">
+                {["50 credits/mo", "All marketplaces", "A+ templates", "Priority email", "Copywriting assist"].map((b) => (
+                  <li key={b} className="text-sm text-[var(--text-muted)] flex items-center gap-2">
+                    <CheckCircle size={16} weight="fill" className="text-[var(--amber)] shrink-0" />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/login"
+                className="block w-full text-center py-3 rounded-full text-sm font-semibold border border-[var(--border)] text-[var(--text)] hover:border-[var(--amber)] hover:text-[var(--amber)] transition-colors mt-auto"
+              >
+                Get started
+              </Link>
+            </div>
+
+            {/* Pro — featured */}
+            <div className="relative rounded-2xl border-2 border-[var(--amber)] bg-[var(--surface)] p-6 flex flex-col">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                <span className="bg-[var(--amber)] text-black text-xs font-bold px-3 py-1 rounded-full">
+                  Most popular
+                </span>
+              </div>
+              <p className="text-sm font-semibold text-[var(--text)] mb-1 mt-1">Pro</p>
+              <p className="text-xs text-[var(--text-muted)] mb-4">For growing brands</p>
+              <p className="text-3xl font-bold text-[var(--text)] mb-1">€89.99</p>
+              <p className="text-xs text-[var(--text-muted)] mb-6">per month</p>
+              <ul className="space-y-2.5 mb-8 flex-1">
+                {["150 credits/mo", "Everything in Starter", "Research-backed copy", "Advanced A+ studio", "Bulk generation", "Priority support"].map((b) => (
+                  <li key={b} className="text-sm text-[var(--text-muted)] flex items-center gap-2">
+                    <CheckCircle size={16} weight="fill" className="text-[var(--amber)] shrink-0" />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/login"
+                className="block w-full text-center py-3 rounded-full text-sm font-semibold bg-[var(--amber)] text-black hover:bg-[var(--amber-dark)] transition-colors mt-auto"
+              >
+                Get started
+              </Link>
+            </div>
+
+            {/* Scale */}
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 flex flex-col">
+              <p className="text-sm font-semibold text-[var(--text)] mb-1">Scale</p>
+              <p className="text-xs text-[var(--text-muted)] mb-4">For high-volume sellers</p>
+              <p className="text-3xl font-bold text-[var(--text)] mb-1">€149.99</p>
+              <p className="text-xs text-[var(--text-muted)] mb-6">per month</p>
+              <ul className="space-y-2.5 mb-8 flex-1">
+                {["500 credits/mo", "Everything in Pro", "Dedicated account manager", "Custom AI style training", "API access", "White-label export"].map((b) => (
+                  <li key={b} className="text-sm text-[var(--text-muted)] flex items-center gap-2">
+                    <CheckCircle size={16} weight="fill" className="text-[var(--amber)] shrink-0" />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/login"
+                className="block w-full text-center py-3 rounded-full text-sm font-semibold border border-[var(--border)] text-[var(--text)] hover:border-[var(--amber)] hover:text-[var(--amber)] transition-colors mt-auto"
+              >
+                Get started
+              </Link>
+            </div>
+          </div>
+
+          <p className="text-center text-sm text-[var(--text-muted)] mt-8">
+            All plans include free 10 starter credits. Credits never expire. Cancel anytime.
+          </p>
         </div>
+      </section>
 
-        <p className="text-center text-sm text-[var(--text-muted)] mt-8">
-          All plans include 10 free starter credits. No credit card required.
-        </p>
-      </div>
-    </section>
-  );
-}
+      {/* ─── SECTION 7: FINAL CTA ─────────────────────────────── */}
+      <section className="py-20 md:py-32">
+        <div className="mx-auto max-w-3xl px-4 text-center">
+          <h2
+            className="text-4xl md:text-5xl font-bold text-[var(--text)] mb-6 leading-tight"
+            style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
+          >
+            Your next listing doesn't need a photoshoot.
+          </h2>
+          <p className="text-lg text-[var(--text-muted)] mb-10 max-w-lg mx-auto">
+            Upload one photo. Get a complete Amazon listing in 3 minutes — gallery, A+ content, and keyword-optimised copy. All for €1.50.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/login"
+              className="bg-[var(--amber)] text-black rounded-full px-10 py-4 text-base font-semibold hover:bg-[var(--amber-dark)] transition-colors flex items-center gap-2 w-full sm:w-auto sm:justify-center"
+            >
+              Get started free
+              <span className="bg-black/20 text-xs font-bold px-1.5 py-0.5 rounded-full">10 credits</span>
+            </Link>
+            <Link
+              href="/grader"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-medium text-[var(--text)] border border-[var(--border)] rounded-full hover:bg-[var(--bg-2)] transition-colors w-full sm:w-auto"
+            >
+              Try free listing grader
+            </Link>
+          </div>
+        </div>
+      </section>
 
-// ─── PAGE ──────────────────────────────────────────────────────
-
-export default function HomePage() {
-  return (
-    <>
-      <HeroSection />
-      <BentoSection />
-      <HowItWorksSection />
-      <SocialProofSection />
-      <PricingSection />
-    </>
+      {/* ─── FOOTER ───────────────────────────────────────────── */}
+      <footer className="border-t border-[var(--border)] py-8">
+        <div className="mx-auto max-w-7xl px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 bg-[var(--amber)] rounded-md flex items-center justify-center">
+              <Package size={14} weight="fill" className="text-black" />
+            </div>
+            <span className="font-semibold text-sm text-[var(--text)]">ProductPixl</span>
+          </div>
+          <p className="text-xs text-[var(--text-muted)]">
+            &copy; {new Date().getFullYear()} ProductPixl. All rights reserved.
+          </p>
+          <div className="flex items-center gap-6">
+            <a href="#" className="text-xs text-[var(--text-muted)] hover:text-[var(--text)]">Privacy</a>
+            <a href="#" className="text-xs text-[var(--text-muted)] hover:text-[var(--text)]">Terms</a>
+            <a href="#" className="text-xs text-[var(--text-muted)] hover:text-[var(--text)]">Contact</a>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }

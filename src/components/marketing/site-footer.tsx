@@ -32,7 +32,7 @@ export function SiteFooter() {
 
         {/* Copyright */}
         <div className="mt-8 pt-8 border-t border-[var(--border)]">
-          <p className="text-sm text-[var(--text-subtle)]">© 2025 ProductPixl. All rights reserved.</p>
+          <p className="text-sm text-[var(--text-subtle)]">© {new Date().getFullYear()} ProductPixl. All rights reserved.</p>
         </div>
       </div>
     </footer>
