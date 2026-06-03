@@ -2,26 +2,82 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, staging, develop]
   pull_request:
+    branches: [main, staging]
 
 jobs:
-  build:
+  lint-build:
+    name: lint-build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: pnpm/action-setup@v4
         with:
           version: 9
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: "pnpm"
+
       - run: pnpm install --frozen-lockfile
+
       - run: pnpm lint
-      - run: pnpm build
+
+      - name: Type check
+        run: pnpm tsc --noEmit
         env:
-          DATABASE_URL: postgresql://user:pass@localhost:5432/productpixl
-          DIRECT_URL: postgresql://user:pass@localhost:5432/productpixl
-          AUTH_SECRET: ci-build-auth-secret-min-32-chars-long
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+          DIRECT_URL: postgresql://ci:ci@localhost:5432/ci
+
+      - name: Build
+        run: pnpm build
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+          DIRECT_URL: postgresql://ci:ci@localhost:5432/ci
+          AUTH_SECRET: ci-auth-secret-min-32-characters-long
           AUTH_URL: http://localhost:3000
+          AUTH_GOOGLE_ID: ci-google-client-id
+          AUTH_GOOGLE_SECRET: ci-google-client-secret
+          CLOUDINARY_CLOUD_NAME: ci-cloud
+          CLOUDINARY_API_KEY: ci-key
+          CLOUDINARY_API_SECRET: ci-secret
+          REPLICATE_API_TOKEN: ci-replicate-token
+          TAVILY_API_KEY: ci-tavily-key
+          INNGEST_EVENT_KEY: ci-inngest-event-key
+          AUTH_RESEND_API_KEY: ci-resend-key
+          RESEND_API_KEY: ci-resend-key
+          EMAIL_FROM: noreply@productpixl.com
+          STRIPE_SECRET_KEY: sk_test_ci_placeholder
+          STRIPE_WEBHOOK_SECRET: whsec_ci_placeholder
+          STRIPE_PRICE_STARTER: price_ci_placeholder
+          STRIPE_PRICE_GROWTH: price_ci_placeholder
+          NEXT_PUBLIC_STUDIO_URL: http://localhost:3000
+          NEXT_PUBLIC_CALENDLY_URL: https://calendly.com/placeholder
+
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    needs: lint-build
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install chromium --with-deps
+
+      - name: Run E2E against staging
+        run: pnpm test:e2e
+        env:
+          PLAYWRIGHT_BASE_URL: https://staging.productpixl.com

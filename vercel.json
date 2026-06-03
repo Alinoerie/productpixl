@@ -1,2 +1,10 @@
 {
+  "buildCommand": "prisma migrate deploy && next build",
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "staging": true,
+      "develop": true
+    }
+  }
 }

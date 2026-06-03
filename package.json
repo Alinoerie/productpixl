@@ -9,6 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "db:push": "bash -c 'set -a && . ./.env.local && set +a && prisma db push'",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
     "test:api": "bash -c 'set -a && . ./.env.local && set +a && SMOKE_BASE_URL=http://localhost:3002 pnpm dlx tsx scripts/api-smoke-test.ts'",
     "test:e2e-ready": "bash -c 'set -a && . ./.env.local && set +a && npx tsx scripts/e2e-readiness.ts'",
     "test:smoke:prod": "bash -c 'set -a && . ./.env.local && set +a && pnpm dlx tsx scripts/production-smoke-test.ts'",
