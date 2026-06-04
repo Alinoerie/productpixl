@@ -2,10 +2,10 @@
  * Production smoke test — unauthenticated health + optional authenticated pipeline poll.
  *
  * Usage:
- *   SMOKE_BASE_URL=https://productpixl.vercel.app pnpm test:smoke:prod
+ *   SMOKE_BASE_URL=https://productpixl.com pnpm test:smoke:prod
  *
  * With pipeline verification (needs .env.local + test account):
- *   bash -c 'set -a && . ./.env.local && set +a && SMOKE_BASE_URL=https://productpixl.vercel.app pnpm test:smoke:prod'
+ *   bash -c 'set -a && . ./.env.local && set +a && SMOKE_BASE_URL=https://productpixl.com pnpm test:smoke:prod'
  */
 import { readFileSync } from "fs";
 import { resolve } from "path";
@@ -34,7 +34,7 @@ function loadEnvLocal() {
 
 loadEnvLocal();
 
-const BASE_URL = (process.env.SMOKE_BASE_URL ?? "https://productpixl.vercel.app").replace(/\/$/, "");
+const BASE_URL = (process.env.SMOKE_BASE_URL ?? "https://productpixl.com").replace(/\/$/, "");
 const TEST_EMAIL = process.env.SMOKE_TEST_EMAIL ?? "alinoerie@gmail.com";
 const prisma = new PrismaClient();
 

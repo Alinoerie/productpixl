@@ -27,7 +27,7 @@ Redeploy after saving.
 ## 3. Webhook endpoint
 
 1. Stripe Dashboard → **Developers → Webhooks → Add endpoint**
-2. URL: `https://productpixl.vercel.app/api/webhooks/stripe`
+2. URL: `https://productpixl.com/api/webhooks/stripe`
 3. Event: `checkout.session.completed`
 4. Copy signing secret → `STRIPE_WEBHOOK_SECRET` on Vercel → redeploy
 

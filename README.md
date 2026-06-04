@@ -32,7 +32,7 @@ pnpm dev
 
 5. Google OAuth redirect URIs:
    - Local: `http://localhost:3001/api/auth/callback/google`
-   - Production: `https://productpixl.vercel.app/api/auth/callback/google`
+   - Production: `https://productpixl.com/api/auth/callback/google`
 6. `AUTH_URL` must match the origin you use locally or on Vercel.
 
 ## Routes
@@ -73,7 +73,7 @@ See **[docs/INNGEST_VERCEL.md](docs/INNGEST_VERCEL.md)** for the full checklist.
 
 ```bash
 pnpm test:e2e-ready
-SMOKE_BASE_URL=https://productpixl.vercel.app pnpm test:smoke:prod
+SMOKE_BASE_URL=https://productpixl.com pnpm test:smoke:prod
 ```
 
 ## Production: Stripe checkout (optional)

@@ -8,7 +8,7 @@ You are taking over **ProductPixl** after a large implementation sprint in Curso
 /home/alisionary/Documents/cursorproductpixl
 ```
 
-**Production:** https://productpixl.vercel.app  
+**Production:** https://productpixl.com  
 **Vercel project:** `productpixl` (team: agentle)  
 **Last prod deploy:** succeeded (`vercel --prod --yes`)  
 **Local dev port:** `3001` (`pnpm dev`)
@@ -222,7 +222,7 @@ Key models: `User`, `Brand`, `BrandProfile` (legacy read fallback), `Product`, `
    - Fix: https://vercel.com/marketplace/inngest → connect `productpixl` → **redeploy**  
    - Doc: `docs/INNGEST_VERCEL.md`  
    - Verify: `pnpm test:e2e-ready` → `Inngest jobs ✓`  
-   - Then: `SMOKE_BASE_URL=https://productpixl.vercel.app pnpm test:smoke:prod`
+   - Then: `SMOKE_BASE_URL=https://productpixl.com pnpm test:smoke:prod`
 
 2. **Reset stuck projects** (1 queued/processing at last check)  
    ```bash
@@ -263,7 +263,7 @@ pnpm install
 pnpm build                                    # must pass
 pnpm test:e2e-ready                           # env readiness
 pnpm test:api                                 # needs dev server on :3002
-SMOKE_BASE_URL=https://productpixl.vercel.app pnpm test:smoke:prod
+SMOKE_BASE_URL=https://productpixl.com pnpm test:smoke:prod
 ```
 
 **Manual smoke paths:**

@@ -113,7 +113,7 @@ async function main() {
     console.log("Local E2E: pnpm dev (inline pipelines) or pnpm dev + pnpm inngest:dev, then open http://localhost:3001");
     console.log("Local API smoke: pnpm test:api");
   } else {
-    console.log("Production smoke: SMOKE_BASE_URL=https://productpixl.vercel.app pnpm test:smoke:prod");
+    console.log("Production smoke: SMOKE_BASE_URL=https://productpixl.com pnpm test:smoke:prod");
   }
   console.log("");
 }

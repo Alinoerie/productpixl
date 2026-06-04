@@ -20,7 +20,7 @@ vercel env pull .env.local
 pnpm test:e2e-ready
 
 # Production smoke (homepage + optional copy pipeline poll)
-SMOKE_BASE_URL=https://productpixl.vercel.app pnpm test:smoke:prod
+SMOKE_BASE_URL=https://productpixl.com pnpm test:smoke:prod
 ```
 
 Expected:
