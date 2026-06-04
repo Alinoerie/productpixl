@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site-url";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/studio", "/dashboard", "/generate", "/copy", "/projects", "/products/", "/account", "/onboarding", "/brand", "/brands", "/api/"],
     },
-    sitemap: "https://productpixl.vercel.app/sitemap.xml",
+    sitemap: `${siteUrl().replace(/\/$/, "")}/sitemap.xml`,
   };
 }
