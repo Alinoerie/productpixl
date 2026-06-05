@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { SHOWCASE_HERO_MOSAIC } from "@/lib/showcase";
-import { prefersReducedMotion } from "@/hooks/use-studio-gsap";
+import { prefersReducedMotion } from "@/lib/gsap-motion";
 import { registerMarketingGsap } from "@/hooks/use-marketing-gsap";
 import { MKT_DURATION, MKT_EASE } from "@/lib/marketing-motion";
 
@@ -26,6 +26,11 @@ export function ShowcaseMosaic({
     let floatTween: gsap.core.Tween | null = null;
 
     const ctx = gsap.context(() => {
+      // immediateRender:false + scrollTrigger keeps the from-state held
+      // until GSAP is ready to tween, eliminating the FOUC where tiles
+      // paint at scale:0.82/opacity:0 then snap to scale:1.
+      // The hero mosaic is always in viewport, so the ScrollTrigger fires
+      // on mount; the `delay: 0.35` is preserved inside the tween.
       gsap.from(tiles, {
         scale: 0.82,
         opacity: 0,
@@ -35,6 +40,12 @@ export function ShowcaseMosaic({
         stagger: 0.1,
         ease: MKT_EASE.out,
         delay: 0.35,
+        immediateRender: false,
+        scrollTrigger: {
+          trigger: root,
+          start: "top bottom",
+          toggleActions: "play none none none",
+        },
       });
       floatTween = gsap.to(tiles, {
         y: (i) => (i % 2 === 0 ? -6 : 6),

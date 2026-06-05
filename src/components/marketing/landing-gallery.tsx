@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { Badge } from "@/components/ui/badge";
 import { SHOWCASE_CASE_STUDIES, type ShowcaseCaseStudy } from "@/lib/showcase";
-import { prefersReducedMotion } from "@/hooks/use-studio-gsap";
+import { prefersReducedMotion } from "@/lib/gsap-motion";
 import { MKT_DURATION, MKT_EASE } from "@/lib/marketing-motion";
 import { GalleryBeforeAfter } from "@/components/gallery/gallery-before-after";
 import { ArrowRight } from "@phosphor-icons/react";
@@ -142,6 +142,9 @@ export function LandingGallery() {
         { opacity: 0, y: 32, scale: 0.98, filter: "blur(8px)" },
         { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: MKT_DURATION.card, ease: MKT_EASE.out }
       );
+      // immediateRender:false so images that are already in-viewport on tab
+      // switch don't paint at scale:1.08/opacity:0.6 then snap to their
+      // final state — gsap.from defaults to immediateRender:true.
       gsap.from(panel.querySelectorAll("img"), {
         scale: 1.08,
         opacity: 0.6,
@@ -149,6 +152,7 @@ export function LandingGallery() {
         stagger: 0.04,
         ease: MKT_EASE.out,
         delay: 0.1,
+        immediateRender: false,
       });
     }, panel);
 

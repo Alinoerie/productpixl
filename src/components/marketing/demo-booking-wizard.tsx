@@ -18,7 +18,7 @@ import {
   getDemoExpertInitials,
   getUpcomingDemoDays,
 } from "@/lib/demo-booking-content";
-import { prefersReducedMotion } from "@/hooks/use-studio-gsap";
+import { prefersReducedMotion } from "@/lib/gsap-motion";
 import { MKT_DURATION, MKT_EASE } from "@/lib/marketing-motion";
 
 type Step = 1 | 2 | 3;

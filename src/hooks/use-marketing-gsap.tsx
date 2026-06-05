@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MKT_DURATION, MKT_EASE } from "@/lib/marketing-motion";
-import { prefersReducedMotion } from "@/hooks/use-studio-gsap";
+import { prefersReducedMotion } from "@/lib/gsap-motion";
 
 let scrollTriggerRegistered = false;
 
@@ -22,12 +22,16 @@ export function useMarketingPageMotion() {
 
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-m-scroll]").forEach((el) => {
+        // immediateRender:false prevents the FOUC where content paints at
+        // y:56 / opacity:0 then snaps to its final state. ScrollTrigger
+        // takes over and animates from the hidden state on first scroll-in.
         gsap.from(el, {
           y: 56,
           opacity: 0,
           filter: "blur(10px)",
           duration: MKT_DURATION.section,
           ease: MKT_EASE.out,
+          immediateRender: false,
           scrollTrigger: {
             trigger: el,
             start: "top 88%",
@@ -48,6 +52,7 @@ export function useMarketingPageMotion() {
           duration: MKT_DURATION.card,
           stagger: 0.09,
           ease: MKT_EASE.out,
+          immediateRender: false,
           scrollTrigger: {
             trigger: container,
             start: "top 82%",

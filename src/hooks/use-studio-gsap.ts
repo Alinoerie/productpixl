@@ -2,11 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/gsap-motion";
 
-export function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined") return true;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+// Re-export for backwards compatibility with existing imports.
+export { prefersReducedMotion };
 
 /** Stagger children in a container — SaaS dashboard weighting: fast, subtle. */
 export function useStaggerReveal(

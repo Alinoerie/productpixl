@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { cn } from "@/lib/utils";
-import { prefersReducedMotion } from "@/hooks/use-studio-gsap";
+import { prefersReducedMotion } from "@/lib/gsap-motion";
 import { registerMarketingGsap } from "@/hooks/use-marketing-gsap";
 import { MKT_DURATION, MKT_EASE } from "@/lib/marketing-motion";
 import { CaretDown } from "@phosphor-icons/react";
@@ -52,6 +52,7 @@ export function LandingFaq({ showHeader = true }: { showHeader?: boolean }) {
         duration: MKT_DURATION.card,
         stagger: 0.07,
         ease: MKT_EASE.out,
+        immediateRender: false,
         scrollTrigger: {
           trigger: root,
           start: "top 85%",
