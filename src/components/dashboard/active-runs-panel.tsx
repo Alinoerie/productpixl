@@ -82,11 +82,22 @@ export function ActiveRunsPanel({
       if (!stillActive && active.length > 0) router.refresh();
     };
 
-    poll();
-    const timer = window.setInterval(poll, 2500);
+    const fetchIfVisible = () => {
+      // Skip network work entirely when the tab is hidden — saves battery/CPU on mobile.
+      if (document.visibilityState === "visible") poll();
+    };
+
+    fetchIfVisible();
+    const timer = window.setInterval(fetchIfVisible, 2500);
+    const onVisibilityChange = () => {
+      // Refetch immediately on return-to-tab so the panel is fresh, not stale-2.5s.
+      if (document.visibilityState === "visible") poll();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       alive = false;
       window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [router]);
 

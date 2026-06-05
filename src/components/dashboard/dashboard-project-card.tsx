@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { studioCopyHref, studioImagesHref } from "@/lib/studio-routes";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,6 +11,9 @@ import { Badge } from "@/components/ui/badge";
 import { formatPipelinePhase, formatProductStatus, statusBadgeClass } from "@/lib/status-labels";
 import { getMarketplace, type MarketplaceId } from "@/lib/marketplaces";
 import { CircleNotch } from "@phosphor-icons/react";
+
+// Dashboard grid: 1 col (<640) → 2 col (≥640) → 3 col (≥1024)
+const DASHBOARD_THUMB_SIZES = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw";
 
 type Thumb = { id: string; imageUrl: string | null };
 
@@ -78,16 +82,23 @@ export function DashboardProjectCard({
           {thumbs.length > 1 ? (
             <div className="grid h-full grid-cols-2 grid-rows-2 gap-0.5 p-0.5">
               {thumbs.map((a) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={a.id} src={a.imageUrl!} alt={`${name} gallery preview`} className="h-full w-full object-cover" />
+                <Image
+                  key={a.id}
+                  src={a.imageUrl!}
+                  alt={`${name} gallery preview`}
+                  fill
+                  sizes={DASHBOARD_THUMB_SIZES}
+                  className="object-cover"
+                />
               ))}
             </div>
           ) : thumbs.length === 1 ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <Image
               src={thumbs[0].imageUrl!}
               alt={`${name} preview`}
-              className="h-full w-full object-cover transition-transform group-hover:scale-[1.02]"
+              fill
+              sizes={DASHBOARD_THUMB_SIZES}
+              className="object-cover transition-transform group-hover:scale-[1.02]"
             />
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-2 px-4 text-center">

@@ -38,6 +38,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@400,500,700,900&display=swap"
         />
+        {/* theme-color — Safari/iOS address bar. Hexes match --bg in globals.css. */}
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF8" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F0E0D" />
         {/* No-flash dark mode: set html.dark before hydration */}
         <script
           dangerouslySetInnerHTML={{
