@@ -172,12 +172,23 @@ model Product {
   status        String  @default("QUEUED")
   pipelineStatus Json?
 
+  // Lane C: archive flag — archived projects are hidden from the default
+  // /projects list but stay queryable for the user via a "Show archived"
+  // toggle and the per-project URL still works.
+  archived   Boolean   @default(false)
+  archivedAt DateTime?
+
   playbookSlug  String?
   templateSlug  String?
   playbookRunId String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  // Lane C: indexes that make the new /projects filters cheap.
+  @@index([userId, archived])
+  @@index([userId, status])
+  @@index([userId, marketplace])
 
   user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   brand         Brand?       @relation(fields: [brandId], references: [id])

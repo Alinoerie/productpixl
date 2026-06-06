@@ -14,7 +14,7 @@ import { STUDIO_ROUTES } from "@/lib/studio-routes";
 import { getActiveBrandId } from "@/lib/brands";
 import { primaryListingCopy } from "@/lib/listing-copy";
 import { StudioPageShell } from "@/components/layout/studio-page-shell";
-import { CaretRight, ClipboardText } from "@phosphor-icons/react/dist/ssr";
+import { Archive, CaretRight, ClipboardText } from "@phosphor-icons/react/dist/ssr";
 
 const PAGE_SIZE = 24;
 
@@ -91,15 +91,34 @@ function buildWhere(
     ready?: string;
     q?: string;
     brandId?: string;
+    marketplace?: string;
     playbookSlug?: string;
     templateSlug?: string;
     pipelineType?: string;
+    includeArchived?: boolean;
   }
 ): Prisma.ProductWhereInput {
   const where: Prisma.ProductWhereInput = { userId };
 
   if (filters.brandId) {
     where.brandId = filters.brandId;
+  }
+
+  // Lane C: default behaviour hides archived projects from the list. The
+  // user can opt into "Show archived" via the page-level toggle.
+  if (!filters.includeArchived) {
+    where.archived = false;
+  }
+
+  // Lane C: marketplace filter — restricts to a single marketplace ID
+  // (AMAZON_US, AMAZON_UK, AMAZON_DE, BOL_NL, SHOPIFY). Validated against
+  // the canonical MARKETPLACES list to avoid arbitrary user input leaking
+  // into the Prisma where clause.
+  if (
+    filters.marketplace &&
+    ["AMAZON_US", "AMAZON_UK", "AMAZON_DE", "BOL_NL", "SHOPIFY"].includes(filters.marketplace)
+  ) {
+    where.marketplace = filters.marketplace;
   }
 
   if (filters.status && ["COMPLETE", "PROCESSING", "FAILED", "QUEUED"].includes(filters.status)) {
@@ -155,11 +174,14 @@ export default async function ProjectsPage({
     ready?: string;
     q?: string;
     brandId?: string;
+    marketplace?: string;
     playbookSlug?: string;
     templateSlug?: string;
     pipelineType?: string;
     sort?: string;
     order?: string;
+    view?: string;
+    archived?: string;
   }>;
 }) {
   const session = await auth();
@@ -174,6 +196,23 @@ export default async function ProjectsPage({
     ? (params.sort as "updatedAt" | "createdAt" | "name" | "status")
     : "updatedAt";
   const sortOrder = params.order === "asc" ? "asc" : "desc";
+
+  // Lane C: normalize marketplace filter against canonical list to avoid
+  // arbitrary input passing through to Prisma. Whitelist only known IDs.
+  const filterMarketplace =
+    params.marketplace && ["AMAZON_US", "AMAZON_UK", "AMAZON_DE", "BOL_NL", "SHOPIFY"].includes(params.marketplace)
+      ? params.marketplace
+      : undefined;
+
+  // Lane C: view mode toggle — "grid" (default) or "list". Anything other
+  // than the literal string "list" is treated as grid to keep the URL
+  // surface area tight.
+  const viewMode: "grid" | "list" = params.view === "list" ? "list" : "grid";
+
+  // Lane C: archived visibility — "all" shows archived, anything else hides
+  // them. Default behaviour matches the spec ("archived" projects disappear
+  // from the active list).
+  const includeArchived = params.archived === "all";
 
   const [brands, activeBrandId] = await Promise.all([
     prisma.brand.findMany({
@@ -194,11 +233,13 @@ export default async function ProjectsPage({
     ready: params.ready,
     q: params.q,
     brandId: filterBrandId,
+    marketplace: filterMarketplace,
     playbookSlug: params.playbookSlug,
     templateSlug: params.templateSlug,
     pipelineType: params.pipelineType,
     sort: sortField,
     order: sortOrder,
+    includeArchived,
   };
   const where = buildWhere(session.user.id, filters);
 
@@ -226,7 +267,7 @@ export default async function ProjectsPage({
   const totalPages = Math.max(1, Math.ceil(filtered / PAGE_SIZE));
   const hasFilters = Boolean(
     filters.status || filters.copy || filters.images || filters.ready || filters.q?.trim() || filters.brandId ||
-    filters.playbookSlug || filters.templateSlug || filters.pipelineType
+    filters.marketplace || filters.playbookSlug || filters.templateSlug || filters.pipelineType
   );
   const filterBrand = filterBrandId ? brands.find((b) => b.id === filterBrandId) : null;
   const journey = getProjectsJourney(total);
@@ -242,6 +283,29 @@ export default async function ProjectsPage({
       }
       guide={journey}
     >
+      {/* Lane C — "Show archived" toggle. Sits above the filter bar so it
+          doesn't get visually swallowed by the dense filter pills. */}
+      {total > 0 ? (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs text-[var(--muted-fg)]">
+            {includeArchived
+              ? "Showing archived and active projects."
+              : "Archived projects are hidden — toggle to show them."}
+          </p>
+          <Link
+            href={
+              includeArchived
+                ? `/projects${buildProjectsQuery({ ...filters, archived: undefined, includeArchived: undefined, page: "1" })}`
+                : `/projects${buildProjectsQuery({ ...filters, archived: "all", includeArchived: undefined, page: "1" })}`
+            }
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-xs font-medium text-[var(--muted-fg)] transition-colors hover:text-[var(--foreground)]"
+            aria-pressed={includeArchived}
+          >
+            <Archive className="h-3.5 w-3.5" />
+            {includeArchived ? "Hide archived" : "Show archived"}
+          </Link>
+        </div>
+      ) : null}
       {total > 0 ? (
         <Suspense fallback={<FiltersFallback />}>
           <ProjectsFilterBar
@@ -249,6 +313,7 @@ export default async function ProjectsPage({
             filtered={filtered}
             brands={brands}
             activeBrandId={activeBrandId}
+            viewMode={viewMode}
           />
         </Suspense>
       ) : null}
@@ -353,6 +418,7 @@ export default async function ProjectsPage({
           ) : null}
 
           <ProjectsSelectableGrid
+            viewMode={viewMode}
             products={products.map((p) => {
               const thumbs = p.assets.filter((a) => a.imageUrl).slice(0, 4);
               const copy = primaryListingCopy(p.listingCopies, p.marketplace);

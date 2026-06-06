@@ -11,6 +11,7 @@ import { PipelineErrorMessage } from "@/components/ui/pipeline-error-message";
 import { PipelineProgressBar } from "@/components/ui/pipeline-progress-bar";
 import { ProductDeleteButton } from "@/components/products/product-delete-button";
 import { ProductExportActions } from "@/components/products/product-export-actions";
+import { ProductArchiveButton } from "@/components/products/product-archive-button";
 import { ProductListingPanel } from "@/components/products/product-listing-panel";
 import { ProductReadiness } from "@/components/products/product-readiness";
 import { ProductMobileActions } from "@/components/products/product-mobile-actions";
@@ -386,7 +387,11 @@ export default async function ProductPage({
           </ProductCollapsibleSection>
         )}
 
-        <div className="border-t border-[var(--border)] pt-6">
+        <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-6">
+          <ProductArchiveButton
+            productId={product.id}
+            archived={Boolean((product as { archived?: boolean }).archived)}
+          />
           <ProductDeleteButton productId={product.id} productName={product.name} />
         </div>
 

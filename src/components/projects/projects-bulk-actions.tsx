@@ -3,7 +3,7 @@
 import { useState } from "react";
 import JSZip from "jszip";
 import { Button } from "@/components/ui/button";
-import { ArrowCounterClockwise, CircleNotch, DownloadSimple, Trash } from "@phosphor-icons/react";
+import { ArrowCounterClockwise, Archive, CircleNotch, DownloadSimple, Trash } from "@phosphor-icons/react";
 import {
   formatListingCsv,
   formatListingPlain,
@@ -25,7 +25,7 @@ export function ProjectsBulkActions({
 
   if (selectedIds.length === 0) return null;
 
-  async function runAction(action: "delete" | "export-meta" | "rerun-playbook") {
+  async function runAction(action: "delete" | "export-meta" | "rerun-playbook" | "archive" | "unarchive") {
     setStatus("loading");
     setMessage(null);
     try {
@@ -41,6 +41,7 @@ export function ProjectsBulkActions({
       const data = (await res.json()) as {
         error?: string;
         deleted?: number;
+        archived?: number;
         exports?: Array<{
           id: string;
           name: string;
@@ -63,6 +64,15 @@ export function ProjectsBulkActions({
 
       if (action === "delete") {
         setMessage(`Deleted ${data.deleted ?? 0} projects`);
+        onClear();
+        router.refresh();
+        return;
+      }
+
+      if (action === "archive" || action === "unarchive") {
+        setMessage(
+          `${action === "archive" ? "Archived" : "Unarchived"} ${data.archived ?? 0} projects`
+        );
         onClear();
         router.refresh();
         return;
@@ -154,6 +164,16 @@ export function ProjectsBulkActions({
       >
         <ArrowCounterClockwise className="h-4 w-4" />
         Re-run playbook
+      </Button>
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        disabled={status === "loading"}
+        onClick={() => void runAction("archive")}
+      >
+        <Archive className="h-4 w-4" />
+        Archive
       </Button>
       <Button
         type="button"

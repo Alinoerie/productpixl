@@ -5,7 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
-import { CaretDown, CaretUp, CaretUpDown, CircleNotch, MagnifyingGlass } from "@phosphor-icons/react";
+import { CaretDown, CaretUp, CaretUpDown, CircleNotch, List, MagnifyingGlass, SquaresFour } from "@phosphor-icons/react";
+import { MARKETPLACES } from "@/lib/marketplaces";
 
 const STATUS_OPTIONS = [
   { value: "", label: "All statuses" },
@@ -153,20 +154,35 @@ function SearchableSlugSelect({
   );
 }
 
-export function buildProjectsQuery(params: Record<string, string | undefined>) {
+export function buildProjectsQuery(params: Record<string, string | undefined | boolean>) {
   const q = new URLSearchParams();
-  if (params.brandId) q.set("brandId", params.brandId);
-  if (params.status) q.set("status", params.status);
-  if (params.copy) q.set("copy", params.copy);
-  if (params.images) q.set("images", params.images);
-  if (params.ready) q.set("ready", params.ready);
-  if (params.q) q.set("q", params.q);
-  if (params.pipelineType) q.set("pipelineType", params.pipelineType);
-  if (params.playbookSlug) q.set("playbookSlug", params.playbookSlug);
-  if (params.templateSlug) q.set("templateSlug", params.templateSlug);
-  if (params.page && params.page !== "1") q.set("page", params.page);
-  if (params.sort) q.set("sort", params.sort);
-  if (params.order) q.set("order", params.order);
+  // We coerce boolean values to strings (true → "true", false → undefined)
+  // to keep the URL surface tidy.
+  const get = (k: string): string | undefined => {
+    const v = params[k];
+    if (v === undefined || v === null) return undefined;
+    if (typeof v === "boolean") return v ? "true" : undefined;
+    return v;
+  };
+  if (get("brandId")) q.set("brandId", get("brandId")!);
+  if (get("marketplace")) q.set("marketplace", get("marketplace")!);
+  if (get("status")) q.set("status", get("status")!);
+  if (get("copy")) q.set("copy", get("copy")!);
+  if (get("images")) q.set("images", get("images")!);
+  if (get("ready")) q.set("ready", get("ready")!);
+  if (get("q")) q.set("q", get("q")!);
+  if (get("pipelineType")) q.set("pipelineType", get("pipelineType")!);
+  if (get("playbookSlug")) q.set("playbookSlug", get("playbookSlug")!);
+  if (get("templateSlug")) q.set("templateSlug", get("templateSlug")!);
+  if (get("page") && get("page") !== "1") q.set("page", get("page")!);
+  if (get("sort")) q.set("sort", get("sort")!);
+  if (get("order")) q.set("order", get("order")!);
+  // Lane C: only serialize view when it's not the default ("grid") to keep
+  // canonical URLs tidy.
+  if (get("view") && get("view") !== "grid") q.set("view", get("view")!);
+  // Lane C: only serialize archived=all when explicitly toggled; default
+  // is "hide archived" which is the URL without the param.
+  if (get("archived") && get("archived") !== "active") q.set("archived", get("archived")!);
   const s = q.toString();
   return s ? `?${s}` : "";
 }
@@ -178,16 +194,19 @@ export function ProjectsFilterBar({
   filtered,
   brands = [],
   activeBrandId,
+  viewMode,
 }: {
   total: number;
   filtered: number;
   brands?: ProjectsBrandFilter[];
   activeBrandId?: string;
+  viewMode?: "grid" | "list";
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
   const brandId = searchParams.get("brandId") ?? "";
+  const marketplace = searchParams.get("marketplace") ?? "";
   const status = searchParams.get("status") ?? "";
   const copy = searchParams.get("copy") ?? "";
   const images = searchParams.get("images") ?? "";
@@ -198,6 +217,7 @@ export function ProjectsFilterBar({
   const q = searchParams.get("q") ?? "";
   const sort = searchParams.get("sort") ?? "updatedAt";
   const order = searchParams.get("order") ?? "desc";
+  const view = searchParams.get("view") ?? (viewMode === "list" ? "list" : "grid");
   const [search, setSearch] = useState(q);
 
   useEffect(() => {
@@ -207,6 +227,7 @@ export function ProjectsFilterBar({
   const push = (next: Record<string, string>) => {
     const merged = {
       brandId: next.brandId ?? brandId,
+      marketplace: next.marketplace ?? marketplace,
       status: next.status ?? status,
       copy: next.copy ?? copy,
       images: next.images ?? images,
@@ -217,6 +238,7 @@ export function ProjectsFilterBar({
       q: next.q ?? q,
       sort: next.sort ?? sort,
       order: next.order ?? order,
+      view: next.view ?? view,
     };
     startTransition(() => {
       router.push(`/projects${buildProjectsQuery({ ...merged, page: "1" })}`);
@@ -297,6 +319,39 @@ export function ProjectsFilterBar({
           ))}
         </div>
       ) : null}
+      {/* Lane C — marketplace filter pills */}
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by marketplace">
+        <button
+          type="button"
+          onClick={() => push({ marketplace: "" })}
+          className={cn(
+            "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
+            !marketplace
+              ? "bg-[var(--accent)] text-white"
+              : "bg-[var(--muted)] text-[var(--muted-fg)] hover:text-[var(--foreground)]"
+          )}
+          aria-pressed={!marketplace}
+        >
+          All marketplaces
+        </button>
+        {MARKETPLACES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => push({ marketplace: m.id })}
+            className={cn(
+              "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
+              marketplace === m.id
+                ? "bg-[var(--accent)] text-white"
+                : "bg-[var(--muted)] text-[var(--muted-fg)] hover:text-[var(--foreground)]"
+            )}
+            aria-pressed={marketplace === m.id}
+          >
+            <span aria-hidden className="mr-1">{m.flag}</span>
+            {m.label}
+          </button>
+        ))}
+      </div>
       <div className="relative max-w-md">
         <MagnifyingGlass className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-fg)]" />
         <Input

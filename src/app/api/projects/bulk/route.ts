@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
   }
 
   const body = (await req.json()) as {
-    action?: "delete" | "export-meta" | "rerun-playbook";
+    action?: "delete" | "export-meta" | "rerun-playbook" | "archive" | "unarchive";
     productIds?: string[];
     playbookSlug?: string;
   };
@@ -38,6 +38,20 @@ export async function POST(req: NextRequest) {
       where: { id: { in: productIds }, userId: session.user.id },
     });
     return NextResponse.json({ deleted: productIds.length });
+  }
+
+  // Lane C — bulk archive / unarchive. Sets the `archived` flag so projects
+  // drop out of the default /projects list but stay queryable per-project.
+  if (body.action === "archive" || body.action === "unarchive") {
+    const archived = body.action === "archive";
+    const result = await prisma.product.updateMany({
+      where: { id: { in: productIds }, userId: session.user.id },
+      data: {
+        archived,
+        archivedAt: archived ? new Date() : null,
+      },
+    });
+    return NextResponse.json({ archived: result.count, archivedState: archived });
   }
 
   if (body.action === "export-meta") {
