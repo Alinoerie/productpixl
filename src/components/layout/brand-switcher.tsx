@@ -33,7 +33,7 @@ export function BrandSwitcher({
   if (collapsed) {
     return (
       <div
-        className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-xs font-bold text-[var(--accent)]"
+        className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-[var(--accent-soft)] text-xs font-bold text-[var(--accent)]"
         title={active?.name ?? "Brand"}
       >
         {(active?.name ?? "B").slice(0, 2).toUpperCase()}
@@ -50,7 +50,7 @@ export function BrandSwitcher({
           disabled={pending}
           onChange={(e) => onChange(e.target.value)}
           className={cn(
-            "w-full appearance-none rounded-xl border border-[var(--border)] bg-[var(--background)] py-2.5 pl-3 pr-9 text-sm font-medium",
+            "h-11 min-h-[44px] w-full appearance-none rounded-xl border border-[var(--border)] bg-[var(--background)] py-2.5 pl-3 pr-9 text-sm font-medium",
             "focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
           )}
           aria-label="Select brand"

@@ -47,9 +47,11 @@ export function ActiveRunsPanel({
   }, [runs]);
 
   useEffect(() => {
+    if (typeof document === "undefined" || document.visibilityState !== "visible") return;
     let alive = true;
 
     const poll = async () => {
+      if (document.visibilityState !== "visible") return;
       const current = runsRef.current;
       const active = current.filter((run) => run.status === "QUEUED" || run.status === "PROCESSING");
       if (active.length === 0) return;
@@ -84,9 +86,16 @@ export function ActiveRunsPanel({
 
     poll();
     const timer = window.setInterval(poll, 2500);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        poll();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       alive = false;
       window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [router]);
 

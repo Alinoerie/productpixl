@@ -28,10 +28,15 @@ export function CreditBadge({ initialCredits }: { initialCredits: number }) {
   }, [refresh]);
 
   return (
-    <Link href="/pricing" onClick={refresh}>
+    <Link
+      href="/pricing"
+      onClick={refresh}
+      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
+      aria-label={`${credits} credits remaining — view pricing`}
+    >
       <Badge
         variant="outline"
-        className="cursor-pointer border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3 py-1 text-[var(--accent)]"
+        className="cursor-pointer border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3 py-1.5 text-[var(--accent)]"
       >
         {credits} credits
       </Badge>

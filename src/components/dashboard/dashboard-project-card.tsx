@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { studioCopyHref, studioImagesHref } from "@/lib/studio-routes";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -44,6 +45,7 @@ export function DashboardProjectCard({
 
   useEffect(() => {
     if (status !== "PROCESSING" && status !== "QUEUED") return;
+    if (typeof document === "undefined" || document.visibilityState !== "visible") return;
 
     let active = true;
     const poll = async () => {
@@ -62,9 +64,16 @@ export function DashboardProjectCard({
 
     poll();
     const timer = window.setInterval(poll, 2500);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        poll();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       active = false;
       window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [id, status, router]);
 
@@ -78,15 +87,22 @@ export function DashboardProjectCard({
           {thumbs.length > 1 ? (
             <div className="grid h-full grid-cols-2 grid-rows-2 gap-0.5 p-0.5">
               {thumbs.map((a) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={a.id} src={a.imageUrl!} alt={`${name} gallery preview`} className="h-full w-full object-cover" />
+                <Image
+                  key={a.id}
+                  src={a.imageUrl!}
+                  alt={`${name} gallery preview`}
+                  fill
+                  sizes="(max-width: 640px) 45vw, (max-width: 1024px) 22vw, 15vw"
+                  className="object-cover"
+                />
               ))}
             </div>
           ) : thumbs.length === 1 ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <Image
               src={thumbs[0].imageUrl!}
               alt={`${name} preview`}
+              fill
+              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
               className="h-full w-full object-cover transition-transform group-hover:scale-[1.02]"
             />
           ) : (

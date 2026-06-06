@@ -424,41 +424,46 @@ export default function HomePage() {
               Get 10 free credits when you sign up.
             </p>
 
-            <div className="mt-10 inline-flex items-center gap-4 rounded-2xl border border-border bg-white p-6 shadow-sm">
+            <div className="mt-10 flex flex-col gap-3 rounded-2xl border border-border bg-white p-4 shadow-sm sm:inline-flex sm:flex-row sm:items-center sm:gap-4 sm:p-6">
               {[
                 { credits: "10", label: "Free credits", badge: "Sign up" },
                 { credits: "10", label: "Starter pack", price: "€29" },
                 { credits: "30", label: "Catalog pack", price: "€79" },
                 { credits: "17,600", label: "Scale", price: "€375/mo" },
               ].map((plan) => (
-                <div key={plan.label} className="flex flex-col items-center px-6">
+                <div
+                  key={plan.label}
+                  className="flex flex-row items-center justify-between gap-3 border-b border-border/60 py-2 last:border-b-0 sm:flex-col sm:items-center sm:border-b-0 sm:px-6 sm:py-0"
+                >
                   <span
-                    className="text-3xl font-bold text-ink"
+                    className="text-2xl font-bold text-ink sm:text-3xl"
                     style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
                   >
                     {plan.credits}
                   </span>
-                  <span
-                    className="mt-1 text-sm text-text-muted"
+                  <div className="flex flex-col items-end gap-1 sm:items-center sm:gap-0">
+                    <span
+                      className="text-sm text-text-muted"
                     style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
                   >
                     {plan.label}
                   </span>
-                  {"price" in plan ? (
-                    <span
-                      className="mt-2 text-sm font-semibold text-amber-500"
+                    {"price" in plan ? (
+                      <span
+                        className="text-sm font-semibold text-amber-500"
                       style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
                     >
-                      {plan.price}
-                    </span>
-                  ) : (
-                    <span
-                      className="mt-2 inline-flex items-center rounded-full bg-amber-100 px-3 py-0.5 text-xs font-semibold text-amber-700"
+                        {plan.price}
+                      </span>
+                    ) : (
+                      <span
+                        className="inline-flex items-center rounded-full bg-amber-100 px-3 py-0.5 text-xs font-semibold text-amber-700"
                       style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
                     >
-                      {plan.badge}
-                    </span>
-                  )}
+                        {plan.badge}
+                      </span>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

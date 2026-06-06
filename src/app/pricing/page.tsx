@@ -297,21 +297,24 @@ export default function PricingPage() {
                   className="group rounded-xl border border-border bg-white"
                 >
                   <summary
-                    className="flex cursor-pointer items-center justify-between px-6 py-4 font-semibold text-ink"
+                    className="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-6 py-4 font-semibold text-ink"
                     style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif" }}
                   >
-                    {item.q}
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      className="transition-transform group-open:rotate-180 flex-shrink-0 text-text-muted"
-                    >
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
+                    <span className="flex-1">{item.q}</span>
+                    <span className="flex h-14 w-7 shrink-0 items-center justify-center text-text-muted">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        aria-hidden="true"
+                        className="transition-transform group-open:rotate-180"
+                      >
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </span>
                   </summary>
                   <div
                     className="px-6 pb-4 text-sm text-text-muted leading-relaxed"

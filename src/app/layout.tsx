@@ -32,12 +32,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0F0E0D" media="(prefers-color-scheme: dark)" />
         {/* Satoshi via Fontshare (not on Google Fonts) */}
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@400,500,700,900&display=swap"
         />
+        {/* theme-color: matches surface tokens (light = #F8FAFC, dark = #0F0E0D) for mobile address bar polish */}
+        <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0F0E0D" media="(prefers-color-scheme: dark)" />
         {/* No-flash dark mode: set html.dark before hydration */}
         <script
           dangerouslySetInnerHTML={{

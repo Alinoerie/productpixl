@@ -61,7 +61,7 @@ export function BrandSwitcherPill({
         type="button"
         onClick={() => setOpen((v) => !v)}
         disabled={pending}
-        className="inline-flex max-w-[min(100%,240px)] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] py-1.5 pl-1.5 pr-3 text-sm shadow-[var(--shadow-sm)] transition-shadow hover:shadow-[var(--shadow-md)]"
+        className="inline-flex min-h-11 min-w-11 max-w-[min(100%,240px)] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] py-1.5 pl-1.5 pr-3 text-sm shadow-[var(--shadow-sm)] transition-shadow hover:shadow-[var(--shadow-md)]"
         aria-expanded={open}
         aria-haspopup="listbox"
       >
