@@ -1,4 +1,6 @@
 import { auth } from "@/lib/auth";
+export const dynamic = "force-dynamic";
+
 import { AmazonIntegration } from "@/components/integrations/amazon-integration";
 
 export const metadata = {

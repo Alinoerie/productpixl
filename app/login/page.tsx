@@ -10,6 +10,8 @@ import { ProductPixlWordmark } from "@/components/brand/productpixl-logo";
 import { loginDestinationLabel } from "@/lib/login-destination";
 import { USP_PILLARS, USP_SUBHEAD, USP_TAGLINE } from "@/lib/marketing-usp";
 
+export const dynamic = "force-dynamic";
+
 function safeCallbackUrl(raw?: string) {
   if (!raw || !raw.startsWith("/") || raw.startsWith("//")) return "/studio";
   return raw;

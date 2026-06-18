@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";
 import { ArrowRight } from "lucide-react";

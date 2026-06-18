@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { MarketingPageShell } from "@/components/marketing/marketing-page-shell";
