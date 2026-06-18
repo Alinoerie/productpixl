@@ -1,4 +1,6 @@
 import Link from "next/link";
+export const dynamic = "force-dynamic";
+
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getActiveBrandId, listBrandsForUser, SOFT_BRAND_LIMIT } from "@/lib/brands";

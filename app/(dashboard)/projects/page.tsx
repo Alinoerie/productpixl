@@ -1,4 +1,6 @@
 import Link from "next/link";
+export const dynamic = "force-dynamic";
+
 import { Suspense } from "react";
 import { ChevronRight, ClipboardCheck } from "lucide-react";
 import { auth } from "@/lib/auth";

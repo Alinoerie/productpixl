@@ -1,4 +1,6 @@
 import { auth } from "@/lib/auth";
+export const dynamic = "force-dynamic";
+
 import { BrandKitPage } from "@/components/brand/brand-kit-page";
 import { isBrandOnboardingComplete } from "@/lib/brand-profile";
 import { getBrandJourney } from "@/lib/user-journey";

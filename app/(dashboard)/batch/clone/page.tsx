@@ -1,4 +1,6 @@
 import { auth } from "@/lib/auth";
+export const dynamic = "force-dynamic";
+
 import { prisma } from "@/lib/prisma";
 import { CloneCatalogWorkspace } from "@/components/batch/clone-catalog-workspace";
 import { primaryListingCopy } from "@/lib/listing-copy";

@@ -1,4 +1,6 @@
 import { auth } from "@/lib/auth";
+export const dynamic = "force-dynamic";
+
 import { getBrandProfileForUser, isBrandOnboardingComplete } from "@/lib/brand-profile";
 import { redirect } from "next/navigation";
 import { BrandOnboardingWizard } from "@/components/onboarding/brand-onboarding-wizard";

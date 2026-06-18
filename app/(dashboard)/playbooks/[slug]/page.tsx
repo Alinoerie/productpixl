@@ -1,4 +1,6 @@
 import Link from "next/link";
+export const dynamic = "force-dynamic";
+
 import { notFound } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getActiveBrand } from "@/lib/brands";
