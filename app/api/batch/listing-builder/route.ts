@@ -31,7 +31,7 @@ function perItemCredits(total: number, rowCount: number) {
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const body = (await req.json()) as Body;
@@ -40,17 +40,17 @@ export async function POST(req: NextRequest) {
   const runKind: BatchPipelineKind = body.runKind ?? "both";
 
   if (!body.csvText?.trim()) {
-    return NextResponse.json({ error: "CSV content is required" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "CSV content is required" } }, { status: 400 });
   }
   if (!body.columnMap?.name || !body.columnMap?.inputImageUrl) {
-    return NextResponse.json({ error: "Map product name and image URL columns" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Map product name and image URL columns" } }, { status: 400 });
   }
 
   const parsed = parseCsvText(body.csvText);
   const { rows, errors } = mapCsvRows(parsed.headers, parsed.rows, body.columnMap);
 
   if (rows.length === 0) {
-    return NextResponse.json({ error: "No valid rows found", errors }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "No valid rows found", meta: { errors } } }, { status: 400 });
   }
   if (rows.length > BATCH_MAX_ROWS) {
     return NextResponse.json(
@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (errors.length > 0) {
-    return NextResponse.json({ error: "Fix CSV errors before continuing", errors }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Fix CSV errors before continuing", meta: { errors } } }, { status: 400 });
   }
 
   if (action === "quote") {
@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
   const brandId = body.brandId ?? (await getActiveBrandId(session.user.id));
   const brand = await prisma.brand.findFirst({ where: { id: brandId, userId: session.user.id } });
   if (!brand) {
-    return NextResponse.json({ error: "Brand not found" }, { status: 404 });
+    return NextResponse.json({ error: { code: "NOT_FOUND", message: "Brand not found" } }, { status: 404 });
   }
 
   const batchId = randomUUID();
@@ -183,7 +183,7 @@ export async function POST(req: NextRequest) {
       data: { credits: { increment: quote.total } },
     });
     console.error("[batch/listing-builder]", err);
-    return NextResponse.json({ error: "Could not start batch job. Credits were refunded." }, { status: 503 });
+    return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: "Could not start batch job. Credits were refunded." } }, { status: 503 });
   }
 
   return NextResponse.json({

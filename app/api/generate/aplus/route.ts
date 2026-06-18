@@ -16,7 +16,7 @@ import { MARKETPLACES } from "@/lib/marketplaces";
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const body = await req.json();
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
   };
 
   if (!inputImageUrl || !productData?.name) {
-    return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Missing required fields" } }, { status: 400 });
   }
 
   const validMarketplaceIds = new Set<string>(MARKETPLACES.map((m) => m.id));
@@ -101,6 +101,12 @@ export async function POST(req: NextRequest) {
     amazonCategory: productData.category,
     templateSlug: templateSlug ?? undefined,
     analysisJson: analysis ? (analysis as object) : undefined,
+    pipelineStatus: {
+      phase: "RECEIVING",
+      steps: [],
+      currentStepIndex: 0,
+      startedAt: new Date().toISOString(),
+    },
   };
 
   if (productId) {
@@ -108,7 +114,7 @@ export async function POST(req: NextRequest) {
       where: { id: productId, userId: session.user.id },
     });
     if (!existing) {
-      return NextResponse.json({ error: "Project not found" }, { status: 404 });
+      return NextResponse.json({ error: { code: "NOT_FOUND", message: "Project not found" } }, { status: 404 });
     }
     await prisma.asset.deleteMany({ where: { productId, pipelineType: "APLUS" } });
     await prisma.product.update({
@@ -157,5 +163,16 @@ export async function POST(req: NextRequest) {
     }
   });
 
-  return NextResponse.json({ success: true, productId, creditsCharged: quote.total });
+  return NextResponse.json({
+    ok: true,
+    job: {
+      id: productId,
+      kind: "aplus",
+      phase: "QUEUED",
+      estimatedSeconds: 60,
+      pollUrl: `/api/products/${productId}`,
+      cancelUrl: `/api/products/${productId}/reset-stuck`,
+    },
+    creditsCharged: quote.total,
+  });
 }

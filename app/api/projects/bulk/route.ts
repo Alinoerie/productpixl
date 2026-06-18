@@ -10,7 +10,7 @@ import { intakeFromProduct } from "@/lib/credit-pricing";
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const body = (await req.json()) as {
@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
 
   const productIds = body.productIds?.filter(Boolean) ?? [];
   if (productIds.length === 0) {
-    return NextResponse.json({ error: "Select at least one project" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Select at least one project" } }, { status: 400 });
   }
 
   const products = await prisma.product.findMany({
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
   });
 
   if (products.length !== productIds.length) {
-    return NextResponse.json({ error: "One or more projects not found" }, { status: 400 });
+    return NextResponse.json({ error: { code: "NOT_FOUND", message: "One or more projects not found" } }, { status: 400 });
   }
 
   if (body.action === "delete") {
@@ -69,10 +69,10 @@ export async function POST(req: NextRequest) {
 
   if (body.action === "rerun-playbook") {
     if (!body.playbookSlug) {
-      return NextResponse.json({ error: "playbookSlug is required" }, { status: 400 });
+      return NextResponse.json({ error: { code: "BAD_REQUEST", message: "playbookSlug is required" } }, { status: 400 });
     }
     if (!isInngestConfigured()) {
-      return NextResponse.json({ error: "Background jobs are not configured" }, { status: 503 });
+      return NextResponse.json({ error: { code: "NOT_CONFIGURED", message: "Background jobs are not configured" } }, { status: 503 });
     }
 
     await prisma.product.updateMany({
@@ -104,5 +104,5 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ queued: items.length, playbookSlug: body.playbookSlug });
   }
 
-  return NextResponse.json({ error: "Invalid action" }, { status: 400 });
+  return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Invalid action" } }, { status: 400 });
 }

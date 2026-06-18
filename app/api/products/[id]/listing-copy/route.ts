@@ -17,7 +17,7 @@ export async function PATCH(
 ) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const { id } = await params;
@@ -27,19 +27,19 @@ export async function PATCH(
   });
 
   if (!product) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return NextResponse.json({ error: { code: "NOT_FOUND", message: "Not found" } }, { status: 404 });
   }
 
   const existingCopy = primaryListingCopy(product.listingCopies, product.marketplace);
   if (!existingCopy) {
-    return NextResponse.json({ error: "No listing copy on this project" }, { status: 404 });
+    return NextResponse.json({ error: { code: "NOT_FOUND", message: "No listing copy on this project" } }, { status: 404 });
   }
 
   let body: z.infer<typeof patchSchema>;
   try {
     body = patchSchema.parse(await req.json());
   } catch {
-    return NextResponse.json({ error: "Invalid listing copy payload" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Invalid listing copy payload" } }, { status: 400 });
   }
 
   const listingCopy = await prisma.listingCopy.update({

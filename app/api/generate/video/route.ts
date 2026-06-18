@@ -6,19 +6,19 @@ import { inngest, VIDEO_PIPELINE_EVENT } from "@/inngest/client";
 import { quoteVideoRun } from "@/lib/credit-pricing";
 import { isInngestConfigured, inngestNotConfiguredResponse, shouldUseInlinePipeline } from "@/lib/inngest-config";
 import { insufficientCreditsResponse, requireCredits, getUserCredits } from "@/lib/require-credits";
-import { formatCreditsForVideo, normalizeVideoFormatId } from "@/lib/video-formats";
+import { formatCreditsForVideo, normalizeVideoFormatId, isValidVideoFormat, getSupportedVideoFormats } from "@/lib/video-formats";
 import { scheduleInlineVideoPipeline } from "@/lib/run-video-pipeline-async";
 import { PIPELINE_ERROR } from "@/lib/pipeline-errors";
 
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   if (!rateLimit(`generate:${session.user.id}`, 10, 60_000)) {
     return NextResponse.json(
-      { error: "Too many requests. Please wait before trying again." },
+      { error: { code: "RATE_LIMITED", message: "Too many requests. Please wait before trying again." } },
       { status: 429, headers: { "Retry-After": "60" } }
     );
   }
@@ -45,7 +45,19 @@ export async function POST(req: NextRequest) {
   };
 
   if (!inputImageUrl) {
-    return NextResponse.json({ error: "Product image is required" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Product image is required" } }, { status: 400 });
+  }
+
+  if (!isValidVideoFormat(format ?? "")) {
+    return NextResponse.json(
+      {
+        error: {
+          code: "INVALID_FORMAT",
+          message: `Unsupported video format: "${format}". Supported: ${getSupportedVideoFormats().join(", ")}`,
+        },
+      },
+      { status: 400 }
+    );
   }
 
   const normalizedFormat = normalizeVideoFormatId(format);
@@ -62,7 +74,7 @@ export async function POST(req: NextRequest) {
     const existing = await prisma.product.findFirst({
       where: { id: productId, userId: session.user.id },
     });
-    if (!existing) return NextResponse.json({ error: "Project not found" }, { status: 404 });
+    if (!existing) return NextResponse.json({ error: { code: "NOT_FOUND", message: "Project not found" } }, { status: 404 });
     await prisma.product.update({
       where: { id: productId },
       data: {
@@ -92,6 +104,12 @@ export async function POST(req: NextRequest) {
           motionStyle,
           musicEnabled,
           queuedAt: new Date().toISOString(),
+        },
+        pipelineStatus: {
+          phase: "RECEIVING",
+          steps: [],
+          currentStepIndex: 0,
+          startedAt: new Date().toISOString(),
         },
       },
     });
@@ -125,10 +143,15 @@ export async function POST(req: NextRequest) {
   });
 
   return NextResponse.json({
-    success: true,
-    productId,
-    status: "QUEUED",
-    message: "Video generation started — preview will appear when rendering completes.",
+    ok: true,
+    job: {
+      id: productId,
+      kind: "video",
+      phase: "QUEUED",
+      estimatedSeconds: 120,
+      pollUrl: `/api/products/${productId}`,
+      cancelUrl: `/api/products/${productId}/reset-stuck`,
+    },
     creditsCharged: quote.total,
   });
 }

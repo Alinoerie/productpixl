@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
   try {
     const session = await auth();
     if (!session?.user?.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
     }
 
     const body = (await req.json()) as {
@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
     };
 
     if (!profile.displayName?.trim()) {
-      return NextResponse.json({ error: "Brand display name is required" }, { status: 400 });
+      return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Brand display name is required" } }, { status: 400 });
     }
 
     const onboardingDone = await isBrandOnboardingComplete(session.user.id);
@@ -65,6 +65,6 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("[api/brand-profile/generate-story]", err);
     const message = err instanceof Error ? err.message : "Brand story generation failed";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: message } }, { status: 500 });
   }
 }

@@ -135,7 +135,7 @@ export async function POST(req: NextRequest) {
 
     // Basic ASIN validation: 10 characters, alphanumeric
     if (!asin || !/^[A-Z0-9]{10}$/.test(asin)) {
-      return NextResponse.json({ error: "Invalid ASIN format. ASINs are 10 characters (e.g. B08N5WRWNW)." }, { status: 400 });
+      return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Invalid ASIN format. ASINs are 10 characters (e.g. B08N5WRWNW)." } }, { status: 400 });
     }
 
     let result: AsinLookupResult | null = null;
@@ -155,7 +155,7 @@ export async function POST(req: NextRequest) {
 
     if (!result) {
       return NextResponse.json(
-        { error: "Could not fetch ASIN — enter details manually. Amazon blocking may require a ScraperAPI key." },
+        { error: { code: "BAD_REQUEST", message: "Could not fetch ASIN — enter details manually. Amazon blocking may require a ScraperAPI key." } },
         { status: 422 }
       );
     }
@@ -163,6 +163,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ...result, source });
   } catch (err) {
     console.error("[asin/lookup]", err);
-    return NextResponse.json({ error: "Lookup failed — try again or enter details manually." }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: "Lookup failed — try again or enter details manually." } }, { status: 500 });
   }
 }

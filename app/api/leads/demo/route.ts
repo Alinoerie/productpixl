@@ -40,7 +40,7 @@ export async function POST(req: Request) {
   try {
     body = (await req.json()) as typeof body;
   } catch {
-    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Invalid request body" } }, { status: 400 });
   }
 
   const name = body.name?.trim();
@@ -49,15 +49,15 @@ export async function POST(req: Request) {
   const preferredTime = body.preferredTime?.trim();
 
   if (!name || !email || !EMAIL_RE.test(email)) {
-    return NextResponse.json({ error: "Enter your name and a valid work email." }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Enter your name and a valid work email." } }, { status: 400 });
   }
   if (!preferredDate || !DATE_RE.test(preferredDate) || !preferredTime || !TIME_RE.test(preferredTime)) {
-    return NextResponse.json({ error: "Pick a valid day and time." }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Pick a valid day and time." } }, { status: 400 });
   }
 
   const preferredAt = new Date(`${preferredDate}T${preferredTime}:00`);
   if (Number.isNaN(preferredAt.getTime())) {
-    return NextResponse.json({ error: "Invalid date or time." }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Invalid date or time." } }, { status: 400 });
   }
 
   const preferredLabel = formatPreferredLabel(preferredDate, preferredTime);
@@ -77,7 +77,7 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error("[demo-booking-lead]", err);
-    return NextResponse.json({ error: "Could not save your booking. Try again." }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: "Could not save your booking. Try again." } }, { status: 500 });
   }
 
   const origin = new URL(req.url).origin;

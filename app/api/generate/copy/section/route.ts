@@ -9,7 +9,7 @@ import { insufficientCreditsResponse, requireCredits, getUserCredits } from "@/l
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const body = await req.json();
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
   };
 
   if (!section || !productData?.name || !productData?.category) {
-    return NextResponse.json({ error: "Section, product name, and category are required" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Section, product name, and category are required" } }, { status: 400 });
   }
 
   const quote = quoteCopySection(marketplace);

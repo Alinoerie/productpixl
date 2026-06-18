@@ -10,12 +10,12 @@ export async function POST(req: Request) {
   try {
     body = (await req.json()) as { email?: string };
   } catch {
-    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Invalid request body" } }, { status: 400 });
   }
 
   const email = body.email?.trim().toLowerCase();
   if (!email || !EMAIL_RE.test(email)) {
-    return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Enter a valid email address." } }, { status: 400 });
   }
 
   try {
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error("[guide-pack-lead]", err);
-    return NextResponse.json({ error: "Could not save your request. Try again." }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: "Could not save your request. Try again." } }, { status: 500 });
   }
 
   let emailSent = false;

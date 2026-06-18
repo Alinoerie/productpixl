@@ -32,18 +32,18 @@ async function saveStore(store: WaitlistStore): Promise<void> {
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const body = (await req.json()) as { email?: string; integration?: string };
   const { email, integration } = body;
 
   if (!email || !integration) {
-    return NextResponse.json({ error: "Email and integration are required" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Email and integration are required" } }, { status: 400 });
   }
 
   if (!["amazon", "shopify", "zapier"].includes(integration)) {
-    return NextResponse.json({ error: "Invalid integration" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Invalid integration" } }, { status: 400 });
   }
 
   const store = await getStore();

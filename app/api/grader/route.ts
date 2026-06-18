@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
     };
 
     if (!body.title?.trim()) {
-      return NextResponse.json({ error: "Title is required" }, { status: 400 });
+      return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Title is required" } }, { status: 400 });
     }
 
     const result = gradeListing({
@@ -49,6 +49,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(result);
   } catch (err) {
     console.error("[grader]", err);
-    return NextResponse.json({ error: "Grading failed" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: "Grading failed" } }, { status: 500 });
   }
 }

@@ -15,14 +15,14 @@ const draftSchema = z.object({
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   let body: z.infer<typeof draftSchema>;
   try {
     body = draftSchema.parse(await req.json());
   } catch {
-    return NextResponse.json({ error: "Invalid listing draft" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Invalid listing draft" } }, { status: 400 });
   }
 
   const product = await prisma.product.create({

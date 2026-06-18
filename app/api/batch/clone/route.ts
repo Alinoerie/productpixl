@@ -26,7 +26,7 @@ function perItemCredits(total: number, rowCount: number) {
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const body = (await req.json()) as Body;
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
   const runKind: BatchPipelineKind = body.runKind ?? "both";
 
   if (!body.sourceProductId) {
-    return NextResponse.json({ error: "sourceProductId is required" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "sourceProductId is required" } }, { status: 400 });
   }
 
   const source = await prisma.product.findFirst({
@@ -42,12 +42,12 @@ export async function POST(req: NextRequest) {
     include: { assets: true, listingCopies: true },
   });
   if (!source) {
-    return NextResponse.json({ error: "Source project not found" }, { status: 404 });
+    return NextResponse.json({ error: { code: "NOT_FOUND", message: "Source project not found" } }, { status: 404 });
   }
 
   const variations = body.variations?.filter((v) => v.name?.trim()) ?? [];
   if (variations.length === 0) {
-    return NextResponse.json({ error: "Add at least one variation" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Add at least one variation" } }, { status: 400 });
   }
   if (variations.length > BATCH_MAX_ROWS) {
     return NextResponse.json(
@@ -191,14 +191,12 @@ export async function POST(req: NextRequest) {
   }
 
   if (items.length > 0) {
-    try {
-      await prisma.$transaction([
-        prisma.user.update({
-          where: { id: session.user.id },
-          data: { credits: { decrement: quote.total } },
-        }),
-      ]);
+    await prisma.user.update({
+      where: { id: session.user.id },
+      data: { credits: { decrement: quote.total } },
+    });
 
+    try {
       await inngest.send({
         name: BATCH_PIPELINE_EVENT,
         data: {
@@ -209,8 +207,12 @@ export async function POST(req: NextRequest) {
         },
       });
     } catch (err) {
+      await prisma.user.update({
+        where: { id: session.user.id },
+        data: { credits: { increment: quote.total } },
+      });
       console.error("[batch/clone]", err);
-      return NextResponse.json({ error: "Could not queue clone batch. Please try again." }, { status: 503 });
+      return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: "Could not queue clone batch. Credits were refunded." } }, { status: 503 });
     }
   }
 

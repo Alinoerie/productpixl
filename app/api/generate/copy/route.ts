@@ -16,12 +16,12 @@ import { MARKETPLACES } from "@/lib/marketplaces";
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   if (!rateLimit(`generate:${session.user.id}`, 10, 60_000)) {
     return NextResponse.json(
-      { error: "Too many requests. Please wait before trying again." },
+      { error: { code: "RATE_LIMITED", message: "Too many requests. Please wait before trying again." } },
       { status: 429, headers: { "Retry-After": "60" } }
     );
   }
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
   };
 
   if (!productData?.name || !productData?.category) {
-    return NextResponse.json({ error: "Product name and category are required" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Product name and category are required" } }, { status: 400 });
   }
 
   const validMarketplaceIds = new Set<string>(MARKETPLACES.map((m) => m.id));
@@ -89,6 +89,12 @@ export async function POST(req: NextRequest) {
     differentiators: productData.differentiators,
     referenceImageUrls: productData.referenceImageUrls ?? [],
     amazonCategory: productData.category,
+    pipelineStatus: {
+      phase: "RECEIVING",
+      steps: [],
+      currentStepIndex: 0,
+      startedAt: new Date().toISOString(),
+    },
   };
 
   if (productId) {
@@ -96,7 +102,7 @@ export async function POST(req: NextRequest) {
       where: { id: productId, userId: session.user.id },
     });
     if (!existing) {
-      return NextResponse.json({ error: "Project not found" }, { status: 404 });
+      return NextResponse.json({ error: { code: "NOT_FOUND", message: "Project not found" } }, { status: 404 });
     }
     await prisma.product.update({
       where: { id: productId },
@@ -173,9 +179,15 @@ export async function POST(req: NextRequest) {
   });
 
   return NextResponse.json({
-    success: true,
-    productId,
-    marketplaces: targetMarketplaces,
+    ok: true,
+    job: {
+      id: productId,
+      kind: "copy",
+      phase: "QUEUED",
+      estimatedSeconds: 30,
+      pollUrl: `/api/products/${productId}`,
+      cancelUrl: `/api/products/${productId}/reset-stuck`,
+    },
     creditsCharged: quote.total,
   });
 }

@@ -13,7 +13,7 @@ const STUDIO_URL = process.env.NEXT_PUBLIC_STUDIO_URL ?? "http://localhost:3000"
 export async function GET(_req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const userId = session.user.id;
@@ -27,7 +27,7 @@ export async function GET(_req: NextRequest) {
   const digest = await generateWeeklyDigest(userId, weekStart, weekEnd);
 
   if (!digest) {
-    return NextResponse.json({ error: "User not found" }, { status: 404 });
+    return NextResponse.json({ error: { code: "NOT_FOUND", message: "User not found" } }, { status: 404 });
   }
 
   return NextResponse.json({
@@ -47,7 +47,7 @@ export async function GET(_req: NextRequest) {
 export async function POST(_req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const userId = session.user.id;
@@ -59,12 +59,12 @@ export async function POST(_req: NextRequest) {
 
   const digestEnabled = await isWeeklyDigestEnabled(userId);
   if (!digestEnabled) {
-    return NextResponse.json({ error: "Weekly digest is not enabled" }, { status: 403 });
+    return NextResponse.json({ error: { code: "FORBIDDEN", message: "Weekly digest is not enabled" } }, { status: 403 });
   }
 
   const digest = await generateWeeklyDigest(userId, weekStart, weekEnd);
   if (!digest) {
-    return NextResponse.json({ error: "User not found" }, { status: 404 });
+    return NextResponse.json({ error: { code: "NOT_FOUND", message: "User not found" } }, { status: 404 });
   }
 
   if (isDigestEmailConfigured()) {

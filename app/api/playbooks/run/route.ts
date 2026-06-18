@@ -12,10 +12,10 @@ const PLAYBOOKS_ENABLED = true;
 
 export async function POST(req: Request) {
   const session = await auth();
-  if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!session?.user?.id) return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
 
   if (!PLAYBOOKS_ENABLED) {
-    return NextResponse.json({ error: PIPELINE_ERROR.playbooksPhase2 }, { status: 503 });
+    return NextResponse.json({ error: { code: "NOT_CONFIGURED", message: "Playbook system not configured" } }, { status: 503 });
   }
 
   if (!isInngestConfigured()) {
@@ -33,22 +33,22 @@ export async function POST(req: Request) {
   };
 
   if (!body.playbookSlug || !body.brandId || !body.productIds?.length) {
-    return NextResponse.json({ error: "playbookSlug, brandId, and productIds are required" }, { status: 400 });
+    return NextResponse.json({ error: { code: "BAD_REQUEST", message: "playbookSlug, brandId, and productIds are required" } }, { status: 400 });
   }
 
   const playbook = getPlaybook(body.playbookSlug);
-  if (!playbook) return NextResponse.json({ error: "Unknown playbook" }, { status: 404 });
+  if (!playbook) return NextResponse.json({ error: { code: "NOT_FOUND", message: "Unknown playbook" } }, { status: 404 });
 
   const brand = await prisma.brand.findFirst({
     where: { id: body.brandId, userId: session.user.id },
   });
-  if (!brand) return NextResponse.json({ error: "Brand not found" }, { status: 404 });
+  if (!brand) return NextResponse.json({ error: { code: "NOT_FOUND", message: "Brand not found" } }, { status: 404 });
 
   const products = await prisma.product.findMany({
     where: { id: { in: body.productIds }, userId: session.user.id },
   });
   if (products.length !== body.productIds.length) {
-    return NextResponse.json({ error: "One or more products not found" }, { status: 400 });
+    return NextResponse.json({ error: { code: "NOT_FOUND", message: "One or more products not found" } }, { status: 400 });
   }
 
   const sample = products[0]!;
@@ -117,7 +117,7 @@ export async function POST(req: Request) {
       data: { status: "FAILED" },
     });
     console.error("[playbooks/run] inngest.send failed:", err);
-    return NextResponse.json({ error: "Could not start playbook run" }, { status: 503 });
+    return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: "Could not start playbook run" } }, { status: 503 });
   }
 
   return NextResponse.json({ runId: run.id, creditsCharged: quoteTotal });

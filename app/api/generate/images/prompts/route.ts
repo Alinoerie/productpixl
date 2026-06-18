@@ -13,7 +13,7 @@ import { getVisualTemplate, templateContextBlock } from "@/lib/templates/catalog
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const body = (await req.json()) as {
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
 
   if (!body.inputImageUrl || !body.productData?.name || !body.productData?.category) {
     return NextResponse.json(
-      { error: "inputImageUrl, productData.name, and productData.category are required" },
+      { error: { code: "BAD_REQUEST", message: "inputImageUrl, productData.name, and productData.category are required" } },
       { status: 400 }
     );
   }

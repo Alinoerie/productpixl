@@ -5,7 +5,7 @@ import { resetAllStuckProducts } from "@/lib/reset-stuck-run";
 export async function POST() {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const result = await resetAllStuckProducts(session.user.id);

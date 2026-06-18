@@ -8,6 +8,7 @@ import {
 } from "@/lib/credit-pricing";
 import { getUserCredits, insufficientCreditsResponse, requireCredits } from "@/lib/require-credits";
 import { LISTING_MODULE_LIBRARY, type ListingModuleId } from "@/pipelines/modules";
+import { PIPELINE_ERROR, toApiError } from "@/lib/pipeline-errors";
 
 export const maxDuration = 120;
 
@@ -18,14 +19,14 @@ export async function POST(
   try {
     const session = await auth();
     if (!session?.user?.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
     }
 
     const { id: productId, assetId } = await params;
     const body = (await req.json()) as { hint?: string; moduleId?: string };
     const hint = body.hint?.trim();
     if (!hint) {
-      return NextResponse.json({ error: "Describe what to change (hint required)" }, { status: 400 });
+      return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Describe what to change (hint required)" } }, { status: 400 });
     }
 
     const rawModuleId = body.moduleId ?? assetId.split("-").pop() ?? "L1";
@@ -43,7 +44,7 @@ export async function POST(
       where: { id: productId, userId: session.user.id },
     });
     if (!product) {
-      return NextResponse.json({ error: "Project not found" }, { status: 404 });
+      return NextResponse.json({ error: { code: "NOT_FOUND", message: "Project not found" } }, { status: 404 });
     }
 
     const intake = intakeFromProduct(product);
@@ -74,8 +75,9 @@ export async function POST(
     });
   } catch (err) {
     console.error("[regenerate]", err);
+    const sellerError = toApiError(err, PIPELINE_ERROR.generationFailed);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Regeneration failed" },
+      { error: { code: sellerError.code, message: sellerError.message } },
       { status: 500 }
     );
   }

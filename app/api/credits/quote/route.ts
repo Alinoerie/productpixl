@@ -13,7 +13,7 @@ import type { ListingModuleId } from "@/pipelines/modules";
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Unauthorized" } }, { status: 401 });
   }
 
   const body = (await req.json()) as {
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
       break;
     case "regenerate":
       if (!body.moduleId) {
-        return NextResponse.json({ error: "moduleId required" }, { status: 400 });
+        return NextResponse.json({ error: { code: "BAD_REQUEST", message: "moduleId required" } }, { status: 400 });
       }
       quote = quoteRegenerateModule(
         body.moduleId,
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
       );
       break;
     default:
-      return NextResponse.json({ error: "Invalid kind" }, { status: 400 });
+      return NextResponse.json({ error: { code: "BAD_REQUEST", message: "Invalid kind" } }, { status: 400 });
   }
 
   const balance = await getUserCredits(session.user.id);
