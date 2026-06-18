@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { AppShell } from "@/components/layout/app-shell";
 import { StudioProviders } from "@/components/layout/studio-providers";
 import { auth } from "@/lib/auth";

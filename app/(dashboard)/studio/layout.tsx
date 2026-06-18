@@ -1,4 +1,6 @@
 import { auth } from "@/lib/auth";
+export const dynamic = "force-dynamic";
+
 import { getUserCredits } from "@/lib/require-credits";
 import { hasPaidCredits } from "@/lib/credits-access";
 import { listBrandsForUser, getActiveBrandId } from "@/lib/brands";

@@ -1,4 +1,6 @@
 import { auth } from "@/lib/auth";
+export const dynamic = "force-dynamic";
+
 import { prisma } from "@/lib/prisma";
 import { AplusStudioWorkspace } from "@/components/studio/aplus-studio-workspace";
 import { getBrandProfileForUser } from "@/lib/brand-profile";

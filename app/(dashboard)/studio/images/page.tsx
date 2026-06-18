@@ -1,4 +1,6 @@
 import { auth } from "@/lib/auth";
+export const dynamic = "force-dynamic";
+
 import { prisma } from "@/lib/prisma";
 import { GenerateWizard } from "@/components/generate/generate-wizard";
 import { getBrandProfileForUser } from "@/lib/brand-profile";
