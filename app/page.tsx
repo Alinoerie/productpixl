@@ -543,7 +543,7 @@ export default function HomePage() {
             className="text-4xl md:text-5xl font-bold text-[var(--text)] mb-6 leading-tight"
             style={{ fontFamily: "var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif" }}
           >
-            Your next listing doesn't need a photoshoot.
+            Your next listing doesn&apos;t need a photoshoot.
           </h2>
           <p className="text-lg text-[var(--text-muted)] mb-10 max-w-lg mx-auto">
             Upload one photo. Get a complete Amazon listing in 3 minutes — gallery, A+ content, and keyword-optimised copy. All for €1.50.

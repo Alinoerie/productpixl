@@ -1,4 +1,6 @@
 import Link from "next/link";
+export const dynamic = "force-dynamic";
+
 import { ArrowLeft } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { STUDIO_ROUTES } from "@/lib/studio-routes";

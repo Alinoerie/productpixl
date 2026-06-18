@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+export const dynamic = "force-dynamic";
 import { DM_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { ThemeInit } from "@/components/ui/theme-toggle";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { SiteFooter } from "@/components/marketing/site-footer";
-import { ThemeInit } from "@/components/ui/theme-toggle";
 import { FadeUp } from "@/components/ui/fade-up";
 
 const dmSans = DM_Sans({
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ProductPixl — AI product imagery for marketplace sellers",
     description:
-      "Upload one product photo. Get studio-quality listing images for Amazon, eBay, Etsy and EU marketplaces.",
+      "Upload one product photo. Get studio-quality listing images for Amazon, eBay, Etsy and EU marketplaces. No photoshoot. No designer.",
   },
   icons: {
     icon: "/favicon.ico",
