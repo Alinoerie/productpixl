@@ -83,6 +83,16 @@ export function normalizeVideoFormatId(format: string): VideoFormatId {
   return "reels_9_16";
 }
 
+const VALID_VIDEO_FORMATS = VIDEO_FORMAT_SPECS.map((f) => f.id);
+
+export function isValidVideoFormat(format: string): format is VideoFormatId {
+  return VALID_VIDEO_FORMATS.includes(format as VideoFormatId);
+}
+
+export function getSupportedVideoFormats(): VideoFormatId[] {
+  return VALID_VIDEO_FORMATS;
+}
+
 export const MOTION_STYLE_PROMPTS: Record<string, string> = {
   reveal: "slow cinematic reveal, studio lighting, gentle zoom",
   lifestyle: "handheld natural light, subtle ambient motion",
