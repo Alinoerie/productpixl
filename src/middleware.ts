@@ -18,7 +18,7 @@ const PUBLIC_EXACT = new Set([
   "/faq",
   "/marketplaces",
 ]);
-const PUBLIC_PREFIXES = ["/api/auth"];
+const PUBLIC_PREFIXES = ["/api/auth", "/api/webhooks", "/api/leads", "/api/invoices/webhook", "/api/inngest"];
 
 const PROTECTED_PREFIXES = [
   "/studio",
