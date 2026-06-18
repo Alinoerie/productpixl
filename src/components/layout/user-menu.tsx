@@ -6,7 +6,10 @@ import { LogOut, User } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 
 export function UserMenu() {
-  const { data: session } = useSession();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  const { data: session } = useSession() ?? {};
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -18,6 +21,17 @@ export function UserMenu() {
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
   }, [open]);
+
+  if (!mounted) {
+    return (
+      <>
+        <div className="hidden md:inline-flex h-9 items-center justify-center px-4 text-sm font-medium text-[var(--text)] border border-[var(--border)] rounded-full">
+          &nbsp;
+        </div>
+        <div className="bg-[var(--amber)] h-9 w-[88px] rounded-full" />
+      </>
+    );
+  }
 
   if (!session?.user) {
     return (
