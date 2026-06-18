@@ -70,8 +70,26 @@ export function toSellerAssetError(raw: string | null | undefined): string | nul
   return mapped;
 }
 
+export type SellerError = {
+  code: string;
+  message: string;
+};
+
 /** Normalize unknown errors before persisting or returning from APIs. */
 export function sellerErrorFromUnknown(err: unknown, fallback: string): string {
   const raw = err instanceof Error ? err.message : fallback;
   return toSellerPipelineError(raw);
+}
+
+/** Typed seller error for API responses. */
+export function toApiError(err: unknown, fallback: string): SellerError {
+  const raw = err instanceof Error ? err.message : fallback;
+  const message = toSellerPipelineError(raw);
+  let code = "INTERNAL_ERROR";
+  const lower = message.toLowerCase();
+  if (lower.includes("not configured") || lower.includes("background")) code = "NOT_CONFIGURED";
+  else if (lower.includes("timeout") || lower.includes("timed out")) code = "TIMEOUT";
+  else if (lower.includes("unauthorized") || lower.includes("auth")) code = "UNAUTHORIZED";
+  else if (lower.includes("not found")) code = "NOT_FOUND";
+  return { code, message };
 }
